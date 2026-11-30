@@ -194,6 +194,11 @@ h6,
   content: none !important;
 }
 
+.bg-menu-theme .menu-inner-shadow,
+#layout-menu .menu-inner-shadow {
+  background: linear-gradient(#44343A 41%, rgba(68, 52, 58, 0.12) 95%, rgba(68, 52, 58, 0)) !important;
+}
+
 .layout-menu .menu-header {
   margin-top: 1.25rem !important;
   margin-bottom: 0.35rem !important;

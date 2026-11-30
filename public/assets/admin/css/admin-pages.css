@@ -731,3 +731,160 @@
     flex-shrink: 0;
     margin-top: 1px;
 }
+
+/* =========================================================
+   Glamora Dashboard — Rose Gold Luxury
+   ========================================================= */
+.gf-dash-hero {
+    background:
+        radial-gradient(circle at 88% 22%, rgba(232, 199, 184, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(183, 110, 121, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #2D2125 0%, #44343A 58%, #583F48 100%) !important;
+    border: 1px solid rgba(232, 199, 184, 0.25) !important;
+    color: #F8F3EF !important;
+    border-radius: 20px !important;
+    box-shadow: 0 16px 36px rgba(68, 52, 58, 0.18) !important;
+}
+
+.gf-dash-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #E8C7B8;
+    background: rgba(232, 199, 184, 0.14);
+    border: 1px solid rgba(232, 199, 184, 0.28);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.gf-dash-hero-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    margin-bottom: 0.25rem;
+}
+
+.gf-dash-hero-sub {
+    color: rgba(248, 243, 239, 0.78);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.gf-dash-hero-btn-light {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(232, 199, 184, 0.35) !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.15rem !important;
+    transition: all 0.2s ease;
+}
+
+.gf-dash-hero-btn-light:hover {
+    background: #FFFFFF !important;
+    color: #44343A !important;
+}
+
+.gf-kpi-card {
+    border-radius: 18px !important;
+    border: 1px solid rgba(232, 199, 184, 0.55) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gf-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(68, 52, 58, 0.09) !important;
+}
+
+.gf-kpi-label {
+    font-size: 0.73rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #6B5B60;
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+.gf-kpi-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #332A2D;
+    margin: 0;
+}
+
+.gf-kpi-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.gf-kpi-icon-rose {
+    background: rgba(183, 110, 121, 0.14);
+    color: #B76E79;
+}
+
+.gf-kpi-icon-plum {
+    background: rgba(68, 52, 58, 0.12);
+    color: #44343A;
+}
+
+.gf-kpi-icon-success {
+    background: rgba(57, 134, 106, 0.14);
+    color: #39866A;
+}
+
+.gf-kpi-icon-warning {
+    background: rgba(214, 155, 67, 0.16);
+    color: #D69B43;
+}
+
+.gf-mini-stat-card {
+    border-radius: 16px !important;
+    border: 1px solid rgba(232, 199, 184, 0.5) !important;
+    transition: transform 0.18s ease;
+}
+
+.gf-mini-stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.gf-mini-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+}
+
+.gf-chart-box {
+    min-height: 300px;
+}
+
+.gf-dash-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(183, 110, 121, 0.14);
+    color: #B76E79;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
