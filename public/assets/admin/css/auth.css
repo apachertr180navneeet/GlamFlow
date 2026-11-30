@@ -164,6 +164,22 @@ body.glam-login-body .container-xxl {
     text-decoration: none;
 }
 
+.glam-logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(183, 110, 121, 0.35);
+    display: block;
+}
+
+.glam-logo-img-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(183, 110, 121, 0.25);
+    display: block;
+}
+
 .glam-brand-icon {
     width: 46px;
     height: 46px;
@@ -350,18 +366,24 @@ body.glam-login-body .container-xxl {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    background: #FFFFFF;
-    border-left: 1px solid rgba(232, 199, 184, 0.45);
+    background:
+        radial-gradient(circle at 92% 8%, rgba(232, 199, 184, 0.35) 0%, transparent 42%),
+        radial-gradient(circle at 8% 92%, rgba(183, 110, 121, 0.08) 0%, transparent 40%),
+        #FFFFFF;
+    border-left: 1px solid rgba(232, 199, 184, 0.5);
+    position: relative;
 }
 
 .glam-form-inner {
     width: 100%;
-    max-width: 390px;
+    max-width: 400px;
     margin: 0 auto;
     background: transparent;
     padding: 0;
     border: none;
     box-shadow: none;
+    position: relative;
+    z-index: 2;
 }
 
 .glam-mobile-brand {
@@ -411,16 +433,21 @@ body.glam-login-body .container-xxl {
 
 .glam-form-header h2 {
     font-family: 'Outfit', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.15rem;
+    font-weight: 800;
     color: #332A2D !important;
-    letter-spacing: -0.4px;
-    margin-bottom: 0.4rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 0.45rem;
+}
+
+.glam-dot-accent {
+    color: #B76E79;
 }
 
 .glam-form-header p {
     color: #6B5B60;
-    font-size: 0.93rem;
+    font-size: 0.94rem;
+    line-height: 1.5;
     margin: 0;
 }
 
@@ -438,15 +465,16 @@ body.glam-login-body .container-xxl {
     align-items: center !important;
     flex-wrap: nowrap !important;
     border: 1.5px solid #E8C7B8 !important;
-    border-radius: 12px !important;
+    border-radius: 14px !important;
     overflow: hidden !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.15s ease;
     background: #F8F3EF !important;
+    box-shadow: 0 2px 8px rgba(68, 52, 58, 0.03);
 }
 
 .glam-input-group:focus-within {
     border-color: #B76E79 !important;
-    box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.16) !important;
+    box-shadow: 0 0 0 4px rgba(183, 110, 121, 0.16), 0 6px 16px rgba(183, 110, 121, 0.1) !important;
     background: #FFFFFF !important;
 }
 
@@ -498,28 +526,78 @@ body.glam-login-body .container-xxl {
     text-decoration: underline;
 }
 
+.glam-form-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.glam-remember-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: #6B5B60;
+    cursor: pointer;
+    margin: 0;
+}
+
+.glam-checkbox {
+    width: 1.05rem;
+    height: 1.05rem;
+    border-color: #D8B4AC !important;
+    cursor: pointer;
+}
+
+.glam-checkbox:checked {
+    background-color: #B76E79 !important;
+    border-color: #B76E79 !important;
+}
+
+.glam-security-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #39866A;
+    background: rgba(57, 134, 106, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+}
+
 .glam-submit-btn {
-    background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%);
+    background: linear-gradient(135deg, #C47B86 0%, #B76E79 52%, #9F5964 100%);
     border: none;
-    border-radius: 13px;
+    border-radius: 14px;
     color: #FFFFFF;
     font-family: 'Outfit', sans-serif;
     font-weight: 600;
-    font-size: 1rem;
-    padding: 0.95rem 1.5rem;
+    font-size: 1.02rem;
+    padding: 1rem 1.5rem;
     width: 100%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    box-shadow: 0 12px 28px rgba(183, 110, 121, 0.32);
+    box-shadow: 0 12px 28px rgba(183, 110, 121, 0.34);
     transition: transform 0.18s ease, box-shadow 0.22s ease, background 0.22s ease;
     cursor: pointer;
 }
 
+.glam-btn-arrow {
+    transition: transform 0.2s ease;
+}
+
+.glam-submit-btn:hover .glam-btn-arrow {
+    transform: translateX(4px);
+}
+
 .glam-submit-btn:hover {
     background: linear-gradient(135deg, #44343A 0%, #332A2D 100%);
-    box-shadow: 0 14px 30px rgba(68, 52, 58, 0.3);
+    box-shadow: 0 14px 30px rgba(68, 52, 58, 0.32);
     transform: translateY(-1px);
     color: #FFFFFF;
 }

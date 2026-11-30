@@ -11,9 +11,7 @@
 
             <div class="glam-brand-top">
                 <a href="{{ route('admin.login') }}" class="glam-brand-badge">
-                    <div class="glam-brand-icon">
-                        <i class="bx bx-spa"></i>
-                    </div>
+                    <img src="{{ asset('assets/admin/img/glamora-logo.svg') }}" alt="Glamora Logo" class="glam-logo-img">
                     <span class="glam-brand-name">Glam<span>ora</span></span>
                 </a>
                 <span class="glam-suite-pill">Luxury Beauty Management</span>
@@ -65,14 +63,15 @@
             <div class="glam-form-inner">
                 <div class="glam-mobile-brand">
                     <a href="{{ route('admin.login') }}" class="text-decoration-none d-inline-flex align-items-center gap-2">
+                        <img src="{{ asset('assets/admin/img/glamora-logo.svg') }}" alt="Glamora Logo" class="glam-logo-img-sm">
                         <span class="glam-mobile-brand-text">Glam<span class="glam-mobile-brand-accent">ora</span></span>
                     </a>
                 </div>
 
                 <div class="glam-form-header">
                     <span class="eyebrow"><span class="eyebrow-dot"></span> Admin Portal</span>
-                    <h2>Welcome back</h2>
-                    <p>Sign in with your credentials to access your dashboard.</p>
+                    <h2>Welcome back<span class="glam-dot-accent">.</span></h2>
+                    <p>Sign in with your credentials to access your Glamora workspace.</p>
                 </div>
 
                 <form action="{{ route('admin.login.post') }}" method="POST" id="loginForm">
@@ -123,9 +122,19 @@
                         @enderror
                     </div>
 
+                    <div class="glam-form-meta mb-4">
+                        <label class="glam-remember-label" for="rememberMe">
+                            <input type="checkbox" class="form-check-input glam-checkbox" id="rememberMe" name="remember">
+                            <span>Keep me signed in</span>
+                        </label>
+                        <span class="glam-security-badge">
+                            <i class="bx bx-shield-quarter"></i> Secure Access
+                        </span>
+                    </div>
+
                     <button class="glam-submit-btn" type="submit" id="loginSubmitBtn">
                         <span>Sign In to Dashboard</span>
-                        <i class="bx bx-right-arrow-alt fs-5"></i>
+                        <i class="bx bx-right-arrow-alt fs-5 glam-btn-arrow"></i>
                     </button>
                 </form>
 

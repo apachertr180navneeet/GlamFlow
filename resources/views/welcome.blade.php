@@ -30,9 +30,7 @@
     <header>
         <div class="nav-container">
             <a href="{{ url('/') }}" class="brand-logo">
-                <div class="brand-icon">
-                    <i class="bx bx-spa"></i>
-                </div>
+                <img src="{{ asset('assets/admin/img/glamora-logo.svg') }}" alt="Glamora Logo" class="glam-welcome-logo">
                 <div class="brand-text">
                     Glamora <span class="brand-tag">Luxury</span>
                 </div>

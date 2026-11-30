@@ -1,6 +1,7 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
 	<div class="app-brand demo d-flex align-items-center justify-content-between px-3">
-		<a href="{{route('admin.dashboard')}}" class="app-brand-link text-decoration-none flex-grow-1 me-2 overflow-hidden">
+		<a href="{{route('admin.dashboard')}}" class="app-brand-link text-decoration-none flex-grow-1 me-2 overflow-hidden d-flex align-items-center gap-2">
+			<img src="{{ asset('assets/admin/img/glamora-logo.svg') }}" alt="Glamora Logo" class="gf-sidebar-logo">
 			<span class="app-brand-text demo menu-text fw-bold text-nowrap gf-s-955b13">Glam<span class="gf-s-7ddff8">ora</span></span>
 		</a>
 		<a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large flex-shrink-0 d-flex align-items-center justify-content-center p-2 rounded-circle d-xl-none gf-s-439306" aria-label="Close Sidebar">

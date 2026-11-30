@@ -94,6 +94,14 @@ header {
     text-decoration: none;
 }
 
+.glam-welcome-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(183, 110, 121, 0.35);
+    display: block;
+}
+
 .brand-icon {
     width: 42px;
     height: 42px;

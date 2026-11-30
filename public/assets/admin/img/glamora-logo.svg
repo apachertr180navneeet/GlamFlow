@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="rgBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5DFD5"/>
+      <stop offset="48%" stop-color="#E8C7B8"/>
+      <stop offset="100%" stop-color="#B76E79"/>
+    </linearGradient>
+    <linearGradient id="rgDark" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#44343A"/>
+      <stop offset="100%" stop-color="#2A1E22"/>
+    </linearGradient>
+    <linearGradient id="rgPetal" x1="32" y1="14" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9F6"/>
+      <stop offset="55%" stop-color="#F2D7CB"/>
+      <stop offset="100%" stop-color="#D4959E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Rose-Gold Squircle Frame -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#rgBg)"/>
+  <!-- Inner Deep Plum-Charcoal Crest -->
+  <rect x="5" y="5" width="54" height="54" rx="15" fill="url(#rgDark)"/>
+  <!-- Delicate Inner Rose-Gold Hairline Ring -->
+  <rect x="8.5" y="8.5" width="47" height="47" rx="12" stroke="url(#rgBg)" stroke-width="0.9" stroke-opacity="0.45"/>
+
+  <!-- Center Luxury Lotus / Crown Emblem -->
+  <!-- Center Petal -->
+  <path d="M32 14C32 14 38.5 22.5 38.5 31.5C38.5 38 35.6 42.5 32 45C28.4 42.5 25.5 38 25.5 31.5C25.5 22.5 32 14 32 14Z" fill="url(#rgPetal)"/>
+  <!-- Left Petal -->
+  <path d="M18.5 24.5C18.5 24.5 25.5 26 28.2 33.2C29.8 37.5 29.2 42 29.2 42C24 41.2 19.5 37.2 18.2 31.5C17.5 28.2 18.5 24.5 18.5 24.5Z" fill="url(#rgBg)" fill-opacity="0.88"/>
+  <!-- Right Petal -->
+  <path d="M45.5 24.5C45.5 24.5 38.5 26 35.8 33.2C34.2 37.5 34.8 42 34.8 42C40 41.2 44.5 37.2 45.8 31.5C46.5 28.2 45.5 24.5 45.5 24.5Z" fill="url(#rgBg)" fill-opacity="0.88"/>
+
+  <!-- Base Accent Arc -->
+  <path d="M22 46.5C25.2 48.2 28.5 49 32 49C35.5 49 38.8 48.2 42 46.5" stroke="url(#rgBg)" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Luxury 4-Point Sparkle Top-Right -->
+  <path d="M46 15L47 17.8L49.8 18.8L47 19.8L46 22.6L45 19.8L42.2 18.8L45 17.8L46 15Z" fill="#F8EDE8"/>
+</svg>
