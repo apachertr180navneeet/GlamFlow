@@ -901,22 +901,79 @@ body.layout-menu-expanded .layout-overlay,
   color: var(--primary-color) !important;
 }
 
-/* SweetAlert overrides */
+/* SweetAlert2 Rose Gold Luxury Overrides */
 .swal2-popup {
-  background: rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(20px) !important;
-  border: 1px solid var(--border-color) !important;
-  color: var(--text-main) !important;
+  background: #FFFFFF !important;
+  border: 1px solid #E8C7B8 !important;
+  color: #332A2D !important;
   border-radius: 20px !important;
-  box-shadow: 0 15px 35px rgba(58, 64, 85, 0.1) !important;
+  box-shadow: 0 18px 40px rgba(68, 52, 58, 0.15) !important;
+  font-family: 'Outfit', 'Inter', sans-serif !important;
+}
+
+.swal2-popup.swal2-toast {
+  background: #FFFFFF !important;
+  border: 1px solid #E8C7B8 !important;
+  border-left: 4px solid #B76E79 !important;
+  border-radius: 16px !important;
+  padding: 0.85rem 1.2rem !important;
+  box-shadow: 0 14px 34px rgba(68, 52, 58, 0.14) !important;
+  overflow: hidden !important;
 }
 
 .swal2-title {
-  color: var(--text-bright) !important;
+  color: #332A2D !important;
+  font-weight: 600 !important;
 }
 
-.swal2-content {
-  color: var(--text-muted) !important;
+.swal2-popup.swal2-toast .swal2-title {
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  color: #332A2D !important;
+  margin: 0 0.5rem !important;
+}
+
+.swal2-content,
+.swal2-html-container {
+  color: #6B5B60 !important;
+}
+
+.swal2-timer-progress-bar {
+  background: linear-gradient(90deg, #E8C7B8 0%, #B76E79 100%) !important;
+  height: 3px !important;
+}
+
+.swal2-icon.swal2-success {
+  border-color: rgba(57, 134, 106, 0.3) !important;
+  color: #39866A !important;
+}
+
+.swal2-icon.swal2-success [class^='swal2-success-line'] {
+  background-color: #39866A !important;
+}
+
+.swal2-icon.swal2-success .swal2-success-ring {
+  border-color: rgba(57, 134, 106, 0.28) !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: rgba(214, 155, 67, 0.35) !important;
+  color: #D69B43 !important;
+}
+
+.swal2-styled.swal2-confirm {
+  background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 16px rgba(183, 110, 121, 0.3) !important;
+}
+
+.swal2-styled.swal2-cancel {
+  background: #F8F3EF !important;
+  color: #332A2D !important;
+  border: 1px solid #E8C7B8 !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
 }
 
 /* Pagination Overrides & High-Contrast Typography */

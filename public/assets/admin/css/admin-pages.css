@@ -449,7 +449,15 @@
 .gf-s-92f3db { padding-left: 1.5rem; }
 .gf-s-933a8e { font-size: 0.85rem; }
 .gf-s-93bb93 { min-height: 180px; }
-.gf-s-955b13 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; letter-spacing: -0.3px; text-transform: none; color: #FFFFFF; }
+.gf-s-955b13,
+#layout-menu .app-brand-text.demo {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.3px !important;
+    text-transform: none !important;
+    color: #FFFFFF !important;
+}
 .gf-s-97a832 { font-size: 0.65rem; opacity: 0.85; }
 .gf-s-9bec53 { width:90px; }
 .gf-s-9d7e4e { width: 80px; height: 80px; }
