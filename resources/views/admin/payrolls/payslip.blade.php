@@ -30,8 +30,8 @@
 <body>
     <div class="header">
         <h1>{{ config('app.name') }}</h1>
-        <p>123 Infinity Street, Beauty City, BC 10001</p>
-        <p>Phone: (555) 123-4567 | Email: info@infinitysalon.com</p>
+        <p>123 Business Street, Beauty City, BC 10001</p>
+        <p>Phone: (555) 123-4567 | Email: info@glamflow.com</p>
     </div>
 
     <div class="payslip-title">PAYSLIP - {{ date('F', mktime(0, 0, 0, $payroll->month, 1)) }} {{ $payroll->year }}</div>

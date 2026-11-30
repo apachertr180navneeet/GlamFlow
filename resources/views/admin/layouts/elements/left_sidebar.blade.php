@@ -1,7 +1,7 @@
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
 	<div class="app-brand demo d-flex align-items-center justify-content-between px-3">
 		<a href="{{route('admin.dashboard')}}" class="app-brand-link text-decoration-none flex-grow-1 me-2 overflow-hidden">
-			<span class="app-brand-text demo menu-text fw-bold text-nowrap" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; letter-spacing: -0.3px; text-transform: none; color: #4e5152;">The Infinity <span style="background: linear-gradient(135deg, #c5a059 0%, #9e7d3b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">Salon</span></span>
+			<span class="app-brand-text demo menu-text fw-bold text-nowrap" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; letter-spacing: -0.3px; text-transform: none; color: #4e5152;">Glam<span style="background: linear-gradient(135deg, #c5a059 0%, #9e7d3b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">Flow</span></span>
 		</a>
 		<a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large flex-shrink-0 d-flex align-items-center justify-content-center p-2 rounded-circle d-xl-none" aria-label="Close Sidebar" style="width: 32px; height: 32px; background: rgba(197, 160, 89, 0.15);">
 			<i class="bx bx-chevron-left bx-sm align-middle" style="color: #4e5152;"></i>

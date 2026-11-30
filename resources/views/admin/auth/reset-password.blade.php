@@ -12,7 +12,7 @@
             <!-- Brand Logo Header -->
             <div class="text-center mb-4">
                 <a href="{{ route('admin.login') }}" class="d-inline-flex align-items-center mb-3 text-decoration-none">
-                    <span style="font-family: 'Outfit', sans-serif; font-size: 2.1rem; font-weight: 800; color: #4e5152; letter-spacing: -0.5px;">The Infinity <span style="color: #787169;">Salon</span></span>
+                    <span style="font-family: 'Outfit', sans-serif; font-size: 2.1rem; font-weight: 800; color: #4e5152; letter-spacing: -0.5px;">Glam<span style="color: #787169;">Flow</span></span>
                 </a>
                 <h4 class="mb-1" style="color: #2C1A0E; font-weight: 700;">Reset Password 🔒</h4>
                 <p class="text-muted mb-0" style="font-size: 0.9rem;">Please enter and confirm your new password below</p>
