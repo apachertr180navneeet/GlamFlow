@@ -533,3 +533,201 @@
     border-color: #dc3545 !important;
     box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.14) !important;
 }
+
+/* =========================================================
+   Glamora Profile Page — Rose Gold Luxury
+   ========================================================= */
+.gf-profile-banner {
+    height: 112px;
+    background: linear-gradient(135deg, #2D2125 0%, #44343A 55%, #B76E79 100%);
+    border-radius: 19px 19px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.gf-profile-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 85% 20%, rgba(232, 199, 184, 0.28) 0%, transparent 55%);
+    pointer-events: none;
+}
+
+.gf-profile-avatar-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: -56px auto 1rem;
+    z-index: 2;
+}
+
+.gf-profile-avatar {
+    width: 112px;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 10px 25px rgba(68, 52, 58, 0.22);
+    background: #F8F3EF;
+}
+
+.gf-avatar-upload-btn {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%);
+    color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(183, 110, 121, 0.4);
+    transition: transform 0.15s ease, background 0.2s ease;
+    margin: 0;
+}
+
+.gf-avatar-upload-btn:hover {
+    transform: scale(1.08);
+    background: #44343A;
+}
+
+.gf-profile-role-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #B76E79;
+    background: rgba(183, 110, 121, 0.12);
+    border: 1px solid rgba(183, 110, 121, 0.25);
+}
+
+.gf-profile-meta-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid #EFE6E0;
+}
+
+.gf-profile-meta-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #F5EDE8;
+    font-size: 0.86rem;
+}
+
+.gf-profile-meta-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.gf-profile-meta-label {
+    color: #6B5B60;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.gf-profile-meta-label i {
+    color: #B76E79;
+    font-size: 1.05rem;
+}
+
+.gf-profile-meta-value {
+    color: #332A2D;
+    font-weight: 600;
+}
+
+.gf-upload-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.15rem;
+    border-radius: 14px;
+    background: #F8F3EF;
+    border: 1.5px dashed #E8C7B8;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.gf-upload-box:hover {
+    border-color: #B76E79;
+    background: #FDFBFA;
+}
+
+.gf-section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(183, 110, 121, 0.12);
+    color: #B76E79;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Change Password Security Card */
+.gf-security-shield-wrap {
+    width: 84px;
+    height: 84px;
+    margin: -42px auto 1rem;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 4px solid #FFFFFF;
+    box-shadow: 0 10px 25px rgba(68, 52, 58, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.gf-security-shield-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.gf-security-tips {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid #EFE6E0;
+}
+
+.gf-security-tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #F5EDE8;
+    font-size: 0.85rem;
+    color: #6B5B60;
+}
+
+.gf-security-tip-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.gf-security-tip-item i {
+    color: #39866A;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
