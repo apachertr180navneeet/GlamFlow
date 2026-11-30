@@ -2,129 +2,317 @@
 
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">Stores</h5>
-                    @can('create stores')
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#storeModal">Add Store</button>
-                    @endcan
+    <!-- Luxury Hero Header -->
+    <div class="card gf-dash-hero mb-4">
+        <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="gf-dash-hero-eyebrow">
+                    <i class="bx bx-store-alt"></i> Multi-Branch Network
+                </span>
+                <h3 class="gf-dash-hero-title">Store Locations</h3>
+                <p class="gf-dash-hero-sub">
+                    Manage your salon studios, contact channels, and operational availability.
+                </p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="btn-group" role="group" aria-label="View Switcher">
+                    <button type="button" class="btn gf-dash-hero-btn-light active" id="btnCardView">
+                        <i class="bx bx-grid-alt me-1"></i> Cards
+                    </button>
+                    <button type="button" class="btn gf-dash-hero-btn-light" id="btnTableView">
+                        <i class="bx bx-list-ul me-1"></i> Table
+                    </button>
                 </div>
-                <div class="card-body">
-                    <div class="table-responsive text-nowrap">
-                    <table class="table table-hover" id="storesTable">
-                        <thead>
-                            <tr>
-                                <th>S.No.</th>
-                                <th>Store Name</th>
-                                <th>Phone</th>
-                                <th>Email</th>
-                                <th>Status</th>
-                                @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
-                                <th>Actions</th>
-                                @endif
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($stores as $store)
-                            <tr data-id="{{ $store->id }}">
-                                <td></td>
-                                <td>{{ $store->store_name }}</td>
-                                <td>{{ $store->phone }}</td>
-                                <td>{{ $store->email }}</td>
-                                <td>
-                                    @can('edit stores')
-                                    <button class="btn btn-sm toggle-status {{ $store->status ? 'btn-success' : 'btn-secondary' }}" data-status="{{ $store->status }}">
-                                        {{ $store->status ? 'Active' : 'Inactive' }}
-                                    </button>
-                                    @else
-                                    <span class="badge {{ $store->status ? 'bg-label-success' : 'bg-label-secondary' }}">
-                                        {{ $store->status ? 'Active' : 'Inactive' }}
-                                    </span>
-                                    @endcan
-                                </td>
-                                @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
-                                <td>
-                                    <div class="dropdown">
-                                        <button class="btn p-0 dropdown-toggle hide-arrow" type="button" data-bs-toggle="dropdown">
-                                            <i class="bx bx-dots-vertical-rounded"></i>
-                                        </button>
-                                        <ul class="dropdown-menu dropdown-menu-end">
-                                            @can('edit stores')
-                                            <li>
-                                                <a class="dropdown-item edit-store" href="javascript:void(0);">
-                                                    <i class="bx bx-edit-alt me-1"></i> Edit
-                                                </a>
-                                            </li>
-                                            @endcan
-                                            @can('delete stores')
-                                            <li>
-                                                <a class="dropdown-item text-danger delete-store" href="javascript:void(0);">
-                                                    <i class="bx bx-trash me-1"></i> Delete
-                                                </a>
-                                            </li>
-                                            @endcan
-                                        </ul>
-                                    </div>
-                                </td>
-                                @endif
-                            </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                @can('create stores')
+                <button class="btn btn-primary px-3" data-bs-toggle="modal" data-bs-target="#storeModal">
+                    <i class="bx bx-plus me-1"></i> Add Store
+                </button>
+                @endcan
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-4">
+            <div class="card gf-kpi-card h-100">
+                <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="gf-kpi-label">Total Stores</span>
+                        <h4 class="gf-kpi-value">{{ method_exists($stores, 'total') ? $stores->total() : $stores->count() }}</h4>
+                    </div>
+                    <div class="gf-kpi-icon gf-kpi-icon-rose">
+                        <i class="bx bx-store"></i>
+                    </div>
                 </div>
-                    <div class="mt-3">
-                        {{ $stores->links() }}
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card gf-kpi-card h-100">
+                <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="gf-kpi-label">Active Stores</span>
+                        <h4 class="gf-kpi-value text-success">{{ $stores->where('status', 1)->count() }}</h4>
+                    </div>
+                    <div class="gf-kpi-icon gf-kpi-icon-success">
+                        <i class="bx bx-check-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-4">
+            <div class="card gf-kpi-card h-100">
+                <div class="card-body p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="gf-kpi-label">Inactive Stores</span>
+                        <h4 class="gf-kpi-value text-warning">{{ $stores->where('status', 0)->count() }}</h4>
+                    </div>
+                    <div class="gf-kpi-icon gf-kpi-icon-warning">
+                        <i class="bx bx-pause-circle"></i>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="card border-0 mb-4">
+        <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="gf-filter-pills" id="storeStatusPills">
+                <button type="button" class="gf-filter-pill active" data-filter="all">All</button>
+                <button type="button" class="gf-filter-pill" data-filter="1">Active</button>
+                <button type="button" class="gf-filter-pill" data-filter="0">Inactive</button>
+            </div>
+            <div class="input-group input-group-merge w-auto">
+                <span class="input-group-text"><i class="bx bx-search"></i></span>
+                <input type="text" id="storeSearchInput" class="form-control" placeholder="Search stores...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Card Grid View -->
+    <div class="row g-3 mb-4" id="storesCardGrid">
+        @forelse($stores as $store)
+        @php
+            $initials = collect(explode(' ', trim($store->store_name ?? 'S')))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('') ?: 'S';
+        @endphp
+        <div class="col-12 col-md-6 col-xl-4 store-card-col"
+             data-id="{{ $store->id }}"
+             data-status="{{ $store->status ? '1' : '0' }}"
+             data-search="{{ strtolower(($store->store_name ?? '') . ' ' . ($store->phone ?? '') . ' ' . ($store->email ?? '') . ' ' . ($store->address ?? '')) }}">
+            <div class="card gf-store-card h-100">
+                <div class="card-body p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <span class="gf-store-avatar-lg">{{ $initials }}</span>
+                                <div>
+                                    <h5 class="fw-bold mb-1">{{ $store->store_name }}</h5>
+                                    <small class="text-muted">Studio #{{ $store->id }}</small>
+                                </div>
+                            </div>
+                            @can('edit stores')
+                            <button class="btn btn-sm rounded-pill px-3 toggle-status {{ $store->status ? 'btn-success' : 'btn-secondary' }}" data-status="{{ $store->status }}">
+                                {{ $store->status ? 'Active' : 'Inactive' }}
+                            </button>
+                            @else
+                            <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-secondary' }}">
+                                {{ $store->status ? 'Active' : 'Inactive' }}
+                            </span>
+                            @endcan
+                        </div>
+
+                        <ul class="gf-store-info-list">
+                            <li class="gf-store-info-item">
+                                <i class="bx bx-phone"></i>
+                                <span>{{ $store->phone ?: 'No phone added' }}</span>
+                            </li>
+                            <li class="gf-store-info-item">
+                                <i class="bx bx-envelope"></i>
+                                <span>{{ $store->email ?: 'No email added' }}</span>
+                            </li>
+                            <li class="gf-store-info-item">
+                                <i class="bx bx-map"></i>
+                                <span>{{ $store->address ?: 'No address added' }}</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
+                    <div class="d-flex justify-content-end gap-2 pt-3 mt-3 border-top">
+                        @can('edit stores')
+                        <button type="button" class="btn btn-sm btn-outline-primary edit-store">
+                            <i class="bx bx-edit-alt me-1"></i> Edit
+                        </button>
+                        @endcan
+                        @can('delete stores')
+                        <button type="button" class="btn btn-sm btn-outline-danger delete-store">
+                            <i class="bx bx-trash me-1"></i> Delete
+                        </button>
+                        @endcan
+                    </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="col-12">
+            <div class="card border-0">
+                <div class="card-body text-center py-5">
+                    <span class="gf-section-icon mb-3"><i class="bx bx-store"></i></span>
+                    <h5 class="fw-bold mb-1">No Stores Found</h5>
+                    <p class="text-muted mb-3">Get started by adding your first salon store.</p>
+                    @can('create stores')
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#storeModal">
+                        <i class="bx bx-plus me-1"></i> Add Store
+                    </button>
+                    @endcan
+                </div>
+            </div>
+        </div>
+        @endforelse
+    </div>
+
+    <!-- Table View (Toggleable) -->
+    <div class="row gf-hidden" id="storesTableSection">
+        <div class="col-12">
+            <div class="card border-0">
+                <div class="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="card-title mb-0">All Stores</h5>
+                        <small class="text-muted">Click status to activate or deactivate a store</small>
+                    </div>
+                </div>
+                <div class="card-body pt-3">
+                    <div class="table-responsive text-nowrap">
+                        <table class="table table-hover align-middle" id="storesTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>S.No.</th>
+                                    <th>Store Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
+                                    <th class="text-end">Actions</th>
+                                    @endif
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($stores as $store)
+                                @php
+                                    $initials = collect(explode(' ', trim($store->store_name ?? 'S')))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('') ?: 'S';
+                                @endphp
+                                <tr data-id="{{ $store->id }}" data-status="{{ $store->status ? '1' : '0' }}">
+                                    <td></td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="gf-dash-avatar">{{ $initials }}</span>
+                                            <span class="fw-semibold">{{ $store->store_name }}</span>
+                                        </div>
+                                    </td>
+                                    <td>{{ $store->phone ?: '-' }}</td>
+                                    <td>{{ $store->email ?: '-' }}</td>
+                                    <td>
+                                        @can('edit stores')
+                                        <button class="btn btn-sm rounded-pill px-3 toggle-status {{ $store->status ? 'btn-success' : 'btn-secondary' }}" data-status="{{ $store->status }}">
+                                            {{ $store->status ? 'Active' : 'Inactive' }}
+                                        </button>
+                                        @else
+                                        <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-secondary' }}">
+                                            {{ $store->status ? 'Active' : 'Inactive' }}
+                                        </span>
+                                        @endcan
+                                    </td>
+                                    @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
+                                    <td class="text-end">
+                                        <button type="button" class="btn btn-sm btn-outline-primary edit-store me-1" title="Edit">
+                                            <i class="bx bx-edit-alt"></i>
+                                        </button>
+                                        @can('delete stores')
+                                        <button type="button" class="btn btn-sm btn-outline-danger delete-store" title="Delete">
+                                            <i class="bx bx-trash"></i>
+                                        </button>
+                                        @endcan
+                                    </td>
+                                    @endif
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        {{ $stores->links() }}
+    </div>
 </div>
 
+<!-- Add / Edit Store Modal -->
 <div class="modal fade" id="storeModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content overflow-hidden">
             <form id="storeForm" method="POST">
                 @csrf
                 <input type="hidden" name="id" id="storeId">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTitle">Add Store</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <div class="modal-header gf-modal-header-luxury">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bx bx-store-alt fs-4"></i>
+                        <div>
+                            <h5 class="modal-title mb-0" id="modalTitle">Add Store</h5>
+                            <small>Enter store details below</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body p-4">
                     <div class="mb-3">
-                        <label class="form-label">Store Name <span class="text-danger">*</span></label>
-                        <input type="text" name="store_name" id="store_name" class="form-control">
+                        <label class="form-label" for="store_name">Store Name <span class="text-danger">*</span></label>
+                        <div class="input-group input-group-merge">
+                            <span class="input-group-text"><i class="bx bx-store"></i></span>
+                            <input type="text" name="store_name" id="store_name" class="form-control" placeholder="e.g. Glamora Flagship Studio" required>
+                        </div>
                         <span class="text-danger small error-store_name"></span>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Phone</label>
-                        <input type="text" name="phone" id="phone" class="form-control">
-                        <span class="text-danger small error-phone"></span>
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="phone">Phone</label>
+                            <div class="input-group input-group-merge">
+                                <span class="input-group-text"><i class="bx bx-phone"></i></span>
+                                <input type="text" name="phone" id="phone" class="form-control" placeholder="Enter phone number">
+                            </div>
+                            <span class="text-danger small error-phone"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="email">Email</label>
+                            <div class="input-group input-group-merge">
+                                <span class="input-group-text"><i class="bx bx-envelope"></i></span>
+                                <input type="email" name="email" id="email" class="form-control" placeholder="store@glamora.com">
+                            </div>
+                            <span class="text-danger small error-email"></span>
+                        </div>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" name="email" id="email" class="form-control">
-                        <span class="text-danger small error-email"></span>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Status</label>
+                        <label class="form-label" for="status">Status</label>
                         <select name="status" id="status" class="form-select">
                             <option value="active" selected>Active</option>
                             <option value="inactive">Inactive</option>
                         </select>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Address</label>
-                        <textarea name="address" id="address" class="form-control" rows="2"></textarea>
+                    <div class="mb-0">
+                        <label class="form-label" for="address">Address</label>
+                        <textarea name="address" id="address" class="form-control" rows="2" placeholder="Enter store address"></textarea>
                         <span class="text-danger small error-address"></span>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                    <button type="submit" class="btn btn-primary" id="saveBtn">Save</button>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary px-4" id="saveBtn">
+                        <i class="bx bx-save me-1"></i> Save Store
+                    </button>
                 </div>
             </form>
         </div>
@@ -139,6 +327,7 @@ $(document).ready(function() {
         paging: false,
         info: false,
         lengthChange: false,
+        searching: true,
         order: [[1, 'asc']],
         columnDefs: [{ targets: 0, orderable: false }],
         drawCallback: function() {
@@ -149,63 +338,105 @@ $(document).ready(function() {
         }
     });
 
-    $('#storeForm').on('submit', function(e) {
-        e.preventDefault();
-        var formData = $(this).serialize();
-        var id = $('#storeId').val();
-        var url = id ? '{{ route('admin.stores.update', ':id') }}'.replace(':id', id) : '{{ route('admin.stores.store') }}';
-        var type = id ? 'PUT' : 'POST';
+    // View Switcher (Cards vs Table)
+    $('#btnCardView').on('click', function() {
+        $(this).addClass('active');
+        $('#btnTableView').removeClass('active');
+        $('#storesCardGrid').removeClass('gf-hidden');
+        $('#storesTableSection').addClass('gf-hidden');
+    });
 
+    $('#btnTableView').on('click', function() {
+        $(this).addClass('active');
+        $('#btnCardView').removeClass('active');
+        $('#storesTableSection').removeClass('gf-hidden');
+        $('#storesCardGrid').addClass('gf-hidden');
+    });
+
+    // Filter Pills & Live Search
+    function applyStoreFilters() {
+        var statusFilter = $('#storeStatusPills .gf-filter-pill.active').data('filter');
+        var query = ($('#storeSearchInput').val() || '').toLowerCase().trim();
+
+        $('.store-card-col').each(function() {
+            var $col = $(this);
+            var matchesStatus = statusFilter === 'all' || String($col.data('status')) === String(statusFilter);
+            var matchesSearch = !query || ($col.data('search') || '').indexOf(query) !== -1;
+            $col.toggleClass('gf-hidden', !(matchesStatus && matchesSearch));
+        });
+
+        table.search(query).draw();
+    }
+
+    $('#storeStatusPills').on('click', '.gf-filter-pill', function() {
+        $('#storeStatusPills .gf-filter-pill').removeClass('active');
+        $(this).addClass('active');
+        applyStoreFilters();
+    });
+
+    $('#storeSearchInput').on('input', applyStoreFilters);
+
+    // jQuery Validation + AJAX Submit
+    $('#storeForm').validate({
+        submitHandler: function(form) {
+            var formData = $(form).serialize();
+            var id = $('#storeId').val();
+            var url = id ? '{{ route('admin.stores.update', ':id') }}'.replace(':id', id) : '{{ route('admin.stores.store') }}';
+            var type = id ? 'PUT' : 'POST';
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData + '&_method=' + type,
+                success: function(res) {
+                    $('#storeModal').modal('hide');
+                    $('#storeForm')[0].reset();
+                    setFlesh('success', res.message || 'Store saved successfully');
+                    location.reload();
+                },
+                error: function(xhr) {
+                    $('#storeForm .text-danger.small').empty();
+                    if (xhr.status === 422 && xhr.responseJSON?.errors) {
+                        var errors = xhr.responseJSON.errors;
+                        $.each(errors, function(field, messages) {
+                            $('.error-' + field).text(messages[0]);
+                        });
+                    } else {
+                        var err = xhr.responseJSON?.message || 'Something went wrong';
+                        setFlesh('error', err);
+                    }
+                }
+            });
+        }
+    });
+
+    $(document).on('click', '.edit-store', function() {
+        var id = $(this).closest('[data-id]').attr('data-id');
+        var url = '{{ route('admin.stores.edit', ':id') }}'.replace(':id', id);
         $.ajax({
             url: url,
-            type: 'POST',
-            data: formData + '&_method=' + type,
-            success: function(res) {
-                $('#storeModal').modal('hide');
-                $('#storeForm')[0].reset();
-                setFlesh('success', res.message || 'Store saved successfully');
-                location.reload();
-            },
-            error: function(xhr) {
-                $('#storeForm .text-danger.small').empty();
-                if (xhr.status === 422 && xhr.responseJSON?.errors) {
-                    var errors = xhr.responseJSON.errors;
-                    $.each(errors, function(field, messages) {
-                        $('.error-' + field).text(messages[0]);
-                    });
-                } else {
-                    var err = xhr.responseJSON?.message || 'Something went wrong';
-                    setFlesh('error', err);
-                }
+            dataType: 'json',
+            success: function(data) {
+                $('#modalTitle').text('Edit Store');
+                $('#storeId').val(data.id);
+                $('#store_name').val(data.store_name);
+                $('#phone').val(data.phone);
+                $('#email').val(data.email);
+                $('#status').val(data.status == 1 ? 'active' : 'inactive');
+                $('#address').val(data.address);
+                $('#storeModal').modal('show');
             }
         });
     });
 
-    $('#storesTable tbody').on('click', '.edit-store', function() {
-        var id = $(this).closest('tr').attr('data-id');
-        var url = '{{ route('admin.stores.edit', ':id') }}'.replace(':id', id);
-        $.ajax({ url: url, dataType: 'json', success: function(data) {
-            $('#modalTitle').text('Edit Store');
-            $('#storeId').val(data.id);
-            $('#store_name').val(data.store_name);
-            $('#phone').val(data.phone);
-            $('#email').val(data.email);
-            $('#status').val(data.status == 1 ? 'active' : 'inactive');
-            $('#address').val(data.address);
-            $('#storeModal').modal('show');
-        } });
-    });
-
-    $('#storesTable tbody').on('click', '.delete-store', function() {
-        var btn = $(this);
-        var id = btn.closest('tr').attr('data-id');
+    $(document).on('click', '.delete-store', function() {
+        var id = $(this).closest('[data-id]').attr('data-id');
         var url = '{{ route('admin.stores.destroy', ':id') }}'.replace(':id', id);
         Swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#d33',
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.isConfirmed) {
@@ -214,7 +445,7 @@ $(document).ready(function() {
                     type: 'POST',
                     data: { _token: '{{ csrf_token() }}', _method: 'DELETE' },
                     success: function(res) {
-                        btn.closest('tr').remove();
+                        $('[data-id="' + id + '"]').remove();
                         setFlesh('success', res.message || 'Store deleted');
                     }
                 });
@@ -222,17 +453,16 @@ $(document).ready(function() {
         });
     });
 
-    $('#storesTable tbody').on('click', '.toggle-status', function() {
+    $(document).on('click', '.toggle-status', function() {
         var btn = $(this);
-        var id = btn.closest('tr').attr('data-id');
+        var id = btn.closest('[data-id]').attr('data-id');
         var url = '{{ route('admin.stores.toggle-status', ':id') }}'.replace(':id', id);
-        var status = $(this).attr('data-status');
+        var status = btn.attr('data-status');
         Swal.fire({
             title: 'Are you sure?',
             text: "You want to " + (status == 1 ? 'deactivate' : 'activate') + " this store?",
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
             confirmButtonText: 'Yes, change it!'
         }).then((result) => {
             if (result.isConfirmed) {
@@ -242,13 +472,17 @@ $(document).ready(function() {
                     data: { _token: '{{ csrf_token() }}' },
                     success: function(res) {
                         if (res.success) {
-                            btn.toggleClass('btn-success btn-secondary');
-                            btn.text(res.status ? 'Active' : 'Inactive');
-                            btn.attr('data-status', res.status);
+                            $('[data-id="' + id + '"] .toggle-status').each(function() {
+                                $(this)
+                                    .toggleClass('btn-success btn-secondary')
+                                    .text(res.status ? 'Active' : 'Inactive')
+                                    .attr('data-status', res.status);
+                            });
+                            $('[data-id="' + id + '"]').attr('data-status', res.status ? '1' : '0');
                             setFlesh('success', res.message);
                         }
                     },
-                    error: function(xhr) {
+                    error: function() {
                         setFlesh('error', 'Something went wrong');
                     }
                 });
@@ -262,6 +496,11 @@ $(document).ready(function() {
         $('#storeId').val('');
         $('#status').val('active');
         $('#storeForm .text-danger.small').empty();
+        if ($('#storeForm').data('validator')) {
+            $('#storeForm').validate().resetForm();
+            $('#storeForm .is-invalid').removeClass('is-invalid');
+            $('#storeForm .gf-group-invalid').removeClass('gf-group-invalid');
+        }
     });
 });
 </script>
