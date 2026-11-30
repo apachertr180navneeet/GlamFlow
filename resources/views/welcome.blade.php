@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'GlamFlow') }} - Salon & Spa Management System</title>
+    <title>{{ config('app.name', 'Glamora') }} - Luxury Beauty Management</title>
 
     <link rel="icon" type="image/x-icon" href="{{ asset('assets/admin/img/favicon/favicon.ico') }}" />
     <link rel="shortcut icon" type="image/png" href="{{ asset('assets/admin/img/favicon/favicon-32x32.png') }}" />
@@ -34,7 +34,7 @@
                     <i class="bx bx-spa"></i>
                 </div>
                 <div class="brand-text">
-                    GlamFlow <span class="brand-tag">ERP</span>
+                    Glamora <span class="brand-tag">Luxury</span>
                 </div>
             </a>
 
@@ -56,15 +56,15 @@
     <main>
         <section class="hero">
             <div class="badge-pill">
-                <i class="bx bxs-badge-check"></i> Enterprise Salon & Spa Management Platform
+                <i class="bx bxs-badge-check"></i> Luxury Beauty Management
             </div>
 
             <h1 class="hero-title">
-                Effortless Operations for Modern Salons & Spas
+                Manage Beauty Beautifully.
             </h1>
 
             <p class="hero-subtitle">
-                Welcome to {{ config('app.name', 'GlamFlow') }}. Simplify appointments, manage staff and payroll, process billing, track inventory, and grow customer relationships with complete ease.
+                Welcome to {{ config('app.name', 'Glamora') }}. Simplify appointments, manage staff and payroll, process billing, track inventory, and grow customer relationships with complete ease.
             </p>
 
             <div class="hero-actions">
@@ -165,7 +165,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; {{ date('Y') }} {{ config('app.name', 'GlamFlow') }}. All rights reserved. &bull; <a href="{{ route('admin.login') }}">Admin Login</a></p>
+        <p>&copy; {{ date('Y') }} {{ config('app.name', 'Glamora') }}. All rights reserved. &bull; <a href="{{ route('admin.login') }}">Admin Login</a></p>
     </footer>
 
 </body>

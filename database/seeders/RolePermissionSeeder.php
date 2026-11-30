@@ -176,9 +176,9 @@ class RolePermissionSeeder extends Seeder
         }
 
         $defaultSettings = [
-            'company_name' => 'GlamFlow',
+            'company_name' => 'Glamora',
             'company_phone' => '1234567890',
-            'company_email' => 'info@glamflow.com',
+            'company_email' => 'info@glamora.com',
             'company_address' => '123 Business Street',
             'sms_enabled' => 'false',
             'whatsapp_enabled' => 'false',

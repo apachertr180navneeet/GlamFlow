@@ -31,9 +31,9 @@
     right: 0;
     z-index: 99999 !important;
     background: #ffffff !important;
-    border: 1px solid rgba(197, 160, 89, 0.4);
+    border: 1px solid rgba(183, 110, 121, 0.35);
     border-radius: 12px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 12px 35px rgba(51, 42, 45, 0.18) !important;
     max-height: 230px;
     overflow-y: auto;
     display: none;
@@ -42,14 +42,14 @@
 .custom-ajax-menu .dropdown-item {
     padding: 8px 14px;
     cursor: pointer;
-    border-bottom: 1px solid #f8f9fa;
+    border-bottom: 1px solid #f8f3ef;
     white-space: normal;
     background: #ffffff !important;
 }
 
 .custom-ajax-menu .dropdown-item:hover {
-    background-color: rgba(197, 160, 89, 0.15) !important;
-    color: #9e7d3b;
+    background-color: rgba(232, 199, 184, 0.25) !important;
+    color: #B76E79;
 }
 
 /* Select2 Bootstrap 5 */
@@ -84,9 +84,9 @@
 }
 
 .stylist-tag {
-    background: rgba(197, 160, 89, 0.15);
-    color: #5c4314;
-    border: 1px solid rgba(197, 160, 89, 0.35);
+    background: rgba(232, 199, 184, 0.28);
+    color: #44343A;
+    border: 1px solid rgba(183, 110, 121, 0.35);
     border-radius: 6px;
     padding: 2px 8px;
     font-size: 0.8125rem;
@@ -99,7 +99,7 @@
 .stylist-tag .remove-tag {
     cursor: pointer;
     font-size: 0.95rem;
-    color: #7a5c1e;
+    color: #B76E79;
 }
 
 .stylist-tag .remove-tag:hover {
@@ -117,15 +117,15 @@
 }
 
 .fc-button-primary {
-    background-color: #7367f0 !important;
-    border-color: #7367f0 !important;
+    background-color: #B76E79 !important;
+    border-color: #B76E79 !important;
 }
 
 .fc-button-primary:not(:disabled).fc-button-active,
 .fc-button-primary:not(:disabled):active,
 .fc-button-primary:hover {
-    background-color: #5e50ee !important;
-    border-color: #5e50ee !important;
+    background-color: #9F5964 !important;
+    border-color: #9F5964 !important;
 }
 
 .fc-event {
@@ -411,7 +411,7 @@
 .gf-s-3cb494 { font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-right: 1.5rem; }
 .gf-s-3e9e73 { border-left: 4px solid #dc3545 !important; }
 .gf-s-4046fd { min-width:90px; width:120px; }
-.gf-s-439306 { width: 32px; height: 32px; background: rgba(197, 160, 89, 0.15); }
+.gf-s-439306 { width: 32px; height: 32px; background: rgba(232, 199, 184, 0.18); }
 .gf-s-46c8d8 { background-color: #fff8e1; }
 .gf-s-48a4f8 { width:36px; height:36px; display:flex; align-items:center; justify-content:center; }
 .gf-s-4b08eb { width:32px; height:32px; display:flex; align-items:center; justify-content:center; }
@@ -436,7 +436,7 @@
 .gf-s-7a8df0 { height: 44px; letter-spacing: 1px; }
 .gf-s-7c48a2 { min-width: 32px; }
 .gf-s-7cbe5e { width:160px; }
-.gf-s-7ddff8 { background: linear-gradient(135deg, #c5a059 0%, #9e7d3b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+.gf-s-7ddff8 { background: linear-gradient(135deg, #F5DFD5 0%, #E8C7B8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
 .gf-s-7e99cb { color: #4e5152; font-size: 1.5rem; }
 .gf-s-80d7a7 { min-width: 50px; width: 6%; text-align: center; }
 .gf-s-887513 { width: 42px; height: 42px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.25); }
@@ -449,7 +449,7 @@
 .gf-s-92f3db { padding-left: 1.5rem; }
 .gf-s-933a8e { font-size: 0.85rem; }
 .gf-s-93bb93 { min-height: 180px; }
-.gf-s-955b13 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; letter-spacing: -0.3px; text-transform: none; color: #4e5152; }
+.gf-s-955b13 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; letter-spacing: -0.3px; text-transform: none; color: #FFFFFF; }
 .gf-s-97a832 { font-size: 0.65rem; opacity: 0.85; }
 .gf-s-9bec53 { width:90px; }
 .gf-s-9d7e4e { width: 80px; height: 80px; }
@@ -493,7 +493,7 @@
 .gf-s-e0b864 { white-space: pre-wrap; font-size: 0.9rem; }
 .gf-s-e5b832 { width: ${pct}%; }
 .gf-s-e99916 { font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; }
-.gf-s-eadaf6 { color: #4e5152; }
+.gf-s-eadaf6 { color: #E8C7B8; }
 .gf-s-ebe1a7 { width: 40px; padding-left: 1.5rem; }
 .gf-s-ec9c52 { width: 42px; height: 42px; background: rgba(197, 160, 89, 0.18); border: 1px solid rgba(197, 160, 89, 0.3); }
 .gf-s-f01019 { font-size: 0.75rem; font-weight: 600; }

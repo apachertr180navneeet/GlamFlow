@@ -116,7 +116,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="whatsappMessage" class="form-label fw-semibold">Custom Message</label>
-                    <textarea class="form-control" id="whatsappMessage" rows="4" placeholder="Type your birthday wish here...">Happy Birthday {name}! 🎂🎉 Wishing you a wonderful day filled with joy and happiness. We'd love to see you at {{ config('app.name', 'GlamFlow') }}. Have a great birthday!</textarea>
+                    <textarea class="form-control" id="whatsappMessage" rows="4" placeholder="Type your birthday wish here...">Happy Birthday {name}! 🎂🎉 Wishing you a wonderful day filled with joy and happiness. We'd love to see you at {{ config('app.name', 'Glamora') }}. Have a great birthday!</textarea>
                     <div class="mt-2 d-flex flex-wrap gap-1 align-items-center">
                         <small class="text-muted me-1">Insert Emoji:</small>
                         <button type="button" class="btn btn-outline-secondary btn-sm px-2 py-0 btn-emoji" data-emoji="🎂">🎂</button>

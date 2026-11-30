@@ -10,7 +10,7 @@
             <!-- Brand Logo Header -->
             <div class="text-center mb-4">
                 <a href="{{ route('admin.login') }}" class="d-inline-flex align-items-center mb-3 text-decoration-none">
-                    <span class="auth-brand-title">Glam<span class="auth-brand-title-accent">Flow</span></span>
+                    <span class="auth-brand-title">Glam<span class="auth-brand-title-accent">ora</span></span>
                 </a>
                 <h4 class="mb-1 auth-heading">Forgot Password? 🔒</h4>
                 <p class="text-muted mb-0 auth-subtitle">Enter your email to receive recovery instructions</p>

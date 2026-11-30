@@ -14,15 +14,15 @@
                     <div class="glam-brand-icon">
                         <i class="bx bx-spa"></i>
                     </div>
-                    <span class="glam-brand-name">Glam<span>Flow</span></span>
+                    <span class="glam-brand-name">Glam<span>ora</span></span>
                 </a>
-                <span class="glam-suite-pill">Salon &amp; Spa ERP</span>
+                <span class="glam-suite-pill">Luxury Beauty Management</span>
             </div>
 
             <div class="glam-brand-center">
                 <h1>
-                    Craft effortless <br />
-                    <span class="gold-text">salon &amp; spa luxury.</span>
+                    Manage Beauty <br />
+                    <span class="gold-text">Beautifully.</span>
                 </h1>
                 <p>
                     Run every branch with precision—from seamless client bookings and POS billing to stylist commissions, payroll, and real-time store analytics.
@@ -65,7 +65,7 @@
             <div class="glam-form-inner">
                 <div class="glam-mobile-brand">
                     <a href="{{ route('admin.login') }}" class="text-decoration-none d-inline-flex align-items-center gap-2">
-                        <span class="glam-mobile-brand-text">Glam<span class="glam-mobile-brand-accent">Flow</span></span>
+                        <span class="glam-mobile-brand-text">Glam<span class="glam-mobile-brand-accent">ora</span></span>
                     </a>
                 </div>
 
@@ -88,7 +88,7 @@
                                 id="email"
                                 name="email"
                                 value="{{ old('email') }}"
-                                placeholder="name@glamflow.com"
+                                placeholder="name@glamora.com"
                                 required
                                 autofocus
                             />
@@ -130,7 +130,7 @@
                 </form>
 
                 <div class="glam-login-footer">
-                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'GlamFlow') }}</span>
+                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'Glamora') }}</span>
                     <a href="{{ url('/') }}">
                         <i class="bx bx-arrow-back"></i> Back to Home
                     </a>
