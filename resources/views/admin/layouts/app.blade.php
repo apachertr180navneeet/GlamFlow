@@ -49,6 +49,9 @@
                 <script src="{{asset('assets/admin/vendor/js/menu.js')}}"></script>
                 <script src="{{asset('assets/admin/vendor/libs/apex-charts/apexcharts.js')}}"></script>
                 <script src="{{asset('assets/admin/js/main.js')}}"></script>
+                <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+                <script src="{{asset('assets/admin/js/jquery-validation-init.js')}}"></script>
                 <script src="{{asset('assets/admin/js/dataTable.js')}}"></script>
                 <script src="{{asset('assets/admin/js/bootstrapDataTable.js')}}"></script>
                 <script src="{{asset('assets/admin/js/dashboards-analytics.js')}}"></script>

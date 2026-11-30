@@ -31,6 +31,9 @@
         </div>
         
         <script src="{{asset('assets/admin/vendor/libs/jquery/jquery.js')}}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+        <script src="{{asset('assets/admin/js/jquery-validation-init.js')}}"></script>
         <script src="{{asset('assets/admin/vendor/libs/popper/popper.js')}}"></script>
         <script src="{{asset('assets/admin/vendor/js/bootstrap.js')}}"></script>
         <script src="{{asset('assets/admin/vendor/libs/perfect-scrollbar/perfect-scrollbar.js')}}"></script>

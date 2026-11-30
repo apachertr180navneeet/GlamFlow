@@ -511,3 +511,17 @@
 
 .gf-cursor-pointer { cursor: pointer; }
 .gf-cursor-default { cursor: default; }
+
+/* jQuery Validation Styles */
+.gf-jq-error {
+    color: #dc3545;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.3rem;
+    display: block;
+}
+
+.gf-group-invalid {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.14) !important;
+}
