@@ -108,47 +108,54 @@
              data-id="{{ $store->id }}"
              data-status="{{ $store->status ? '1' : '0' }}"
              data-search="{{ strtolower(($store->store_name ?? '') . ' ' . ($store->phone ?? '') . ' ' . ($store->email ?? '') . ' ' . ($store->address ?? '')) }}">
-            <div class="card gf-store-card h-100">
-                <div class="card-body p-4">
-                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                        <div class="d-flex align-items-center gap-3">
-                            <span class="gf-store-avatar-lg">{{ $initials }}</span>
-                            <div>
-                                <h5 class="fw-bold mb-0">{{ $store->store_name }}</h5>
-                                <small class="text-muted">Studio #{{ $store->id }}</small>
-                            </div>
+            <div class="card gf-store-card-v2 h-100">
+                <div class="gf-store-card-banner">
+                    @can('edit stores')
+                    <button type="button" class="gf-status-pill-btn gf-store-banner-pill toggle-status {{ $store->status ? 'is-active' : 'is-inactive' }}" data-status="{{ $store->status }}">
+                        <span class="gf-status-dot"></span>
+                        <span class="gf-status-text">{{ $store->status ? 'Active' : 'Inactive' }}</span>
+                    </button>
+                    @else
+                    <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-warning' }}">
+                        {{ $store->status ? 'Active' : 'Inactive' }}
+                    </span>
+                    @endcan
+                </div>
+
+                <div class="card-body pt-0 px-4 pb-4">
+                    <div class="d-flex align-items-end gap-3 mb-3">
+                        <span class="gf-store-avatar-overlap">{{ $initials }}</span>
+                        <div class="pb-1">
+                            <h5 class="fw-bold mb-0">{{ $store->store_name }}</h5>
+                            <small class="text-muted">Studio #{{ $store->id }}</small>
                         </div>
-                        @can('edit stores')
-                        <button type="button" class="gf-status-pill-btn toggle-status {{ $store->status ? 'is-active' : 'is-inactive' }}" data-status="{{ $store->status }}">
-                            <span class="gf-status-dot"></span>
-                            <span class="gf-status-text">{{ $store->status ? 'Active' : 'Inactive' }}</span>
-                        </button>
-                        @else
-                        <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-warning' }}">
-                            {{ $store->status ? 'Active' : 'Inactive' }}
-                        </span>
-                        @endcan
                     </div>
 
-                    <div class="gf-store-info-list">
-                        <div class="gf-store-info-chip">
-                            <i class="bx bx-phone"></i>
-                            <span>{{ $store->phone ?: 'No phone added' }}</span>
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-phone"></i> Phone</span>
+                                <div class="gf-store-detail-value">{{ $store->phone ?: 'Not set' }}</div>
+                            </div>
                         </div>
-                        <div class="gf-store-info-chip">
-                            <i class="bx bx-envelope"></i>
-                            <span>{{ $store->email ?: 'No email added' }}</span>
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-envelope"></i> Email</span>
+                                <div class="gf-store-detail-value">{{ $store->email ?: 'Not set' }}</div>
+                            </div>
                         </div>
-                        <div class="gf-store-info-chip">
-                            <i class="bx bx-map"></i>
-                            <span>{{ $store->address ?: 'No address added' }}</span>
+                        <div class="col-12">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-map"></i> Address</span>
+                                <div class="gf-store-detail-value">{{ $store->address ?: 'No address added' }}</div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
-                <div class="gf-store-card-footer">
-                    <small class="text-muted">Manage Studio</small>
+                <div class="gf-store-card-footer mt-auto">
+                    <small class="text-muted"><i class="bx bx-calendar me-1"></i>{{ optional($store->created_at)->format('M Y') ?: 'Studio' }}</small>
                     <div class="d-flex align-items-center gap-2">
                         @can('edit stores')
                         <button type="button" class="btn btn-sm gf-btn-soft-rose edit-store">
@@ -183,10 +190,20 @@
         @endforelse
     </div>
 
+    <!-- Card View Pagination Bar -->
+    <div class="card border-0 mb-4" id="cardPaginationBar">
+        <div class="card-body px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="text-muted small" id="cardPaginationInfo"></div>
+            <nav aria-label="Stores Card Pagination">
+                <ul class="pagination pagination-sm mb-0" id="cardPaginationLinks"></ul>
+            </nav>
+        </div>
+    </div>
+
     <!-- Table View (Toggleable) -->
     <div class="row gf-hidden" id="storesTableSection">
         <div class="col-12">
-            <div class="card border-0 overflow-hidden">
+            <div class="card border-0 overflow-hidden gf-table-wrap">
                 <div class="card-header gf-table-card-header d-flex justify-content-between align-items-center">
                     <div class="d-flex align-items-center gap-3">
                         <span class="gf-section-icon">
@@ -380,6 +397,7 @@ $(document).ready(function() {
         $(this).addClass('active');
         $('#btnTableView').removeClass('active');
         $('#storesCardGrid').removeClass('gf-hidden');
+        $('#cardPaginationBar').removeClass('gf-hidden');
         $('#storesTableSection').addClass('gf-hidden');
     });
 
@@ -388,23 +406,67 @@ $(document).ready(function() {
         $('#btnCardView').removeClass('active');
         $('#storesTableSection').removeClass('gf-hidden');
         $('#storesCardGrid').addClass('gf-hidden');
+        $('#cardPaginationBar').addClass('gf-hidden');
         table.columns.adjust().draw();
     });
 
-    // Filter Pills & Live Search
-    function applyStoreFilters() {
+    // Filter Pills, Live Search & Card Pagination
+    var cardPageSize = 9;
+    var currentCardPage = 1;
+
+    function renderCardPagination() {
         var statusFilter = $('#storeStatusPills .gf-filter-pill.active').data('filter');
         var query = ($('#storeSearchInput').val() || '').toLowerCase().trim();
 
-        $('.store-card-col').each(function() {
+        var $allCards = $('.store-card-col');
+        var $matched = $allCards.filter(function() {
             var $col = $(this);
             var matchesStatus = statusFilter === 'all' || String($col.data('status')) === String(statusFilter);
             var matchesSearch = !query || ($col.data('search') || '').indexOf(query) !== -1;
-            $col.toggleClass('gf-hidden', !(matchesStatus && matchesSearch));
+            return matchesStatus && matchesSearch;
         });
 
+        var total = $matched.length;
+        var totalPages = Math.max(1, Math.ceil(total / cardPageSize));
+        if (currentCardPage > totalPages) currentCardPage = totalPages;
+
+        var startIdx = (currentCardPage - 1) * cardPageSize;
+        var endIdx = Math.min(startIdx + cardPageSize, total);
+
+        $allCards.addClass('gf-hidden');
+        $matched.slice(startIdx, endIdx).removeClass('gf-hidden');
+
+        if (total === 0) {
+            $('#cardPaginationInfo').text('Showing 0 to 0 of 0 entries');
+        } else {
+            $('#cardPaginationInfo').text('Showing ' + (startIdx + 1) + ' to ' + endIdx + ' of ' + total + ' entries');
+        }
+
+        var $links = $('#cardPaginationLinks').empty();
+        var prevDisabled = currentCardPage <= 1 ? ' disabled' : '';
+        $links.append('<li class="page-item' + prevDisabled + '"><a class="page-link" href="javascript:void(0);" data-page="' + (currentCardPage - 1) + '">&laquo;</a></li>');
+        for (var p = 1; p <= totalPages; p++) {
+            var active = p === currentCardPage ? ' active' : '';
+            $links.append('<li class="page-item' + active + '"><a class="page-link" href="javascript:void(0);" data-page="' + p + '">' + p + '</a></li>');
+        }
+        var nextDisabled = currentCardPage >= totalPages ? ' disabled' : '';
+        $links.append('<li class="page-item' + nextDisabled + '"><a class="page-link" href="javascript:void(0);" data-page="' + (currentCardPage + 1) + '">&raquo;</a></li>');
+    }
+
+    function applyStoreFilters() {
+        currentCardPage = 1;
+        renderCardPagination();
+        var query = ($('#storeSearchInput').val() || '').toLowerCase().trim();
         table.search(query).draw();
     }
+
+    $('#cardPaginationLinks').on('click', 'a.page-link', function() {
+        var page = parseInt($(this).data('page'), 10);
+        if (!isNaN(page) && !$(this).closest('.page-item').hasClass('disabled')) {
+            currentCardPage = page;
+            renderCardPagination();
+        }
+    });
 
     $('#storeStatusPills').on('click', '.gf-filter-pill', function() {
         $('#storeStatusPills .gf-filter-pill').removeClass('active');
@@ -413,6 +475,7 @@ $(document).ready(function() {
     });
 
     $('#storeSearchInput').on('input', applyStoreFilters);
+    renderCardPagination();
 
     // jQuery Validation + AJAX Submit
     $('#storeForm').validate({
