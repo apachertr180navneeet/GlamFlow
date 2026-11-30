@@ -14,8 +14,8 @@
                     Manage your salon studios, contact channels, and operational availability.
                 </p>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-                <div class="btn-group" role="group" aria-label="View Switcher">
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="d-inline-flex align-items-center gap-2" role="group" aria-label="View Switcher">
                     <button type="button" class="btn gf-dash-hero-btn-light active" id="btnCardView">
                         <i class="bx bx-grid-alt me-1"></i> Cards
                     </button>
@@ -185,7 +185,7 @@
                 </div>
                 <div class="card-body pt-3">
                     <div class="table-responsive text-nowrap">
-                        <table class="table table-hover align-middle" id="storesTable">
+                        <table class="table table-hover align-middle w-100" id="storesTable">
                             <thead class="table-light">
                                 <tr>
                                     <th>S.No.</th>
@@ -328,6 +328,8 @@ $(document).ready(function() {
         info: false,
         lengthChange: false,
         searching: true,
+        autoWidth: false,
+        dom: 't',
         order: [[1, 'asc']],
         columnDefs: [{ targets: 0, orderable: false }],
         drawCallback: function() {
@@ -351,6 +353,7 @@ $(document).ready(function() {
         $('#btnCardView').removeClass('active');
         $('#storesTableSection').removeClass('gf-hidden');
         $('#storesCardGrid').addClass('gf-hidden');
+        table.columns.adjust().draw();
     });
 
     // Filter Pills & Live Search

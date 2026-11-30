@@ -786,7 +786,8 @@
     transition: all 0.2s ease;
 }
 
-.gf-dash-hero-btn-light:hover {
+.gf-dash-hero-btn-light:hover,
+.gf-dash-hero-btn-light.active {
     background: #FFFFFF !important;
     color: #44343A !important;
 }
@@ -1000,5 +1001,27 @@
 }
 
 .gf-modal-header-luxury .btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%);
+    transform: none !important;
+    position: static !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    filter: brightness(0) invert(1) !important;
+    opacity: 0.85 !important;
+    padding: 0.5rem !important;
+    border-radius: 8px !important;
+}
+
+.gf-modal-header-luxury .btn-close:hover {
+    opacity: 1 !important;
+}
+
+/* Ensure DataTables always span full container width */
+table.dataTable {
+    width: 100% !important;
+}
+
+/* Ensure DataTables always span full container width */
+table.dataTable {
+    width: 100% !important;
 }
