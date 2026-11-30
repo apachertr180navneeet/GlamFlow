@@ -981,32 +981,52 @@ body.layout-menu-expanded .layout-overlay,
   font-weight: 600 !important;
 }
 
-/* Pagination Overrides & High-Contrast Typography */
+/* Pagination Overrides — Rose Gold Luxury */
 .pagination {
-  gap: 4px;
+  gap: 6px;
+  align-items: center;
+}
+
+div.dt-container .dt-paging .dt-paging-button,
+div.dt-container .dt-paging .dt-paging-button:hover,
+div.dt-container .dt-paging .dt-paging-button.current,
+div.dt-container .dt-paging .dt-paging-button.current:hover,
+div.dt-container .dt-paging .dt-paging-button.disabled {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .page-item .page-link,
 .pagination li a,
-.pagination li span,
-div.dt-container .dt-paging .dt-paging-button {
-  color: var(--primary-color) !important;
-  background-color: #ffffff !important;
-  border: 1px solid var(--border-color) !important;
+.pagination li span {
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #332A2D !important;
+  background-color: #F8F3EF !important;
+  border: 1px solid #E8C7B8 !important;
   border-radius: 10px !important;
   font-weight: 600 !important;
-  padding: 8px 14px !important;
-  transition: all 0.25s ease !important;
+  font-size: 0.85rem !important;
+  padding: 0 10px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
 }
 
 /* Hover State for Inactive Pagination Buttons */
-.page-item:not(.active) .page-link:hover,
-.pagination li:not(.active) a:hover,
-div.dt-container .dt-paging .dt-paging-button:not(.current):hover {
-  color: #ffffff !important;
-  background: var(--accent-gradient) !important;
+.page-item:not(.active):not(.disabled) .page-link:hover,
+.pagination li:not(.active):not(.disabled) a:hover {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%) !important;
   border-color: transparent !important;
-  box-shadow: 0 4px 12px var(--accent-glow) !important;
+  box-shadow: 0 4px 12px rgba(183, 110, 121, 0.3) !important;
+  transform: translateY(-1px);
 }
 
 /* Active Page Item (Current Page) */
@@ -1014,23 +1034,21 @@ div.dt-container .dt-paging .dt-paging-button:not(.current):hover {
 .page-item.active a,
 .page-item.active span,
 .pagination li.active>a,
-.pagination li.active>span,
-div.dt-container .dt-paging .dt-paging-button.current,
-div.dt-container .dt-paging .dt-paging-button.current:hover {
-  color: #ffffff !important;
-  background: var(--primary-gradient) !important;
+.pagination li.active>span {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%) !important;
   border-color: transparent !important;
-  box-shadow: 0 4px 12px var(--primary-glow) !important;
+  box-shadow: 0 6px 14px rgba(183, 110, 121, 0.35) !important;
 }
 
 /* Disabled State */
 .page-item.disabled .page-link,
-.pagination li.disabled a,
-div.dt-container .dt-paging .dt-paging-button.disabled {
-  color: rgba(92, 58, 33, 0.4) !important;
-  background-color: #FAF8F5 !important;
-  border-color: rgba(92, 58, 33, 0.1) !important;
-  opacity: 0.7;
+.pagination li.disabled a {
+  color: #B4A2A7 !important;
+  background-color: #FAF6F3 !important;
+  border-color: #EFE6E0 !important;
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 /* Links */

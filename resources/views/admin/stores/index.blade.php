@@ -191,13 +191,11 @@
     </div>
 
     <!-- Card View Pagination Bar -->
-    <div class="card border-0 mb-4" id="cardPaginationBar">
-        <div class="card-body px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <div class="text-muted small" id="cardPaginationInfo"></div>
-            <nav aria-label="Stores Card Pagination">
-                <ul class="pagination pagination-sm mb-0" id="cardPaginationLinks"></ul>
-            </nav>
-        </div>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top mb-4" id="cardPaginationBar">
+        <div class="text-muted small fw-medium" id="cardPaginationInfo"></div>
+        <nav aria-label="Stores Card Pagination">
+            <ul class="pagination pagination-sm mb-0" id="cardPaginationLinks"></ul>
+        </nav>
     </div>
 
     <!-- Table View (Toggleable) -->
