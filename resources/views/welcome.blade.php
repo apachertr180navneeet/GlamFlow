@@ -17,415 +17,7 @@
 
     <!-- Boxicons -->
     <link rel="stylesheet" href="{{ asset('assets/admin/vendor/fonts/boxicons.css') }}">
-
-    <style>
-        :root {
-            --bg-dark: #0a0e17;
-            --bg-card: rgba(18, 25, 40, 0.75);
-            --border-color: rgba(255, 255, 255, 0.08);
-            --primary-accent: #6366f1;
-            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
-            --gold-accent: #d4af37;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Ambient background glow */
-        .ambient-glow-1 {
-            position: absolute;
-            top: -15%;
-            left: 20%;
-            width: 600px;
-            height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .ambient-glow-2 {
-            position: absolute;
-            top: 40%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(236, 72, 153, 0.12) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .ambient-glow-3 {
-            position: absolute;
-            bottom: -10%;
-            left: -5%;
-            width: 450px;
-            height: 450px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* Header Navigation */
-        header {
-            position: relative;
-            z-index: 10;
-            border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(12px);
-            background: rgba(10, 14, 23, 0.7);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1.1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .brand-logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: var(--primary-gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 1.4rem;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
-        }
-
-        .brand-text {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: -0.3px;
-        }
-
-        .brand-tag {
-            color: var(--gold-accent);
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-left: 6px;
-        }
-
-        .btn-launch {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.65rem 1.4rem;
-            border-radius: 10px;
-            background: var(--primary-gradient);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-        }
-
-        .btn-launch:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            z-index: 1;
-            padding: 5rem 2rem 3rem;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            border-radius: 50px;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.25);
-            color: #a5b4fc;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 1.8rem;
-        }
-
-        .badge-pill i {
-            color: var(--gold-accent);
-        }
-
-        .hero-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.18;
-            letter-spacing: -1px;
-            margin-bottom: 1.4rem;
-            background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 680px;
-            margin: 0 auto 2.5rem;
-        }
-
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.85rem 2rem;
-            border-radius: 12px;
-            background: var(--primary-gradient);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.25s ease;
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-        }
-
-        .btn-primary-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-secondary-action {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 0.85rem 1.8rem;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.25s ease;
-        }
-
-        .btn-secondary-action:hover {
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-        }
-
-        /* Features Section */
-        .features {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 2rem auto 4rem;
-            padding: 0 2rem;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-desc {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .feature-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(99, 102, 241, 0.4);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-        }
-
-        .feature-icon-wrapper {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            background: rgba(99, 102, 241, 0.12);
-            color: #818cf8;
-            border: 1px solid rgba(99, 102, 241, 0.2);
-        }
-
-        .feature-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.22rem;
-            font-weight: 600;
-            color: #ffffff;
-        }
-
-        .feature-text {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.55;
-        }
-
-        /* Status Banner */
-        .system-status {
-            position: relative;
-            z-index: 1;
-            max-width: 1200px;
-            margin: 0 auto 4rem;
-            padding: 0 2rem;
-            width: 100%;
-        }
-
-        .status-box {
-            background: rgba(18, 25, 40, 0.5);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1.25rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .status-items {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-
-        .status-indicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.88rem;
-            color: #34d399;
-            font-weight: 600;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #34d399;
-            box-shadow: 0 0 10px #34d399;
-        }
-
-        .system-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 4px 12px;
-            border-radius: 6px;
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            font-size: 0.82rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        /* Footer */
-        footer {
-            margin-top: auto;
-            position: relative;
-            z-index: 1;
-            border-top: 1px solid var(--border-color);
-            padding: 1.8rem 2rem;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.88rem;
-            background: rgba(10, 14, 23, 0.5);
-        }
-
-        footer a {
-            color: #a5b4fc;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.3rem;
-            }
-            .hero-subtitle {
-                font-size: 1rem;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="{{ asset('assets/admin/css/welcome.css') }}">
 </head>
 <body>
 
@@ -507,7 +99,7 @@
 
                 <!-- Feature 2 -->
                 <div class="feature-card">
-                    <div class="feature-icon-wrapper" style="color: #38bdf8; background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.2);">
+                    <div class="feature-icon-wrapper icon-sky">
                         <i class="bx bx-id-card"></i>
                     </div>
                     <h3 class="feature-title">Staff & Payroll Operations</h3>
@@ -516,7 +108,7 @@
 
                 <!-- Feature 3 -->
                 <div class="feature-card">
-                    <div class="feature-icon-wrapper" style="color: #34d399; background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.2);">
+                    <div class="feature-icon-wrapper icon-emerald">
                         <i class="bx bx-credit-card"></i>
                     </div>
                     <h3 class="feature-title">POS & Split Billing</h3>
@@ -525,7 +117,7 @@
 
                 <!-- Feature 4 -->
                 <div class="feature-card">
-                    <div class="feature-icon-wrapper" style="color: #fbbf24; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.2);">
+                    <div class="feature-icon-wrapper icon-amber">
                         <i class="bx bx-gift"></i>
                     </div>
                     <h3 class="feature-title">Packages & Client CRM</h3>
@@ -534,7 +126,7 @@
 
                 <!-- Feature 5 -->
                 <div class="feature-card">
-                    <div class="feature-icon-wrapper" style="color: #f472b6; background: rgba(244, 114, 182, 0.12); border-color: rgba(244, 114, 182, 0.2);">
+                    <div class="feature-icon-wrapper icon-pink">
                         <i class="bx bx-closet"></i>
                     </div>
                     <h3 class="feature-title">Laundry & Inventory Cycle</h3>
@@ -543,7 +135,7 @@
 
                 <!-- Feature 6 -->
                 <div class="feature-card">
-                    <div class="feature-icon-wrapper" style="color: #a78bfa; background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.2);">
+                    <div class="feature-icon-wrapper icon-violet">
                         <i class="bx bx-buildings"></i>
                     </div>
                     <h3 class="feature-title">Multi-Branch Architecture</h3>
@@ -563,7 +155,7 @@
                     <span class="system-pill"><i class="bx bx-code-curly"></i> PHP v{{ PHP_VERSION }}</span>
                 </div>
                 <div>
-                    <a href="{{ route('admin.login') }}" style="color: #818cf8; font-size: 0.88rem; font-weight: 500; text-decoration: none;">
+                    <a href="{{ route('admin.login') }}" class="staff-access-link">
                         Staff Access &rarr;
                     </a>
                 </div>

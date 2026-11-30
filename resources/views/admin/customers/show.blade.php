@@ -8,8 +8,8 @@
                 <div class="card-body">
                     <div class="d-flex flex-column flex-md-row align-items-center text-center text-md-start">
                         <div class="flex-shrink-0 mb-3 mb-md-0">
-                            <div class="avatar avatar-xl me-md-4" style="width: 80px; height: 80px;">
-                                <span class="avatar-initial rounded-circle bg-label-primary d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; font-size: 2rem; font-weight: 600;">
+                            <div class="avatar avatar-xl me-md-4 gf-s-9d7e4e">
+                                <span class="avatar-initial rounded-circle bg-label-primary d-flex align-items-center justify-content-center gf-s-1b85b9">
                                     {{ strtoupper(substr($customer->name, 0, 2)) }}
                                 </span>
                             </div>

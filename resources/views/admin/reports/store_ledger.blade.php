@@ -22,15 +22,15 @@
                 <div class="card-body">
                     <form method="GET" action="{{ route('admin.reports.store-ledger') }}" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from', $dateFrom) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to', $dateTo) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store Selection</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store Selection</label>
                             <select name="store_id" id="ledgerReportStore" class="form-select" {{ (auth()->user()->store_id && !$canViewAllStores) ? 'disabled' : '' }}>
                                 <option value="">All Stores (Default)</option>
                                 @foreach($stores as $store)
@@ -44,7 +44,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch Selection</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch Selection</label>
                             <select name="branch_id" id="ledgerReportBranch" class="form-select" {{ (auth()->user()->branch_id && !$canViewAllBranches) ? 'disabled' : '' }}>
                                 <option value="">All Branches (Default)</option>
                                 @foreach($branches as $branch)
@@ -70,18 +70,18 @@
     <!-- Summary KPI Cards -->
     <div class="row mb-4 g-3">
         <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-2">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Sales (Credit)</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Sales (Credit)</span>
                             <h4 class="mb-0 text-success fw-bold">₹{{ number_format($totalSales, 2) }}</h4>
                         </div>
-                        <div class="stat-card-icon bg-label-success rounded-circle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-success rounded-circle gf-s-569f25">
                             <i class="bx bx-trending-up fs-4 text-success"></i>
                         </div>
                     </div>
-                    <div class="pt-2 border-top d-flex justify-content-between text-muted" style="font-size: 0.72rem;">
+                    <div class="pt-2 border-top d-flex justify-content-between text-muted gf-s-dbc8d1">
                         <span class="text-success"><i class="bx bx-money me-1"></i>Cash: ₹{{ number_format($totalCashSales, 2) }} ({{ $totalCashCount }})</span>
                         <span class="text-primary"><i class="bx bx-qr-scan me-1"></i>UPI: ₹{{ number_format($totalUpiSales, 2) }} ({{ $totalUpiCount }})</span>
                     </div>
@@ -89,50 +89,50 @@
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Cash Sales</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Cash Sales</span>
                             <h4 class="mb-0 text-success fw-bold">₹{{ number_format($totalCashSales, 2) }}</h4>
                         </div>
-                        <div class="stat-card-icon bg-label-success rounded-circle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-success rounded-circle gf-s-569f25">
                             <i class="bx bx-money fs-4 text-success"></i>
                         </div>
                     </div>
-                    <div class="pt-2 border-top text-muted" style="font-size: 0.72rem;">
+                    <div class="pt-2 border-top text-muted gf-s-dbc8d1">
                         <span><i class="bx bx-receipt me-1 text-success"></i>Total Cash Txns: <strong class="text-success">{{ $totalCashCount }}</strong></span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">UPI Sales</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">UPI Sales</span>
                             <h4 class="mb-0 text-primary fw-bold">₹{{ number_format($totalUpiSales, 2) }}</h4>
                         </div>
-                        <div class="stat-card-icon bg-label-primary rounded-circle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-primary rounded-circle gf-s-569f25">
                             <i class="bx bx-qr-scan fs-4 text-primary"></i>
                         </div>
                     </div>
-                    <div class="pt-2 border-top text-muted" style="font-size: 0.72rem;">
+                    <div class="pt-2 border-top text-muted gf-s-dbc8d1">
                         <span><i class="bx bx-receipt me-1 text-primary"></i>Total UPI Txns: <strong class="text-primary">{{ $totalUpiCount }}</strong></span>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Expenses (Debit)</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Expenses (Debit)</span>
                             <h4 class="mb-0 text-danger fw-bold">₹{{ number_format($totalExpenses, 2) }}</h4>
                         </div>
-                        <div class="stat-card-icon bg-label-danger rounded-circle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-danger rounded-circle gf-s-569f25">
                             <i class="bx bx-trending-down fs-4 text-danger"></i>
                         </div>
                     </div>
@@ -140,16 +140,16 @@
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Net Ledger Balance</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Net Ledger Balance</span>
                             <h4 class="mb-0 {{ $netBalance >= 0 ? 'text-primary' : 'text-danger' }} fw-bold">
                                 ₹{{ number_format($netBalance, 2) }}
                             </h4>
                         </div>
-                        <div class="stat-card-icon bg-label-primary rounded-circle" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-primary rounded-circle gf-s-569f25">
                             <i class="bx bx-wallet fs-4 text-primary"></i>
                         </div>
                     </div>
@@ -258,7 +258,7 @@
                                     @elseif(strtolower($entry->payment_type) === 'upi')
                                         <span class="badge bg-label-primary"><i class="bx bx-qr-scan me-1"></i>UPI</span>
                                         @if(!empty($entry->upi_reference))
-                                            <small class="text-muted d-block mt-1 font-monospace" style="font-size: 0.72rem;">Ref: {{ $entry->upi_reference }}</small>
+                                            <small class="text-muted d-block mt-1 font-monospace gf-s-dbc8d1">Ref: {{ $entry->upi_reference }}</small>
                                         @endif
                                     @else
                                         <span class="badge bg-label-secondary">{{ $entry->payment_type }}</span>
@@ -283,10 +283,10 @@
                         <tfoot class="table-light fw-bold">
                             <tr>
                                 <td colspan="8" class="text-end py-2 align-middle">
-                                    <span class="badge bg-label-success px-3 py-2 me-2 font-monospace" style="font-size: 0.8rem;">
+                                    <span class="badge bg-label-success px-3 py-2 me-2 font-monospace gf-s-22b62c">
                                         <i class="bx bx-money me-1"></i>CASH SALES: ₹{{ number_format($totalCashSales, 2) }} ({{ $totalCashCount }} txns)
                                     </span>
-                                    <span class="badge bg-label-primary px-3 py-2 me-2 font-monospace" style="font-size: 0.8rem;">
+                                    <span class="badge bg-label-primary px-3 py-2 me-2 font-monospace gf-s-22b62c">
                                         <i class="bx bx-qr-scan me-1"></i>UPI SALES: ₹{{ number_format($totalUpiSales, 2) }} ({{ $totalUpiCount }} txns)
                                     </span>
                                     <span class="text-uppercase text-muted align-middle ms-2">TOTALS:</span>

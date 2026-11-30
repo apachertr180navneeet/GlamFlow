@@ -5,24 +5,24 @@
     <!-- Filter Card -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;">
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789">
                         <i class="bx bx-filter-alt me-2 text-primary"></i>Filter Laundry Report
                     </h5>
                 </div>
                 <div class="card-body mt-3">
                     <form method="GET" action="{{ route('admin.reports.laundry') }}" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store</label>
                             <select name="store_id" id="laundryReportStore" class="form-select" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                                 <option value="">All Stores</option>
                                 @foreach($stores as $store)
@@ -36,7 +36,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch</label>
                             <select name="branch_id" id="laundryReportBranch" class="form-select" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                                 <option value="">All Branches</option>
                                 @foreach($branches as $branch)
@@ -50,7 +50,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Status</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Status</label>
                             <select name="status" class="form-select">
                                 <option value="">All Statuses</option>
                                 <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
@@ -71,14 +71,14 @@
     <!-- Summary Metrics -->
     <div class="row mb-4 g-3">
         <div class="col-12 col-sm-6 col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Orders</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Orders</span>
                             <h2 class="mb-0 text-primary fw-bold">{{ number_format($totalOrdersCount) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-primary rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-primary rounded-circle gf-s-a2eab4">
                             <i class="bx bx-droplet fs-3 text-primary"></i>
                         </div>
                     </div>
@@ -92,14 +92,14 @@
         </div>
 
         <div class="col-12 col-sm-6 col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Laundry Amount</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Laundry Amount</span>
                             <h2 class="mb-0 text-success fw-bold">₹{{ number_format($totalAmount, 2) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-success rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-success rounded-circle gf-s-a2eab4">
                             <i class="bx bx-dollar-circle fs-3 text-success"></i>
                         </div>
                     </div>
@@ -108,14 +108,14 @@
         </div>
 
         <div class="col-12 col-sm-6 col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Sent Items</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Sent Items</span>
                             <h2 class="mb-0 text-info fw-bold">{{ number_format($totalSentQty) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-info rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-info rounded-circle gf-s-a2eab4">
                             <i class="bx bx-export fs-3 text-info"></i>
                         </div>
                     </div>
@@ -124,14 +124,14 @@
         </div>
 
         <div class="col-12 col-sm-6 col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Received Items</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Received Items</span>
                             <h2 class="mb-0 text-warning fw-bold">{{ number_format($totalReceivedQty) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-warning rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-warning rounded-circle gf-s-a2eab4">
                             <i class="bx bx-import fs-3 text-warning"></i>
                         </div>
                     </div>
@@ -143,9 +143,9 @@
     <!-- Item-wise Summary -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;">
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789">
                         <i class="bx bx-package me-2 text-primary"></i>Item-wise Laundry Summary
                     </h5>
                 </div>
@@ -153,11 +153,11 @@
                     <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-left: 1.5rem;">Item</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Sent Qty</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Received Qty</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Pending Qty</th>
-                                <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-right: 1.5rem;">Total Amount</th>
+                                <th class="text-uppercase text-muted gf-s-14834e">Item</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Sent Qty</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Received Qty</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Pending Qty</th>
+                                <th class="text-uppercase text-muted text-end gf-s-3cb494">Total Amount</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -166,7 +166,7 @@
                                     $pendingQty = max(0, $row->total_sent - $row->total_received);
                                 @endphp
                                 <tr>
-                                    <td style="padding-left: 1.5rem;">
+                                    <td class="gf-s-92f3db">
                                         <div class="d-flex align-items-center">
                                             <div class="avatar avatar-sm me-3 bg-label-primary text-primary rounded-circle d-flex align-items-center justify-content-center">
                                                 <i class="bx bx-closet fs-6"></i>
@@ -177,7 +177,7 @@
                                     <td class="text-center fw-semibold text-info">{{ $row->total_sent }}</td>
                                     <td class="text-center fw-semibold text-success">{{ $row->total_received }}</td>
                                     <td class="text-center fw-semibold {{ $pendingQty > 0 ? 'text-danger' : 'text-muted' }}">{{ $pendingQty }}</td>
-                                    <td class="text-end fw-bold text-dark" style="padding-right: 1.5rem;">
+                                    <td class="text-end fw-bold text-dark gf-s-df629b">
                                         ₹{{ number_format($row->total_amount ?? 0, 2) }}
                                     </td>
                                 </tr>
@@ -199,9 +199,9 @@
     <!-- Orders Detail Table -->
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;">
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789">
                         <i class="bx bx-list-ul me-2 text-primary"></i>Laundry Orders List
                     </h5>
                     <div class="d-flex align-items-center gap-2">
@@ -220,19 +220,19 @@
                         <thead class="bg-light">
                             <tr>
                                 @can('pay laundry orders')
-                                <th style="width: 40px; padding-left: 1.5rem;">
+                                <th class="gf-s-ebe1a7">
                                     <input type="checkbox" class="form-check-input" id="reportSelectAll">
                                 </th>
                                 @endcan
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; {{ !auth()->user()->can('pay laundry orders') ? 'padding-left: 1.5rem;' : '' }}">#</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Date</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Store</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Branch</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Items (Sent / Recv)</th>
-                                <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Amount</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Status</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Payment</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-right: 1.5rem;">Remark</th>
+                                <th class="text-uppercase text-muted gf-s-e99916 {{ !auth()->user()->can('pay laundry orders') ? 'ps-4' : '' }}">#</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Date</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Store</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Branch</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Items (Sent / Recv)</th>
+                                <th class="text-uppercase text-muted text-end gf-s-e99916">Amount</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Status</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Payment</th>
+                                <th class="text-uppercase text-muted gf-s-3cb494">Remark</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -243,7 +243,7 @@
                                 @endphp
                                 <tr>
                                     @can('pay laundry orders')
-                                    <td style="padding-left: 1.5rem;">
+                                    <td class="gf-s-92f3db">
                                         @if(!$order->is_paid)
                                         <input type="checkbox" class="form-check-input report-order-checkbox" value="{{ $order->id }}" data-amount="{{ $order->total_amount }}" data-date="{{ $order->order_date ? $order->order_date->format('d M Y') : '' }}">
                                         @else
@@ -251,7 +251,7 @@
                                         @endif
                                     </td>
                                     @endcan
-                                    <td style="{{ !auth()->user()->can('pay laundry orders') ? 'padding-left: 1.5rem;' : '' }}">
+                                    <td class="{{ !auth()->user()->can('pay laundry orders') ? 'ps-4' : '' }}">
                                         <span class="text-muted fw-semibold">#{{ $order->id }}</span>
                                     </td>
                                     <td>
@@ -286,8 +286,8 @@
                                             <span class="badge bg-label-danger px-3 py-2 rounded-pill"><i class="bx bx-x-circle me-1"></i>Unpaid</span>
                                         @endif
                                     </td>
-                                    <td style="padding-right: 1.5rem;">
-                                        <span class="text-muted small text-truncate d-inline-block" style="max-width: 180px;" title="{{ $order->remark }}">{{ $order->remark ?? '-' }}</span>
+                                    <td class="gf-s-df629b">
+                                        <span class="text-muted small text-truncate d-inline-block gf-s-036b31" title="{{ $order->remark }}">{{ $order->remark ?? '-' }}</span>
                                     </td>
                                 </tr>
                             @empty
@@ -301,7 +301,7 @@
                         </tbody>
                         <tfoot>
                             <tr class="table-light fw-bold">
-                                <td colspan="{{ auth()->user()->can('pay laundry orders') ? 6 : 5 }}" class="text-end" style="padding-left: 1.5rem;">Total Listed Amount:</td>
+                                <td colspan="{{ auth()->user()->can('pay laundry orders') ? 6 : 5 }}" class="text-end gf-s-92f3db">Total Listed Amount:</td>
                                 <td class="text-end text-success fs-6 fw-bold">₹{{ number_format($laundryOrders->sum('total_amount'), 2) }}</td>
                                 <td colspan="3"></td>
                             </tr>

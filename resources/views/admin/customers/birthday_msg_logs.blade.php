@@ -14,7 +14,7 @@
                 <div class="card-body">
                     @if($logs->isEmpty())
                         <div class="text-center py-5">
-                            <i class="bx bxl-whatsapp" style="font-size: 3rem; color: #94a3b8;"></i>
+                            <i class="bx bxl-whatsapp gf-s-d7dc8b"></i>
                             <p class="text-muted mt-3 mb-0">No birthday messages sent yet</p>
                         </div>
                     @else
@@ -38,7 +38,7 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar avatar-sm me-2">
-                                                    <span class="avatar-initial rounded-circle bg-label-success d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-weight: 600;">
+                                                    <span class="avatar-initial rounded-circle bg-label-success d-flex align-items-center justify-content-center gf-s-0f25f9">
                                                         {{ $log->customer ? strtoupper(substr($log->customer->name, 0, 2)) : 'NA' }}
                                                     </span>
                                                 </div>

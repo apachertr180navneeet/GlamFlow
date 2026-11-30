@@ -74,7 +74,7 @@
                             <thead>
                                 <tr>
                                     @can('pay laundry orders')
-                                    <th style="width: 40px;">
+                                    <th class="gf-s-d230d1">
                                         <input type="checkbox" class="form-check-input" id="selectAllOrders">
                                     </th>
                                     @endcan
@@ -133,7 +133,7 @@
                                         @endif
                                     </td>
                                     <td>
-                                        <span class="text-truncate d-inline-block" style="max-width: 150px;" title="{{ $order->remark }}">
+                                        <span class="text-truncate d-inline-block gf-s-a4a90c" title="{{ $order->remark }}">
                                             {{ $order->remark ?? '-' }}
                                         </span>
                                     </td>
@@ -244,17 +244,17 @@
                                 <i class="bx bx-plus me-1"></i> Add Item
                             </button>
                         </div>
-                        <div class="invalid-feedback d-block" id="error-order_items" style="display:none !important;"></div>
+                        <div class="invalid-feedback d-block gf-s-ae73b7" id="error-order_items"></div>
                         <div class="table-responsive">
                             <table class="table table-bordered mb-0 align-middle" id="itemsTable">
                                 <thead class="table-light">
                                     <tr>
-                                        <th style="width:40px;">#</th>
-                                        <th style="min-width:180px;">Item <span class="text-danger">*</span></th>
-                                        <th style="min-width:90px; width:120px;">Qty <span class="text-danger">*</span></th>
-                                        <th style="min-width:110px; width:140px;">Price <span class="text-danger">*</span></th>
-                                        <th style="min-width:110px; width:140px;">Total</th>
-                                        <th style="width:50px;"></th>
+                                        <th class="gf-s-907a32">#</th>
+                                        <th class="gf-s-a3a274">Item <span class="text-danger">*</span></th>
+                                        <th class="gf-s-4046fd">Qty <span class="text-danger">*</span></th>
+                                        <th class="gf-s-ce9def">Price <span class="text-danger">*</span></th>
+                                        <th class="gf-s-ce9def">Total</th>
+                                        <th class="gf-s-bd5d2b"></th>
                                     </tr>
                                 </thead>
                                 <tbody id="itemRows">
@@ -301,12 +301,12 @@
                         <table class="table table-bordered align-middle mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th style="width:40px;">#</th>
-                                    <th style="min-width:160px;">Item Name</th>
-                                    <th style="min-width:90px;">Sent Qty</th>
-                                    <th style="min-width:120px;">Previously Received</th>
-                                    <th style="min-width:120px;">Remaining Qty</th>
-                                    <th style="min-width:140px;">Total Received Qty <span class="text-danger">*</span></th>
+                                    <th class="gf-s-907a32">#</th>
+                                    <th class="gf-s-1cf294">Item Name</th>
+                                    <th class="gf-s-b1c5d4">Sent Qty</th>
+                                    <th class="gf-s-c7f080">Previously Received</th>
+                                    <th class="gf-s-c7f080">Remaining Qty</th>
+                                    <th class="gf-s-1f1188">Total Received Qty <span class="text-danger">*</span></th>
                                 </tr>
                             </thead>
                             <tbody id="receiveItemRows">

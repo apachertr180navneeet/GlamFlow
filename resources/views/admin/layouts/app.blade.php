@@ -18,6 +18,7 @@
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/theme-default.css')}}" class="template-customizer-theme-css" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/demo.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/modern-admin.css')}}" />
+        <link rel="stylesheet" href="{{asset('assets/admin/css/admin-pages.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/bootstrapDataTable.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/libs/perfect-scrollbar/perfect-scrollbar.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/libs/apex-charts/apex-charts.css')}}" />
@@ -25,9 +26,6 @@
         <script src="{{asset('assets/admin/js/config.js')}}"></script>
         <link rel="stylesheet" href="{{asset('assets/admin/css/sweet-alert.css')}}" />
         @yield('style')
-        <style>
-            
-        </style>
         
     </head>
     <body>

@@ -30,15 +30,15 @@
                 <div class="card-body border-bottom">
                     <form method="GET" action="{{ route('admin.expenses.index') }}" id="expenseFilterForm" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Category</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Category</label>
                             <select name="category_id" class="form-select">
                                 <option value="">All Categories</option>
                                 @foreach($categories as $category)
@@ -47,7 +47,7 @@
                             </select>
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store</label>
                             <select name="store_id" id="expenseFilterStore" class="form-select" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                                 <option value="">All Stores</option>
                                 @foreach($stores as $store)
@@ -59,7 +59,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch</label>
                             <select name="branch_id" id="expenseFilterBranch" class="form-select" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                                 <option value="">All Branches</option>
                                 @foreach($branches as $branch)

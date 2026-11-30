@@ -12,22 +12,22 @@
     <!-- Filter Card -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;"><i class="bx bx-filter-alt me-2 text-primary"></i>Filter Report</h5>
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789"><i class="bx bx-filter-alt me-2 text-primary"></i>Filter Report</h5>
                 </div>
                 <div class="card-body mt-3">
                     <form method="GET" action="{{ route('admin.reports.staff') }}" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to') }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store</label>
                             <select name="store_id" id="staffReportStore" class="form-select" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                                 <option value="">All Stores</option>
                                 @foreach($stores as $store)
@@ -39,7 +39,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch</label>
                             <select name="branch_id" id="staffReportBranch" class="form-select" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                                 <option value="">All Branches</option>
                                 @foreach($branches as $branch)
@@ -63,54 +63,54 @@
     <!-- Summary KPI Cards -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-sm-6 col-lg-3">
-            <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 12px;">
+            <div class="card border-0 shadow-sm p-3 h-100 gf-s-f9fa07">
                 <div class="d-flex align-items-center">
                     <div class="avatar avatar-md me-3 bg-label-primary p-2 rounded">
                         <i class="bx bx-user fs-3 text-primary"></i>
                     </div>
                     <div>
-                        <small class="text-muted text-uppercase d-block fw-semibold" style="font-size: 0.7rem;">Total Staff Members</small>
+                        <small class="text-muted text-uppercase d-block fw-semibold gf-s-cb8a8e">Total Staff Members</small>
                         <h4 class="mb-0 fw-bold">{{ number_format($staffs->count()) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-sm-6 col-lg-3">
-            <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 12px;">
+            <div class="card border-0 shadow-sm p-3 h-100 gf-s-f9fa07">
                 <div class="d-flex align-items-center">
                     <div class="avatar avatar-md me-3 bg-label-info p-2 rounded">
                         <i class="bx bx-cut fs-3 text-info"></i>
                     </div>
                     <div>
-                        <small class="text-muted text-uppercase d-block fw-semibold" style="font-size: 0.7rem;">Services Delivered</small>
+                        <small class="text-muted text-uppercase d-block fw-semibold gf-s-cb8a8e">Services Delivered</small>
                         <h4 class="mb-0 fw-bold">{{ number_format($staffs->sum('completed_services_count')) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-sm-6 col-lg-3">
-            <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 12px;">
+            <div class="card border-0 shadow-sm p-3 h-100 gf-s-f9fa07">
                 <div class="d-flex align-items-center">
                     <div class="avatar avatar-md me-3 bg-label-success p-2 rounded">
                         <i class="bx bx-rupee fs-3 text-success"></i>
                     </div>
                     <div>
-                        <small class="text-muted text-uppercase d-block fw-semibold" style="font-size: 0.7rem;">Total Sales Share</small>
+                        <small class="text-muted text-uppercase d-block fw-semibold gf-s-cb8a8e">Total Sales Share</small>
                         <h4 class="mb-0 fw-bold text-success">₹{{ number_format($staffs->sum('total_sales_amount'), 2) }}</h4>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-sm-6 col-lg-3">
-            <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 12px;">
+            <div class="card border-0 shadow-sm p-3 h-100 gf-s-f9fa07">
                 <div class="d-flex align-items-center">
                     <div class="avatar avatar-md me-3 bg-label-warning p-2 rounded">
                         <i class="bx bx-wallet fs-3 text-warning"></i>
                     </div>
                     <div>
-                        <small class="text-muted text-uppercase d-block fw-semibold" style="font-size: 0.7rem;">Total Advances</small>
+                        <small class="text-muted text-uppercase d-block fw-semibold gf-s-cb8a8e">Total Advances</small>
                         <h4 class="mb-0 fw-bold text-dark">₹{{ number_format($totalAdvanceAll ?? $staffs->sum('total_advance_amount'), 2) }}</h4>
-                        <div class="mt-1 d-flex gap-1 flex-wrap" style="font-size: 0.68rem;">
+                        <div class="mt-1 d-flex gap-1 flex-wrap gf-s-923ef2">
                             <span class="badge bg-label-warning py-0 px-1">Pending: ₹{{ number_format($totalPendingAdvanceAll ?? $staffs->sum('pending_advance_amount'), 0) }}</span>
                             <span class="badge bg-label-success py-0 px-1">Deducted: ₹{{ number_format($totalDeductedAdvanceAll ?? $staffs->sum('deducted_advance_amount'), 0) }}</span>
                         </div>
@@ -123,27 +123,27 @@
     <!-- Staff Performance Table -->
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;"><i class="bx bx-id-card me-2 text-primary"></i>Staff Sales & Performance</h5>
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789"><i class="bx bx-id-card me-2 text-primary"></i>Staff Sales & Performance</h5>
                 </div>
                 <div class="table-responsive text-nowrap">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="bg-light">
                             <tr>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-left: 1.5rem;">Staff Name</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Store</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Position</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Completed Services</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Sales Amount Share (₹)</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Employee Advances (₹)</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-right: 1.5rem;">Attendance %</th>
+                                <th class="text-uppercase text-muted gf-s-14834e">Staff Name</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Store</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Position</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Completed Services</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Sales Amount Share (₹)</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Employee Advances (₹)</th>
+                                <th class="text-uppercase text-muted gf-s-3cb494">Attendance %</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($staffs as $staff)
                                 <tr>
-                                    <td style="padding-left: 1.5rem;">
+                                    <td class="gf-s-92f3db">
                                         <div class="d-flex align-items-center">
                                             <div class="avatar avatar-sm me-3">
                                                 <span class="avatar-initial rounded-circle bg-label-primary text-primary fw-bold">{{ strtoupper(substr($staff->full_name, 0, 1)) }}</span>
@@ -176,12 +176,12 @@
                                             @if(($staff->total_advance_amount ?? 0) > 0)
                                                 <div class="d-flex gap-1 mt-1 flex-wrap">
                                                     @if(($staff->pending_advance_amount ?? 0) > 0)
-                                                        <span class="badge bg-label-warning py-0 px-1" style="font-size: 0.68rem;" title="Pending to deduct">
+                                                        <span class="badge bg-label-warning py-0 px-1 gf-s-923ef2" title="Pending to deduct">
                                                             Pending: ₹{{ number_format($staff->pending_advance_amount, 2) }}
                                                         </span>
                                                     @endif
                                                     @if(($staff->deducted_advance_amount ?? 0) > 0)
-                                                        <span class="badge bg-label-success py-0 px-1" style="font-size: 0.68rem;" title="Deducted in payroll">
+                                                        <span class="badge bg-label-success py-0 px-1 gf-s-923ef2" title="Deducted in payroll">
                                                             Deducted: ₹{{ number_format($staff->deducted_advance_amount, 2) }}
                                                         </span>
                                                     @endif
@@ -189,13 +189,13 @@
                                             @endif
                                         </div>
                                     </td>
-                                    <td style="padding-right: 1.5rem;">
+                                    <td class="gf-s-df629b">
                                         <div class="d-flex flex-column">
                                             <div class="d-flex justify-content-between align-items-center mb-1">
                                                 <span class="small fw-semibold">{{ number_format($staff->attendance_percentage ?? 0, 1) }}%</span>
                                             </div>
-                                            <div class="progress w-100" style="height: 6px; border-radius: 4px;">
-                                                <div class="progress-bar {{ ($staff->attendance_percentage ?? 0) >= 80 ? 'bg-success' : (($staff->attendance_percentage ?? 0) >= 50 ? 'bg-warning' : 'bg-danger') }}" role="progressbar" style="width: {{ $staff->attendance_percentage ?? 0 }}%;" aria-valuenow="{{ $staff->attendance_percentage ?? 0 }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                            <div class="progress w-100 gf-s-029b57">
+                                                <div class="progress-bar {{ ($staff->attendance_percentage ?? 0) >= 80 ? 'bg-success' : (($staff->attendance_percentage ?? 0) >= 50 ? 'bg-warning' : 'bg-danger') }} gf-w-{{ (int)(round(($staff->attendance_percentage ?? 0) / 5) * 5) }}" role="progressbar" aria-valuenow="{{ $staff->attendance_percentage ?? 0 }}" aria-valuemin="0" aria-valuemax="100"></div>
                                             </div>
                                         </div>
                                     </td>

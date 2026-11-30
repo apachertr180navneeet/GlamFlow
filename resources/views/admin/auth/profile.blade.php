@@ -1,15 +1,4 @@
 @extends('admin.layouts.app')
-@section('style')
-<style>
- .user-image{
-    height: 70px;
-    width: auto;
-    border:1px dotted lightgray;
-    padding:4px;
-    margin: 0 auto;
- }  
-</style>
-@endsection 
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <h5 class="py-2 mb-2">

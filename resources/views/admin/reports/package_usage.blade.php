@@ -5,7 +5,7 @@
     <!-- Header & Filter Card -->
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header d-flex justify-content-between align-items-center bg-transparent border-bottom pb-3">
                     <div>
                         <h4 class="fw-bold mb-0 text-primary">Package Used Summary Report</h4>
@@ -15,15 +15,15 @@
                 <div class="card-body pt-3">
                     <form method="GET" action="{{ route('admin.reports.package-usage') }}" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from', $dateFrom) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to', $dateTo) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Customer</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Customer</label>
                             <select name="customer_id" class="form-select">
                                 <option value="">All Customers</option>
                                 @foreach($customers as $cust)
@@ -32,7 +32,7 @@
                             </select>
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store</label>
                             <select name="store_id" id="pkgReportStore" class="form-select" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                                 <option value="">All Stores</option>
                                 @foreach($stores as $store)
@@ -44,7 +44,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch</label>
                             <select name="branch_id" id="pkgReportBranch" class="form-select" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                                 <option value="">All Branches</option>
                                 @foreach($branches as $branch)
@@ -56,7 +56,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Status</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Status</label>
                             <select name="status" class="form-select">
                                 <option value="">All Statuses</option>
                                 <option value="Active" {{ request('status') == 'Active' ? 'selected' : '' }}>Active</option>
@@ -77,14 +77,14 @@
     <!-- KPI Summary Cards -->
     <div class="row mb-4">
         <div class="col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Packages</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Packages</span>
                             <h2 class="mb-0 text-primary fw-bold">{{ number_format($totalPackages) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-primary rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-primary rounded-circle gf-s-a2eab4">
                             <i class="bx bx-package fs-3 text-primary"></i>
                         </div>
                     </div>
@@ -92,14 +92,14 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Services Allocated</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Services Allocated</span>
                             <h2 class="mb-0 text-info fw-bold">{{ number_format($totalAllocatedQty) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-info rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-info rounded-circle gf-s-a2eab4">
                             <i class="bx bx-list-check fs-3 text-info"></i>
                         </div>
                     </div>
@@ -107,14 +107,14 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Services Used</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Services Used</span>
                             <h2 class="mb-0 text-success fw-bold">{{ number_format($totalUsedQty) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-success rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-success rounded-circle gf-s-a2eab4">
                             <i class="bx bx-check-double fs-3 text-success"></i>
                         </div>
                     </div>
@@ -122,14 +122,14 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Services Remaining</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Services Remaining</span>
                             <h2 class="mb-0 text-warning fw-bold">{{ number_format($totalRemainingQty) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-warning rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-warning rounded-circle gf-s-a2eab4">
                             <i class="bx bx-time-five fs-3 text-warning"></i>
                         </div>
                     </div>
@@ -139,7 +139,7 @@
     </div>
 
     <!-- Package Usage Data Table -->
-    <div class="card shadow-sm border-0" style="border-radius: 12px;">
+    <div class="card shadow-sm border-0 gf-s-f9fa07">
         <div class="card-body">
             <div class="table-responsive text-nowrap">
                 <table class="table table-hover align-middle" id="packageUsageTable">
@@ -246,7 +246,7 @@
                                 <th class="text-center">Allocated</th>
                                 <th class="text-center">Used</th>
                                 <th class="text-center">Remaining</th>
-                                <th style="width: 30%;">Usage Progress</th>
+                                <th class="gf-s-afc576">Usage Progress</th>
                             </tr>
                         </thead>
                         <tbody id="modalServicesBreakdownBody">
@@ -343,7 +343,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="p-2 border rounded text-center bg-light d-flex flex-column justify-content-center align-items-center" style="height: 100%;">
+                                <div class="p-2 border rounded text-center bg-light d-flex flex-column justify-content-center align-items-center gf-s-5e11b4">
                                     <small class="text-muted d-block mb-1">Status</small>
                                     ${statusBadge}
                                 </div>
@@ -364,10 +364,10 @@
                                     <td class="text-center fw-bold ${sb.remaining_qty > 0 ? 'text-warning' : 'text-muted'}">${sb.remaining_qty}</td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <div class="progress w-100 me-2" style="height: 8px;">
-                                                <div class="progress-bar ${barClass}" role="progressbar" style="width: ${pct}%"></div>
+                                            <div class="progress w-100 me-2 gf-s-bafe50">
+                                                <div class="progress-bar ${barClass} gf-s-e5b832" role="progressbar"></div>
                                             </div>
-                                            <small class="fw-semibold text-muted" style="min-width: 35px;">${pct}%</small>
+                                            <small class="fw-semibold text-muted gf-s-51e331">${pct}%</small>
                                         </div>
                                     </td>
                                 </tr>`;

@@ -1,37 +1,5 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    .custom-ajax-wrapper {
-        position: relative;
-    }
-    .custom-ajax-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 1050 !important;
-        background: #ffffff !important;
-        border: 1px solid rgba(0, 0, 0, 0.15);
-        border-radius: 8px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15) !important;
-        max-height: 230px;
-        overflow-y: auto;
-        display: none;
-    }
-    .custom-ajax-menu .dropdown-item {
-        padding: 10px 14px;
-        cursor: pointer;
-        border-bottom: 1px solid #f8f9fa;
-        white-space: normal;
-    }
-    .custom-ajax-menu .dropdown-item:hover {
-        background-color: rgba(105, 108, 255, 0.08) !important;
-        color: #696cff;
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <div class="row">
@@ -51,7 +19,7 @@
                                 <div class="input-group">
                                     <span class="input-group-text bg-white"><i class="bx bx-user text-muted"></i></span>
                                     <input type="text" class="form-control" id="client_search_input" placeholder="Type customer name or mobile to search..." autocomplete="off" required>
-                                    <button type="button" class="btn btn-outline-secondary" id="clear_client_btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                    <button type="button" class="btn btn-outline-secondary gf-hidden" id="clear_client_btn"><i class="bx bx-x"></i></button>
                                 </div>
                                 <input type="hidden" name="customer_id" id="customer_id" required>
                                 <input type="hidden" id="customer_mobile">

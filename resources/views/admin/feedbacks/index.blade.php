@@ -9,7 +9,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Feedbacks</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Feedbacks</span>
                             <h3 class="mb-0">{{ $feedbacks->count() }}</h3>
                         </div>
                         <div class="stat-card-icon stat-icon-purple">
@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Positive (4-5 ★)</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Positive (4-5 ★)</span>
                             <h3 class="mb-0 text-success">{{ $positiveCount }}</h3>
                         </div>
                         <div class="stat-card-icon stat-icon-emerald">
@@ -39,7 +39,7 @@
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-start">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Negative (1-2 ★)</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Negative (1-2 ★)</span>
                             <h3 class="mb-0 text-danger">{{ $negativeCount }}</h3>
                         </div>
                         <div class="stat-card-icon stat-icon-amber">
@@ -64,7 +64,7 @@
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <div class="d-flex align-items-center">
                             <div class="avatar avatar-sm me-3">
-                                <span class="avatar-initial rounded-circle bg-label-primary" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                <span class="avatar-initial rounded-circle bg-label-primary gf-s-8d4897">
                                     {{ substr($staff->staff_name ?? $staff->name, 0, 2) }}
                                 </span>
                             </div>
@@ -76,7 +76,7 @@
                         <div class="text-end">
                             <span class="fw-semibold">{{ number_format($staff->avg_rating, 1) }}</span>
                             <span class="text-muted">/ 5</span>
-                            <div class="text-warning" style="font-size: 0.75rem;">
+                            <div class="text-warning gf-s-a2b44b">
                                 @for($i = 1; $i <= 5; $i++)
                                     @if($i <= round($staff->avg_rating))
                                         <i class="bx bxs-star"></i>
@@ -111,7 +111,7 @@
                         <div class="text-end">
                             <span class="fw-semibold">{{ number_format($service->avg_rating, 1) }}</span>
                             <span class="text-muted">/ 5</span>
-                            <div class="text-warning" style="font-size: 0.75rem;">
+                            <div class="text-warning gf-s-a2b44b">
                                 @for($i = 1; $i <= 5; $i++)
                                     @if($i <= round($service->avg_rating))
                                         <i class="bx bxs-star"></i>

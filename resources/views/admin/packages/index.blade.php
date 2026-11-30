@@ -47,7 +47,7 @@
                                 @if(count($items) > 0)
                                     @foreach($items as $sItem)
                                         @php $sObj = isset($services) ? $services->get($sItem['service_id']) : null; @endphp
-                                        <span class="badge bg-label-primary me-1 mb-1" style="font-size: 0.8rem;">
+                                        <span class="badge bg-label-primary me-1 mb-1 gf-s-22b62c">
                                             {{ $sObj->service_name ?? ('Service #'.$sItem['service_id']) }} <strong>(Qty: {{ $sItem['qty'] }})</strong>
                                         </span>
                                     @endforeach
@@ -187,7 +187,7 @@
                                 <th class="text-center">Allocated</th>
                                 <th class="text-center">Used</th>
                                 <th class="text-center">Remaining</th>
-                                <th style="width: 30%;">Usage Progress</th>
+                                <th class="gf-s-afc576">Usage Progress</th>
                             </tr>
                         </thead>
                         <tbody id="modalServicesBreakdownBody"></tbody>
@@ -277,7 +277,7 @@
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <div class="p-2 border rounded text-center bg-light d-flex flex-column justify-content-center align-items-center" style="height: 100%;">
+                                <div class="p-2 border rounded text-center bg-light d-flex flex-column justify-content-center align-items-center gf-s-5e11b4">
                                     <small class="text-muted d-block mb-1">Status</small>
                                     ${statusBadge}
                                 </div>
@@ -297,10 +297,10 @@
                                     <td class="text-center fw-bold ${sb.remaining_qty > 0 ? 'text-warning' : 'text-muted'}">${sb.remaining_qty}</td>
                                     <td>
                                         <div class="d-flex align-items-center">
-                                            <div class="progress w-100 me-2" style="height: 8px;">
-                                                <div class="progress-bar ${barClass}" role="progressbar" style="width: ${pct}%"></div>
+                                            <div class="progress w-100 me-2 gf-s-bafe50">
+                                                <div class="progress-bar ${barClass} gf-s-e5b832" role="progressbar"></div>
                                             </div>
-                                            <small class="fw-semibold text-muted" style="min-width: 35px;">${pct}%</small>
+                                            <small class="fw-semibold text-muted gf-s-51e331">${pct}%</small>
                                         </div>
                                     </td>
                                 </tr>`;

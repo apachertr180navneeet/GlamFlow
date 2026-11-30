@@ -1,48 +1,5 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    .table-responsive.has-open-dropdown,
-    .card-body.has-open-dropdown,
-    .card.has-open-dropdown,
-    .row.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-        overflow: visible !important;
-    }
-    .custom-ajax-wrapper.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-    }
-    .custom-ajax-wrapper { position: relative; }
-    .custom-ajax-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 99999 !important;
-        background: #ffffff !important;
-        border: 1px solid rgba(197, 160, 89, 0.4);
-        border-radius: 12px;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
-        max-height: 230px;
-        overflow-y: auto;
-        display: none;
-    }
-    .custom-ajax-menu .dropdown-item {
-        padding: 8px 14px;
-        cursor: pointer;
-        border-bottom: 1px solid #f8f9fa;
-        white-space: normal;
-        background: #ffffff !important;
-    }
-    .custom-ajax-menu .dropdown-item:hover {
-        background-color: rgba(197, 160, 89, 0.15) !important;
-        color: #9e7d3b;
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -72,7 +29,7 @@
                                     $custText = $custObj ? ($custObj->name . ($custObj->mobile ? ' (' . $custObj->mobile . ')' : '')) : '';
                                 @endphp
                                 <input type="text" class="form-control @error('customer_id') is-invalid @enderror" id="client_search_input" placeholder="Type name or phone to search customer..." value="{{ $custText }}" autocomplete="off" required>
-                                <button type="button" class="btn btn-outline-secondary" id="clear_client_btn" style="display: {{ $selectedCustId ? 'inline-block' : 'none' }};"><i class="bx bx-x"></i></button>
+                                <button type="button" class="btn btn-outline-secondary {{ ($selectedCustId) ? '' : 'gf-hidden' }}" id="clear_client_btn"><i class="bx bx-x"></i></button>
                             </div>
                             <input type="hidden" name="customer_id" id="customer_id" value="{{ $selectedCustId }}" required>
                             <div class="custom-ajax-menu" id="client_results_menu"></div>
@@ -117,7 +74,7 @@
                                         <div class="input-group">
                                             <span class="input-group-text bg-white"><i class="bx bx-cut text-muted"></i></span>
                                             <input type="text" class="form-control" id="service_search_input" placeholder="Type name to search service to add..." autocomplete="off">
-                                            <button type="button" class="btn btn-outline-secondary" id="clear_service_btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                            <button type="button" class="btn btn-outline-secondary gf-hidden" id="clear_service_btn"><i class="bx bx-x"></i></button>
                                         </div>
                                         <input type="hidden" id="selected_service_id" value="">
                                         <input type="hidden" id="selected_service_name" value="">
@@ -137,10 +94,10 @@
                                     <thead class="table-light">
                                         <tr>
                                             <th>Service Name</th>
-                                            <th style="width: 150px;">Price (₹)</th>
-                                            <th style="width: 160px;">Quantity (Qty) <span class="text-danger">*</span></th>
-                                            <th style="width: 160px;">Subtotal (₹)</th>
-                                            <th style="width: 60px;" class="text-center">Action</th>
+                                            <th class="gf-s-5cb571">Price (₹)</th>
+                                            <th class="gf-s-611bf9">Quantity (Qty) <span class="text-danger">*</span></th>
+                                            <th class="gf-s-611bf9">Subtotal (₹)</th>
+                                            <th class="text-center gf-s-d4260d">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody id="packageServicesBody">
@@ -208,7 +165,7 @@
                                     <tr>
                                         <th>Date</th>
                                         <th>Amount Paid</th>
-                                        <th style="width: 50px; text-align: center;">Act</th>
+                                        <th class="gf-s-c29907">Act</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -233,7 +190,7 @@
 
                     <div class="col-md-4 mb-3">
                         <label class="form-label">Remaining Balance</label>
-                        <input type="text" id="remaining" class="form-control" value="{{ number_format($package->remaining, 2, '.', '') }}" readonly style="background-color: #f8f9fa; font-weight: bold;">
+                        <input type="text" id="remaining" class="form-control gf-s-b829d3" value="{{ number_format($package->remaining, 2, '.', '') }}" readonly>
                     </div>
                 </div>
 

@@ -4,9 +4,6 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<style>
-    .select2-container--bootstrap-5 .select2-selection { min-height: 38px; }
-</style>
 @endsection
 
 @section('content')
@@ -212,15 +209,15 @@
                                 @if($appointment->payment_type)
                                     @if(strtolower($appointment->payment_type) === 'split')
                                         <small class="text-muted d-block">Via: <span class="badge bg-label-info">SPLIT</span></small>
-                                        <small class="text-success d-block" style="font-size: 0.72rem;"><i class="bx bx-money me-1"></i>Cash: ₹{{ number_format($appointment->cash_amount ?? 0, 2) }}</small>
-                                        <small class="text-primary d-block" style="font-size: 0.72rem;"><i class="bx bx-qr-scan me-1"></i>UPI: ₹{{ number_format($appointment->upi_amount ?? 0, 2) }}</small>
+                                        <small class="text-success d-block gf-s-dbc8d1"><i class="bx bx-money me-1"></i>Cash: ₹{{ number_format($appointment->cash_amount ?? 0, 2) }}</small>
+                                        <small class="text-primary d-block gf-s-dbc8d1"><i class="bx bx-qr-scan me-1"></i>UPI: ₹{{ number_format($appointment->upi_amount ?? 0, 2) }}</small>
                                         @if($appointment->upi_reference)
-                                            <small class="text-muted d-block" style="font-size: 0.72rem;">Ref: {{ $appointment->upi_reference }}</small>
+                                            <small class="text-muted d-block gf-s-dbc8d1">Ref: {{ $appointment->upi_reference }}</small>
                                         @endif
                                     @else
                                         <small class="text-muted d-block">Via: <span class="text-uppercase">{{ $appointment->payment_type }}</span></small>
                                         @if(strtolower($appointment->payment_type) === 'upi' && $appointment->upi_reference)
-                                            <small class="text-muted d-block" style="font-size: 0.72rem;">Ref: {{ $appointment->upi_reference }}</small>
+                                            <small class="text-muted d-block gf-s-dbc8d1">Ref: {{ $appointment->upi_reference }}</small>
                                         @endif
                                     @endif
                                 @endif

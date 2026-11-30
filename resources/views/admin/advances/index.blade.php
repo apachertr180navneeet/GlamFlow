@@ -1,50 +1,5 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    .table-responsive.has-open-dropdown,
-    .card-body.has-open-dropdown,
-    .card.has-open-dropdown,
-    .row.has-open-dropdown,
-    .modal-content.has-open-dropdown,
-    .modal-body.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-        overflow: visible !important;
-    }
-    .custom-ajax-wrapper.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-    }
-    .custom-ajax-wrapper { position: relative; }
-    .custom-ajax-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 99999 !important;
-        background: #ffffff !important;
-        border: 1px solid rgba(197, 160, 89, 0.4);
-        border-radius: 12px;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
-        max-height: 230px;
-        overflow-y: auto;
-        display: none;
-    }
-    .custom-ajax-menu .dropdown-item {
-        padding: 8px 14px;
-        cursor: pointer;
-        border-bottom: 1px solid #f8f9fa;
-        white-space: normal;
-        background: #ffffff !important;
-    }
-    .custom-ajax-menu .dropdown-item:hover {
-        background-color: rgba(197, 160, 89, 0.15) !important;
-        color: #9e7d3b;
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -122,7 +77,7 @@
                                 $filterStaffText = $selectedFilterStaff ? ($selectedFilterStaff->full_name . ($selectedFilterStaff->position ? ' (' . $selectedFilterStaff->position . ')' : '')) : '';
                             @endphp
                             <input type="text" class="form-control" id="filter_staff_search_input" placeholder="Type name to search employee..." value="{{ $filterStaffText }}" autocomplete="off">
-                            <button type="button" class="btn btn-outline-secondary" id="clear_filter_staff_btn" style="display: {{ request('staff_id') ? 'inline-block' : 'none' }};"><i class="bx bx-x"></i></button>
+                            <button type="button" class="btn btn-outline-secondary {{ (request('staff_id')) ? '' : 'gf-hidden' }}" id="clear_filter_staff_btn"><i class="bx bx-x"></i></button>
                         </div>
                         <input type="hidden" name="staff_id" id="filter_staff_id" value="{{ request('staff_id') }}">
                         <div class="custom-ajax-menu" id="filter_staff_results_menu"></div>
@@ -226,7 +181,7 @@
                                 </span>
                             </td>
                             <td>
-                                <span class="text-wrap text-muted small" style="max-width: 220px; display: inline-block;">
+                                <span class="text-wrap text-muted small gf-s-2cf5c4">
                                     {{ $advance->reason ?: 'Salary Advance' }}
                                 </span>
                             </td>
@@ -333,7 +288,7 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-white"><i class="bx bx-user text-muted"></i></span>
                                 <input type="text" class="form-control" id="add_staff_search_input" placeholder="Type name or phone to search employee..." autocomplete="off" required>
-                                <button type="button" class="btn btn-outline-secondary" id="clear_add_staff_btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                <button type="button" class="btn btn-outline-secondary gf-hidden" id="clear_add_staff_btn"><i class="bx bx-x"></i></button>
                             </div>
                             <input type="hidden" name="staff_id" id="add_staff_id" required>
                             <div class="custom-ajax-menu" id="add_staff_results_menu"></div>
@@ -402,7 +357,7 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-white"><i class="bx bx-user text-muted"></i></span>
                                 <input type="text" class="form-control" id="edit_staff_search_input" placeholder="Type name or phone to search employee..." autocomplete="off" required>
-                                <button type="button" class="btn btn-outline-secondary" id="clear_edit_staff_btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                <button type="button" class="btn btn-outline-secondary gf-hidden" id="clear_edit_staff_btn"><i class="bx bx-x"></i></button>
                             </div>
                             <input type="hidden" name="staff_id" id="edit_staff_id" required>
                             <div class="custom-ajax-menu" id="edit_staff_results_menu"></div>

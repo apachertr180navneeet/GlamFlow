@@ -17,6 +17,7 @@
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/theme-default.css')}}" class="template-customizer-theme-css" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/demo.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/modern-admin.css')}}" />
+        <link rel="stylesheet" href="{{asset('assets/admin/css/auth.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/libs/perfect-scrollbar/perfect-scrollbar.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/pages/page-auth.css')}}" />
         <script src="{{asset('assets/admin/vendor/js/helpers.js')}}"></script>
@@ -24,7 +25,7 @@
         @yield('style')
         
     </head>
-    <body>
+    <body class="@yield('body_class')">
         <div class="container-xxl">
             @yield('content')
         </div>

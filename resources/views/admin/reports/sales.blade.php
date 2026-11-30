@@ -15,15 +15,15 @@
                 <div class="card-body">
                     <form method="GET" action="{{ route('admin.reports.sales') }}" class="row g-3 align-items-end">
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date From</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date From</label>
                             <input type="date" name="date_from" class="form-control" value="{{ request('date_from', $dateFrom) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-2">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Date To</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Date To</label>
                             <input type="date" name="date_to" class="form-control" value="{{ request('date_to', $dateTo) }}">
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Store</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Store</label>
                             <select name="store_id" id="reportStoreSelect" class="form-select" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                                 <option value="">All Stores</option>
                                 @foreach($stores as $store)
@@ -35,7 +35,7 @@
                             @endif
                         </div>
                         <div class="col-12 col-sm-6 col-md-4 col-xl-3">
-                            <label class="form-label text-uppercase text-muted" style="font-size: 0.75rem; font-weight: 600;">Branch</label>
+                            <label class="form-label text-uppercase text-muted gf-s-f01019">Branch</label>
                             <select name="branch_id" id="reportBranchSelect" class="form-select" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                                 <option value="">All Branches</option>
                                 @foreach($branches as $branch)
@@ -58,14 +58,14 @@
 
     <div class="row mb-4">
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Total Sales (Filtered)</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Total Sales (Filtered)</span>
                             <h2 class="mb-0 text-primary fw-bold">₹{{ number_format($totalSales, 2) }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-primary rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-primary rounded-circle gf-s-a2eab4">
                             <i class="bx bx-wallet fs-3 text-primary"></i>
                         </div>
                     </div>
@@ -73,14 +73,14 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Appointments</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Appointments</span>
                             <h2 class="mb-0 text-info fw-bold">{{ $totalAppointmentsCount }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-info rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-info rounded-circle gf-s-a2eab4">
                             <i class="bx bx-calendar-check fs-3 text-info"></i>
                         </div>
                     </div>
@@ -88,14 +88,14 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card h-100 shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1" style="font-size: 0.75rem; letter-spacing: 0.5px; text-transform: uppercase;">Avg. Sale Value</span>
+                            <span class="d-block text-muted mb-1 gf-s-686564">Avg. Sale Value</span>
                             <h2 class="mb-0 text-success fw-bold">₹{{ $totalAppointmentsCount > 0 ? number_format($totalSales / $totalAppointmentsCount, 2) : '0.00' }}</h2>
                         </div>
-                        <div class="stat-card-icon bg-label-success rounded-circle" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center;">
+                        <div class="stat-card-icon bg-label-success rounded-circle gf-s-a2eab4">
                             <i class="bx bx-trending-up fs-3 text-success"></i>
                         </div>
                     </div>
@@ -106,23 +106,23 @@
 
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;"><i class="bx bx-list-ul me-2 text-primary"></i>Appointment Sales</h5>
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789"><i class="bx bx-list-ul me-2 text-primary"></i>Appointment Sales</h5>
                 </div>
                 <div class="table-responsive text-nowrap">
                     <table class="table table-hover align-middle mb-0" id="appointmentsTable">
                         <thead class="bg-light">
                             <tr>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Date</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Customer</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Service</th>
-                                <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Amount</th>
-                                <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Discount</th>
-                                <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Final Amount</th>
-                                <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Status</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Store</th>
-                                <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Branch</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Date</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Customer</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Service</th>
+                                <th class="text-uppercase text-muted text-end gf-s-e99916">Amount</th>
+                                <th class="text-uppercase text-muted text-end gf-s-e99916">Discount</th>
+                                <th class="text-uppercase text-muted text-end gf-s-e99916">Final Amount</th>
+                                <th class="text-uppercase text-muted text-center gf-s-e99916">Status</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Store</th>
+                                <th class="text-uppercase text-muted gf-s-e99916">Branch</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -205,24 +205,24 @@
 
     <div class="row">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header border-bottom bg-transparent py-3">
-                    <h5 class="card-title mb-0 fw-bold" style="color: #4b5563;"><i class="bx bx-pie-chart-alt-2 me-2 text-primary"></i>Service-wise Sales Breakdown</h5>
+                    <h5 class="card-title mb-0 fw-bold gf-s-106789"><i class="bx bx-pie-chart-alt-2 me-2 text-primary"></i>Service-wise Sales Breakdown</h5>
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive text-nowrap">
                         <table class="table table-hover align-middle mb-0" id="servicesTable">
                             <thead class="bg-light">
                                 <tr>
-                                    <th class="text-uppercase text-muted" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-left: 1.5rem;">Service Name</th>
-                                    <th class="text-uppercase text-muted text-center" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb;">Total Appointments</th>
-                                    <th class="text-uppercase text-muted text-end" style="font-size: 0.75rem; letter-spacing: 0.5px; border-bottom: 2px solid #e5e7eb; padding-right: 1.5rem;">Total Amount</th>
+                                    <th class="text-uppercase text-muted gf-s-14834e">Service Name</th>
+                                    <th class="text-uppercase text-muted text-center gf-s-e99916">Total Appointments</th>
+                                    <th class="text-uppercase text-muted text-end gf-s-3cb494">Total Amount</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($serviceWiseSales as $sale)
                                     <tr>
-                                        <td style="padding-left: 1.5rem;">
+                                        <td class="gf-s-92f3db">
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar avatar-sm me-3 bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center">
                                                     <i class="bx bx-cut fs-6"></i>
@@ -233,7 +233,7 @@
                                         <td class="text-center">
                                             <span class="badge bg-label-secondary px-3 py-2 rounded-pill">{{ $sale->total_count ?? 0 }}</span>
                                         </td>
-                                        <td class="text-end fw-bold text-success" style="padding-right: 1.5rem;">₹{{ number_format($sale->total_sales ?? 0, 2) }}</td>
+                                        <td class="text-end fw-bold text-success gf-s-df629b">₹{{ number_format($sale->total_sales ?? 0, 2) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -35,7 +35,7 @@
                                     @if($log->user)
                                         <div class="d-flex align-items-center">
                                             <div class="avatar avatar-sm me-2">
-                                                <span class="avatar-initial rounded-circle bg-label-primary" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 600;">
+                                                <span class="avatar-initial rounded-circle bg-label-primary gf-s-1345cd">
                                                     {{ strtoupper(substr($log->user->first_name, 0, 1)) }}{{ strtoupper(substr($log->user->last_name, 0, 1)) }}
                                                 </span>
                                             </div>

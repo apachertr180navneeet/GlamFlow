@@ -1,139 +1,5 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    /* Attendance Report Table Container & Horizontal Scroll */
-    .attendance-table-container {
-        position: relative;
-        overflow-x: auto !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        touch-action: pan-x pan-y !important;
-        max-height: 72vh;
-        border-radius: 0 0 12px 12px;
-        scrollbar-width: thin;
-        scrollbar-color: #8e8a84 #f1f3f5;
-    }
-    .attendance-table-container::-webkit-scrollbar {
-        height: 10px !important;
-        width: 10px !important;
-    }
-    .attendance-table-container::-webkit-scrollbar-track {
-        background: #f1f3f5 !important;
-        border-radius: 6px !important;
-    }
-    .attendance-table-container::-webkit-scrollbar-thumb {
-        background: #8e8a84 !important;
-        border-radius: 6px !important;
-        border: 2px solid #f1f3f5 !important;
-    }
-    .attendance-table-container::-webkit-scrollbar-thumb:hover {
-        background: #57585b !important;
-    }
-
-    .attendance-report-table {
-        min-width: 1420px;
-        border-collapse: separate !important;
-        border-spacing: 0 !important;
-    }
-    .attendance-report-table th, 
-    .attendance-report-table td {
-        vertical-align: middle;
-        padding: 0.35rem 0.25rem !important;
-        font-size: 0.78rem;
-    }
-
-    /* Sticky First Column (#) */
-    .attendance-report-table .sticky-col-index {
-        position: sticky !important;
-        left: 0 !important;
-        z-index: 5 !important;
-        background-color: #ffffff !important;
-        width: 44px !important;
-        min-width: 44px !important;
-        max-width: 44px !important;
-        text-align: center;
-        border-right: 1px solid #e9ecef !important;
-    }
-
-    /* Sticky Second Column (Staff Member) */
-    .attendance-report-table .sticky-col-staff {
-        position: sticky !important;
-        left: 44px !important;
-        z-index: 5 !important;
-        background-color: #ffffff !important;
-        min-width: 200px !important;
-        width: 210px !important;
-        max-width: 240px !important;
-        border-right: 2px solid #d0d4d9 !important;
-        box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.08) !important;
-    }
-
-    /* Sticky Header Row */
-    .attendance-report-table thead th {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 6 !important;
-        background-color: #f8f9fa !important;
-    }
-    .attendance-report-table thead .sticky-col-index,
-    .attendance-report-table thead .sticky-col-staff {
-        z-index: 10 !important;
-        background-color: #eef1f5 !important;
-    }
-
-    /* Hover States with sticky preservation */
-    .attendance-report-table tbody tr:hover td {
-        background-color: #f6f8fb !important;
-    }
-    .attendance-report-table tbody tr:hover td.sticky-col-index,
-    .attendance-report-table tbody tr:hover td.sticky-col-staff {
-        background-color: #edf2f7 !important;
-    }
-
-    .status-badge {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 26px;
-        height: 26px;
-        border-radius: 6px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        cursor: default;
-        transition: transform 0.15s ease;
-    }
-    .status-badge:hover {
-        transform: scale(1.15);
-    }
-    .badge-present { background-color: #d1e7dd; color: #0f5132; }
-    .badge-absent { background-color: #f8d7da; color: #842029; }
-    .badge-late { background-color: #fff3cd; color: #664d03; }
-    .badge-half-day { background-color: #e0cffc; color: #3d0a91; }
-    .badge-leave { background-color: #cff4fc; color: #055160; }
-    .badge-holiday { background-color: #e2e3e5; color: #41464b; }
-    .badge-empty { color: #adb5bd; font-weight: normal; font-size: 0.85rem; }
-    .weekend-header { background-color: #fff2f2 !important; color: #dc3545 !important; }
-    .weekend-cell { background-color: #fcf8f8; }
-    
-    @media print {
-        body { background: #fff !important; font-size: 11px !important; }
-        .layout-menu, .layout-navbar, .content-footer, .no-print, .btn, .card-header form, .scroll-hint-bar { display: none !important; }
-        .layout-page { padding: 0 !important; margin: 0 !important; }
-        .content-wrapper { padding: 0 !important; }
-        .container-fluid { padding: 0 !important; max-width: 100% !important; }
-        .card { border: none !important; box-shadow: none !important; }
-        .table-responsive, .attendance-table-container { overflow: visible !important; max-height: none !important; }
-        .attendance-report-table { min-width: 100% !important; }
-        .attendance-report-table .sticky-col-index,
-        .attendance-report-table .sticky-col-staff,
-        .attendance-report-table thead th { position: static !important; box-shadow: none !important; }
-        .status-badge { width: 20px; height: 20px; font-size: 0.65rem; }
-        .card-header { border-bottom: 2px solid #333 !important; }
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <!-- Header with breadcrumb and actions -->
@@ -189,7 +55,7 @@
     </div>
 
     <!-- Filter Card -->
-    <div class="card shadow-sm border-0 mb-4 no-print" style="border-radius: 12px;">
+    <div class="card shadow-sm border-0 mb-4 no-print gf-s-f9fa07">
         <div class="card-body py-3">
             <form method="GET" action="{{ route('admin.attendances.report') }}" class="row g-2 align-items-end" id="filterForm">
                 <div class="col-6 col-sm-4 col-md-2">
@@ -324,7 +190,7 @@
     </div>
 
     <!-- Attendance Grid Card -->
-    <div class="card shadow-sm border-0" style="border-radius: 12px;">
+    <div class="card shadow-sm border-0 gf-s-f9fa07">
         <div class="card-header bg-transparent d-flex justify-content-between align-items-center flex-wrap gap-2 py-3 border-bottom">
             <div>
                 <h5 class="card-title mb-0 fw-bold text-dark">
@@ -359,22 +225,22 @@
             <table class="table table-bordered table-hover attendance-report-table mb-0" id="attendanceReportTable">
                 <thead class="table-light sticky-top-header">
                     <tr>
-                        <th class="fw-bold text-center sticky-col-index" style="width: 44px; min-width: 44px; max-width: 44px;">#</th>
-                        <th class="fw-bold sticky-col-staff" style="min-width: 200px; width: 210px;">Staff Member</th>
+                        <th class="fw-bold text-center sticky-col-index gf-s-03505b">#</th>
+                        <th class="fw-bold sticky-col-staff gf-s-b91b25">Staff Member</th>
                         @foreach($dates as $dateItem)
-                            <th class="text-center p-1 {{ $dateItem['is_weekend'] ? 'weekend-header' : '' }}" style="min-width: 32px; font-size: 0.72rem;">
+                            <th class="text-center p-1 {{ $dateItem['is_weekend'] ? 'weekend-header' : '' }} gf-s-7a77cd">
                                 <div class="fw-bold">{{ $dateItem['day'] }}</div>
-                                <div style="font-size: 0.65rem; opacity: 0.85;">{{ $dateItem['day_name'] }}</div>
+                                <div class="gf-s-97a832">{{ $dateItem['day_name'] }}</div>
                             </th>
                         @endforeach
-                        <th class="text-center fw-bold bg-light text-success" title="Present Days" style="min-width: 40px; font-size: 0.75rem;">P</th>
-                        <th class="text-center fw-bold bg-light text-danger" title="Absent Days" style="min-width: 40px; font-size: 0.75rem;">A</th>
-                        <th class="text-center fw-bold bg-light text-info" title="Half Days" style="min-width: 40px; font-size: 0.75rem;">HD</th>
-                        <th class="text-center fw-bold bg-light text-warning" title="Late" style="min-width: 40px; font-size: 0.75rem;">L</th>
-                        <th class="text-center fw-bold bg-light text-primary" title="Leave" style="min-width: 40px; font-size: 0.75rem;">LV</th>
-                        <th class="text-center fw-bold bg-light text-secondary" title="Holiday" style="min-width: 40px; font-size: 0.75rem;">H</th>
-                        <th class="text-center fw-bold bg-light" title="Total Present / Total Days" style="min-width: 60px; font-size: 0.75rem;">Total</th>
-                        <th class="text-center fw-bold bg-light" title="Attendance Percentage" style="min-width: 60px; font-size: 0.75rem;">%</th>
+                        <th class="text-center fw-bold bg-light text-success gf-s-89665a" title="Present Days">P</th>
+                        <th class="text-center fw-bold bg-light text-danger gf-s-89665a" title="Absent Days">A</th>
+                        <th class="text-center fw-bold bg-light text-info gf-s-89665a" title="Half Days">HD</th>
+                        <th class="text-center fw-bold bg-light text-warning gf-s-89665a" title="Late">L</th>
+                        <th class="text-center fw-bold bg-light text-primary gf-s-89665a" title="Leave">LV</th>
+                        <th class="text-center fw-bold bg-light text-secondary gf-s-89665a" title="Holiday">H</th>
+                        <th class="text-center fw-bold bg-light gf-s-4cde51" title="Total Present / Total Days">Total</th>
+                        <th class="text-center fw-bold bg-light gf-s-4cde51" title="Attendance Percentage">%</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -403,16 +269,16 @@
                             <td class="text-center text-muted small sticky-col-index">{{ $index + 1 }}</td>
                             <td class="sticky-col-staff">
                                 <div class="d-flex align-items-center">
-                                    <div class="avatar avatar-xs me-2" style="width: 28px; height: 28px;">
-                                        <span class="avatar-initial rounded-circle bg-label-primary" style="font-size: 0.75rem; font-weight: 600;">
+                                    <div class="avatar avatar-xs me-2 gf-s-d6e124">
+                                        <span class="avatar-initial rounded-circle bg-label-primary gf-s-f01019">
                                             {{ strtoupper(substr($staff->first_name ?? $staff->full_name ?? 'S', 0, 1)) }}
                                         </span>
                                     </div>
                                     <div>
-                                        <div class="fw-semibold text-dark" style="font-size: 0.82rem;">
+                                        <div class="fw-semibold text-dark gf-s-5b9d54">
                                             {{ $staff->full_name ?? ($staff->first_name . ' ' . $staff->last_name) }}
                                         </div>
-                                        <small class="text-muted" style="font-size: 0.7rem;">
+                                        <small class="text-muted gf-s-cb8a8e">
                                             {{ $staff->position ?? 'Staff' }}
                                             @if($staff->branch)
                                                 &bull; {{ $staff->branch->name }}
@@ -472,13 +338,13 @@
                                 </td>
                             @endforeach
 
-                            <td class="text-center fw-bold text-success" style="font-size: 0.8rem;">{{ $presentCount }}</td>
-                            <td class="text-center fw-bold text-danger" style="font-size: 0.8rem;">{{ $absentCount }}</td>
-                            <td class="text-center fw-bold text-info" style="font-size: 0.8rem;">{{ $halfDayCount }}</td>
-                            <td class="text-center fw-bold text-warning" style="font-size: 0.8rem;">{{ $lateCount }}</td>
-                            <td class="text-center fw-bold text-primary" style="font-size: 0.8rem;">{{ $leaveCount }}</td>
-                            <td class="text-center fw-bold text-secondary" style="font-size: 0.8rem;">{{ $holidayCount }}</td>
-                            <td class="text-center fw-bold text-dark" style="font-size: 0.8rem;">
+                            <td class="text-center fw-bold text-success gf-s-22b62c">{{ $presentCount }}</td>
+                            <td class="text-center fw-bold text-danger gf-s-22b62c">{{ $absentCount }}</td>
+                            <td class="text-center fw-bold text-info gf-s-22b62c">{{ $halfDayCount }}</td>
+                            <td class="text-center fw-bold text-warning gf-s-22b62c">{{ $lateCount }}</td>
+                            <td class="text-center fw-bold text-primary gf-s-22b62c">{{ $leaveCount }}</td>
+                            <td class="text-center fw-bold text-secondary gf-s-22b62c">{{ $holidayCount }}</td>
+                            <td class="text-center fw-bold text-dark gf-s-22b62c">
                                 {{ $effectiveAttended }} <small class="text-muted">/ {{ $daysInMonth }}</small>
                             </td>
                             <td class="text-center">
@@ -490,7 +356,7 @@
                                         default => 'bg-label-danger'
                                     };
                                 @endphp
-                                <span class="badge {{ $pctColor }}" style="font-size: 0.72rem;">{{ $attendancePercent }}%</span>
+                                <span class="badge {{ $pctColor }} gf-s-dbc8d1">{{ $attendancePercent }}%</span>
                             </td>
                         </tr>
                     @empty

@@ -1,86 +1,171 @@
-@extends('admin.layouts.login_layout') 
-@section('content') 
+@extends('admin.layouts.login_layout')
 
-<div class="d-flex align-items-center justify-content-center min-vh-100" style="position: relative; overflow: hidden; padding: 20px 0;">
-    
-    <!-- Background Art Blobs -->
-    <div style="position: absolute; width: 350px; height: 350px; background: radial-gradient(circle, rgba(218,164,100,0.15) 0%, transparent 70%); top: 10%; left: 10%; pointer-events: none; z-index: -1;"></div>
-    <div style="position: absolute; width: 400px; height: 400px; background: radial-gradient(circle, rgba(232,221,180,0.2) 0%, transparent 70%); bottom: 10%; right: 10%; pointer-events: none; z-index: -1;"></div>
+@section('body_class', 'glam-login-body')
 
-    <div class="card p-4" style="max-width: 440px; width: 100%; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.3) !important;">
-        <div class="card-body p-2">
-            <!-- Brand Logo Header -->
-            <div class="text-center mb-4">
-                <a href="{{ route('admin.login') }}" class="d-inline-flex align-items-center mb-3 text-decoration-none">
-                    <span style="font-family: 'Outfit', sans-serif; font-size: 2.1rem; font-weight: 800; color: #4e5152; letter-spacing: -0.5px;">Glam<span style="color: #787169;">Flow</span></span>
+@section('content')
+<div class="glam-login-wrapper">
+    <div class="glam-login-card">
+        <!-- Left Brand Panel (60%) -->
+        <div class="glam-login-brand">
+            <div class="glam-orb"></div>
+
+            <div class="glam-brand-top">
+                <a href="{{ route('admin.login') }}" class="glam-brand-badge">
+                    <div class="glam-brand-icon">
+                        <i class="bx bx-spa"></i>
+                    </div>
+                    <span class="glam-brand-name">Glam<span>Flow</span></span>
                 </a>
-                <h4 class="mb-1" style="color: #2C1A0E; font-weight: 700;">Welcome back! 👋</h4>
-                <p class="text-muted mb-0" style="font-size: 0.9rem;">Sign-in to access your operator dashboard</p>
+                <span class="glam-suite-pill">Salon &amp; Spa ERP</span>
             </div>
 
-            <!-- Login Form -->
-            <form action="{{ route('admin.login.post') }}" class="mb-3" method="POST">
-                @csrf
-                
-                <div class="mb-3">
-                    <label for="email" class="form-label">Email or Username</label>
-                    <div class="input-group input-group-merge">
-                        <span class="input-group-text"><i class="bx bx-envelope"></i></span>
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required autofocus />
+            <div class="glam-brand-center">
+                <h1>
+                    Craft effortless <br />
+                    <span class="gold-text">salon &amp; spa luxury.</span>
+                </h1>
+                <p>
+                    Run every branch with precision—from seamless client bookings and POS billing to stylist commissions, payroll, and real-time store analytics.
+                </p>
+
+                <div class="glam-showcase-card">
+                    <div class="glam-showcase-header">
+                        <span class="glam-showcase-title">
+                            <span class="glam-live-dot"></span>
+                            Unified Operations Overview
+                        </span>
+                        <span class="glam-showcase-sync">Real-time Sync</span>
                     </div>
-                    @error('email')
-                        <div class="text-danger mt-1" style="font-size: 0.8rem;">{{ $message }}</div>
-                    @enderror
+                    <div class="glam-kpi-grid">
+                        <div class="glam-kpi-box">
+                            <div class="glam-kpi-label"><i class="bx bx-calendar-check"></i> Bookings</div>
+                            <div class="glam-kpi-value">Smart POS</div>
+                        </div>
+                        <div class="glam-kpi-box">
+                            <div class="glam-kpi-label"><i class="bx bx-user-check"></i> Stylists</div>
+                            <div class="glam-kpi-value">Payroll</div>
+                        </div>
+                        <div class="glam-kpi-box">
+                            <div class="glam-kpi-label"><i class="bx bx-trending-up"></i> Insights</div>
+                            <div class="glam-kpi-value">Analytics</div>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="mb-4">
-                    <div class="d-flex justify-content-between mb-1">
-                        <label class="form-label mb-0" for="password">Password</label>
-                        <a href="{{ route('admin.forget.password.get') }}" class="text-primary text-decoration-none" style="font-size: 0.85rem;"><small>Forgot Password?</small></a>
-                    </div>
-                    <div class="input-group input-group-merge">
-                        <span class="input-group-text"><i class="bx bx-lock-alt"></i></span>
-                        <input type="password" id="password" class="form-control" name="password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" required />
-                        <span class="input-group-text cursor-pointer toggle-password" style="cursor: pointer;"><i class="bx bx-hide"></i></span>
-                    </div>
-                    @error('password')
-                        <div class="text-danger mt-1" style="font-size: 0.8rem;">{{ $message }}</div>
-                    @enderror
+            </div>
+
+            <div class="glam-brand-bottom">
+                <span class="glam-pill-tag"><i class="bx bx-store-alt"></i> Multi-Branch Ready</span>
+                <span class="glam-pill-tag"><i class="bx bx-gift"></i> Client Loyalty &amp; Wishes</span>
+                <span class="glam-pill-tag"><i class="bx bx-shield-quarter"></i> Role-Based Security</span>
+            </div>
+        </div>
+
+        <!-- Right Form Panel (40%) -->
+        <div class="glam-login-form-panel">
+            <div class="glam-form-inner">
+                <div class="glam-mobile-brand">
+                    <a href="{{ route('admin.login') }}" class="text-decoration-none d-inline-flex align-items-center gap-2">
+                        <span class="glam-mobile-brand-text">Glam<span class="glam-mobile-brand-accent">Flow</span></span>
+                    </a>
                 </div>
 
-                <div class="mb-3">
-                    <button class="btn btn-primary d-grid w-100 py-3" type="submit">Sign In</button>
+                <div class="glam-form-header">
+                    <span class="eyebrow"><span class="eyebrow-dot"></span> Admin Portal</span>
+                    <h2>Welcome back</h2>
+                    <p>Sign in with your credentials to access your dashboard.</p>
                 </div>
-            </form>
+
+                <form action="{{ route('admin.login.post') }}" method="POST" id="loginForm">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label glam-field-label">Email Address</label>
+                        <div class="input-group glam-input-group">
+                            <span class="input-group-text"><i class="bx bx-envelope"></i></span>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                value="{{ old('email') }}"
+                                placeholder="name@glamflow.com"
+                                required
+                                autofocus
+                            />
+                        </div>
+                        @error('email')
+                            <div class="text-danger mt-1 auth-error-text">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label class="form-label glam-field-label mb-0" for="password">Password</label>
+                            <a href="{{ route('admin.forget.password.get') }}" class="glam-forgot-link">Forgot Password?</a>
+                        </div>
+                        <div class="input-group glam-input-group">
+                            <span class="input-group-text"><i class="bx bx-lock-alt"></i></span>
+                            <input
+                                type="password"
+                                id="password"
+                                class="form-control"
+                                name="password"
+                                placeholder="Enter your password"
+                                aria-describedby="password"
+                                required
+                            />
+                            <span class="input-group-text toggle-password" title="Show/Hide Password">
+                                <i class="bx bx-hide"></i>
+                            </span>
+                        </div>
+                        @error('password')
+                            <div class="text-danger mt-1 auth-error-text">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <button class="glam-submit-btn" type="submit" id="loginSubmitBtn">
+                        <span>Sign In to Dashboard</span>
+                        <i class="bx bx-right-arrow-alt fs-5"></i>
+                    </button>
+                </form>
+
+                <div class="glam-login-footer">
+                    <span>&copy; {{ date('Y') }} {{ config('app.name', 'GlamFlow') }}</span>
+                    <a href="{{ url('/') }}">
+                        <i class="bx bx-arrow-back"></i> Back to Home
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
-
 @endsection
 
 @section('script')
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // Password visibility toggle
     const toggleBtn = document.querySelector(".toggle-password");
     const passwordInput = document.querySelector("#password");
-    
+
     if (toggleBtn && passwordInput) {
         toggleBtn.addEventListener("click", function() {
-            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
-            passwordInput.setAttribute("type", type);
-            
-            // Toggle icon classes
+            const isPassword = passwordInput.getAttribute("type") === "password";
+            passwordInput.setAttribute("type", isPassword ? "text" : "password");
+
             const icon = toggleBtn.querySelector("i");
             if (icon) {
-                if (type === "text") {
-                    icon.classList.remove("bx-hide");
-                    icon.classList.add("bx-show");
-                } else {
-                    icon.classList.remove("bx-show");
-                    icon.classList.add("bx-hide");
-                }
+                icon.classList.toggle("bx-hide", !isPassword);
+                icon.classList.toggle("bx-show", isPassword);
             }
+        });
+    }
+
+    const loginForm = document.getElementById("loginForm");
+    const submitBtn = document.getElementById("loginSubmitBtn");
+    if (loginForm && submitBtn) {
+        loginForm.addEventListener("submit", function() {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing In...';
         });
     }
 });

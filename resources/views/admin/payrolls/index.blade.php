@@ -26,7 +26,7 @@
 <table class="table table-hover">
                 <thead>
                     <tr>
-                        <th style="width: 40px;"><input type="checkbox" class="form-check-input" id="checkAllPayrolls"></th>
+                        <th class="gf-s-d230d1"><input type="checkbox" class="form-check-input" id="checkAllPayrolls"></th>
                         <th>Staff</th>
                         <th>Month</th>
                         <th>Year</th>
@@ -34,9 +34,9 @@
                         <th>Attendance Deductions</th>
                         <th>Advance Deduction</th>
                         <th>Net Amount</th>
-                        <th style="width:90px;">Status</th>
+                        <th class="gf-s-9bec53">Status</th>
                         @if(auth()->user()->can('view payrolls') || auth()->user()->can('edit payrolls') || auth()->user()->can('delete payrolls'))
-                        <th style="width:160px;">Actions</th>
+                        <th class="gf-s-7cbe5e">Actions</th>
                         @endif
                     </tr>
                 </thead>
@@ -50,8 +50,8 @@
                         </td>
                         <td>
                             <div class="d-flex align-items-center">
-                                <div class="avatar avatar-sm me-3" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
-                                    <span class="avatar-initial rounded-circle bg-label-primary" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:600;">
+                                <div class="avatar avatar-sm me-3 gf-s-4b08eb">
+                                    <span class="avatar-initial rounded-circle bg-label-primary gf-s-f85a07">
                                         {{ strtoupper(substr($payroll->staff->full_name ?? '--', 0, 2)) }}
                                     </span>
                                 </div>

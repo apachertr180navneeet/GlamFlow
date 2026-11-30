@@ -24,10 +24,10 @@
                         <th>Start Date</th>
                         <th>End Date</th>
                         <th>Reason</th>
-                        <th style="width:90px;">Status</th>
+                        <th class="gf-s-9bec53">Status</th>
                         <th>Admin Remarks</th>
                         @if(auth()->user()->can('approve leave requests') || auth()->user()->can('delete leave requests'))
-                        <th style="width:140px;">Actions</th>
+                        <th class="gf-s-7a1ab9">Actions</th>
                         @endif
                     </tr>
                 </thead>
@@ -36,8 +36,8 @@
                     <tr id="leave-row-{{ $leave->id }}">
                         <td>
                             <div class="d-flex align-items-center">
-                                <div class="avatar avatar-sm me-3" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
-                                    <span class="avatar-initial rounded-circle bg-label-primary" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:600;">
+                                <div class="avatar avatar-sm me-3 gf-s-4b08eb">
+                                    <span class="avatar-initial rounded-circle bg-label-primary gf-s-f85a07">
                                         {{ strtoupper(substr($leave->staff->full_name ?? '--', 0, 2)) }}
                                     </span>
                                 </div>

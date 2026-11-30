@@ -2,84 +2,6 @@
 
 @section('style')
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-<style>
-    .services-table th {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: #566a7f;
-        background-color: #f8f9fa;
-        padding: 10px 12px;
-        border-bottom: 1px solid #e9ecef;
-    }
-    .services-table td {
-        padding: 10px 12px;
-        vertical-align: top;
-        border-bottom: 1px solid #f1f3f5;
-    }
-    .table-responsive.has-open-dropdown,
-    .card-body.has-open-dropdown,
-    .card.has-open-dropdown,
-    .row.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-        overflow: visible !important;
-    }
-    .service-row.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-    }
-    .custom-ajax-wrapper.has-open-dropdown {
-        position: relative !important;
-        z-index: 9999 !important;
-    }
-    .custom-ajax-wrapper { position: relative; }
-    .custom-ajax-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 99999 !important;
-        background: #ffffff !important;
-        border: 1px solid rgba(197, 160, 89, 0.4);
-        border-radius: 12px;
-        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25) !important;
-        max-height: 230px;
-        overflow-y: auto;
-        display: none;
-    }
-    .custom-ajax-menu .dropdown-item {
-        padding: 8px 14px;
-        cursor: pointer;
-        border-bottom: 1px solid #f8f9fa;
-        white-space: normal;
-        background: #ffffff !important;
-    }
-    .custom-ajax-menu .dropdown-item:hover {
-        background-color: rgba(197, 160, 89, 0.15) !important;
-        color: #9e7d3b;
-    }
-    .stylist-tag {
-        background: rgba(197, 160, 89, 0.15);
-        color: #5c4314;
-        border: 1px solid rgba(197, 160, 89, 0.35);
-        border-radius: 6px;
-        padding: 2px 8px;
-        font-size: 0.8125rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-weight: 500;
-    }
-    .stylist-tag .remove-tag {
-        cursor: pointer;
-        font-size: 0.95rem;
-        color: #7a5c1e;
-    }
-    .stylist-tag .remove-tag:hover {
-        color: #d9534f;
-    }
-</style>
 @endsection
 
 @section('content')
@@ -135,7 +57,7 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-white"><i class="bx bx-user text-muted"></i></span>
                                 <input type="text" class="form-control @error('customer_id') is-invalid @enderror" id="client_search_input" placeholder="Type name or phone to search client..." value="{{ old('customer_id') ? ($customers->firstWhere('id', old('customer_id'))->name ?? '') : '' }}" autocomplete="off" required>
-                                <button type="button" class="btn btn-outline-secondary" id="clear_client_btn" style="display: {{ old('customer_id') ? 'inline-block' : 'none' }}"><i class="bx bx-x"></i></button>
+                                <button type="button" class="btn btn-outline-secondary {{ (old('customer_id')) ? '' : 'gf-hidden' }}" id="clear_client_btn"><i class="bx bx-x"></i></button>
                             </div>
                             <input type="hidden" name="customer_id" id="customer_id" value="{{ old('customer_id') }}" required>
                             <div class="custom-ajax-menu" id="client_results_menu"></div>
@@ -159,15 +81,15 @@
                         </button>
                     </div>
                     <div class="card-body p-0">
-                        <div class="table-responsive" style="min-height: 180px;">
+                        <div class="table-responsive gf-s-93bb93">
                             <table class="table table-borderless services-table mb-0">
                                 <thead>
                                     <tr>
-                                        <th style="min-width: 200px; width: 32%;">Service <span class="text-danger">*</span></th>
-                                        <th style="min-width: 220px; width: 36%;">Stylist(s)</th>
-                                        <th style="min-width: 110px; width: 14%;">Price (₹)</th>
-                                        <th style="min-width: 100px; width: 12%;">Duration (min)</th>
-                                        <th style="min-width: 50px; width: 6%; text-align: center;">Action</th>
+                                        <th class="gf-s-060a19">Service <span class="text-danger">*</span></th>
+                                        <th class="gf-s-9e26c1">Stylist(s)</th>
+                                        <th class="gf-s-d549fe">Price (₹)</th>
+                                        <th class="gf-s-d447b5">Duration (min)</th>
+                                        <th class="gf-s-80d7a7">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="servicesContainer">
@@ -178,7 +100,7 @@
                                                 <div class="input-group input-group-sm">
                                                     <span class="input-group-text bg-white py-1 px-2"><i class="bx bx-cut text-muted"></i></span>
                                                     <input type="text" class="form-control service-search-input" placeholder="Search service..." autocomplete="off" required>
-                                                    <button type="button" class="btn btn-outline-secondary btn-sm clear-service-btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                                    <button type="button" class="btn btn-outline-secondary btn-sm clear-service-btn gf-hidden"><i class="bx bx-x"></i></button>
                                                 </div>
                                                 <input type="hidden" class="item-service" name="items[0][service_id]" required>
                                                 <div class="custom-ajax-menu service-results-menu"></div>
@@ -186,9 +108,9 @@
                                         </td>
                                         <td>
                                             <div class="custom-ajax-wrapper stylist-picker-wrapper">
-                                                <div class="form-control form-control-sm d-flex flex-wrap align-items-center gap-1 stylist-box" style="min-height: 38px; cursor: pointer;">
+                                                <div class="form-control form-control-sm d-flex flex-wrap align-items-center gap-1 stylist-box gf-s-7892b0">
                                                     <div class="selected-tags d-flex flex-wrap gap-1"></div>
-                                                    <input type="text" class="border-0 flex-grow-1 stylist-search-input bg-transparent shadow-none" placeholder="Search Stylist(s)..." style="outline: none; min-width: 80px; font-size: 0.85rem;" autocomplete="off">
+                                                    <input type="text" class="border-0 flex-grow-1 stylist-search-input bg-transparent shadow-none gf-s-505600" placeholder="Search Stylist(s)..." autocomplete="off">
                                                 </div>
                                                 <div class="hidden-staff-inputs"></div>
                                                 <div class="custom-ajax-menu stylist-results-menu"></div>
@@ -631,7 +553,7 @@
                             <div class="input-group input-group-sm">
                                 <span class="input-group-text bg-white py-1 px-2"><i class="bx bx-cut text-muted"></i></span>
                                 <input type="text" class="form-control service-search-input" placeholder="Search service..." autocomplete="off" required>
-                                <button type="button" class="btn btn-outline-secondary btn-sm clear-service-btn" style="display: none;"><i class="bx bx-x"></i></button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm clear-service-btn gf-hidden"><i class="bx bx-x"></i></button>
                             </div>
                             <input type="hidden" class="item-service" name="items[${itemIndex}][service_id]" required>
                             <div class="custom-ajax-menu service-results-menu"></div>
@@ -639,9 +561,9 @@
                     </td>
                     <td>
                         <div class="custom-ajax-wrapper stylist-picker-wrapper">
-                            <div class="form-control form-control-sm d-flex flex-wrap align-items-center gap-1 stylist-box" style="min-height: 38px; cursor: pointer;">
+                            <div class="form-control form-control-sm d-flex flex-wrap align-items-center gap-1 stylist-box gf-s-7892b0">
                                 <div class="selected-tags d-flex flex-wrap gap-1"></div>
-                                <input type="text" class="border-0 flex-grow-1 stylist-search-input bg-transparent shadow-none" placeholder="Search Stylist(s)..." style="outline: none; min-width: 80px; font-size: 0.85rem;" autocomplete="off">
+                                <input type="text" class="border-0 flex-grow-1 stylist-search-input bg-transparent shadow-none gf-s-505600" placeholder="Search Stylist(s)..." autocomplete="off">
                             </div>
                             <div class="hidden-staff-inputs"></div>
                             <div class="custom-ajax-menu stylist-results-menu"></div>

@@ -19,7 +19,7 @@
                 <div class="card-body">
                     @if($birthdays->isEmpty())
                         <div class="text-center py-5">
-                            <i class="bx bx-gift" style="font-size: 3rem; color: #94a3b8;"></i>
+                            <i class="bx bx-gift gf-s-d7dc8b"></i>
                             <p class="text-muted mt-3 mb-0">No birthdays this month</p>
                         </div>
                     @else
@@ -27,7 +27,7 @@
                             <table class="table table-hover" id="birthdaysTable">
                                 <thead>
                                     <tr>
-                                        <th style="width: 40px;">
+                                        <th class="gf-s-d230d1">
                                             <div class="form-check">
                                                 <input class="form-check-input" type="checkbox" id="selectAll">
                                             </div>
@@ -46,7 +46,7 @@
                                     @php
                                         $isToday = \Carbon\Carbon::parse($customer->dob)->format('m-d') === $today;
                                     @endphp
-                                    <tr @if($isToday) style="background-color: #fff8e1;" @endif>
+                                    <tr class="gf-s-46c8d8" @if($isToday) @endif>
                                         <td>
                                             <div class="form-check">
                                                 <input class="form-check-input customer-checkbox" type="checkbox"
@@ -59,7 +59,7 @@
                                         <td>
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar avatar-sm me-3">
-                                                    <span class="avatar-initial rounded-circle {{ $isToday ? 'bg-label-warning' : 'bg-label-primary' }} d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; font-weight: 600;">
+                                                    <span class="avatar-initial rounded-circle {{ $isToday ? 'bg-label-warning' : 'bg-label-primary' }} d-flex align-items-center justify-content-center gf-s-acd945">
                                                         {{ strtoupper(substr($customer->name, 0, 2)) }}
                                                     </span>
                                                 </div>
@@ -136,7 +136,7 @@
                 </div>
                 <div class="mb-2">
                     <label class="form-label fw-semibold small text-muted">Preview:</label>
-                    <div class="border rounded p-3 bg-light" id="messagePreview" style="white-space: pre-wrap; font-size: 0.9rem;"></div>
+                    <div class="border rounded p-3 bg-light gf-s-e0b864" id="messagePreview"></div>
                 </div>
             </div>
             <div class="modal-footer">

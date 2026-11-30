@@ -27,8 +27,8 @@
                     <tr>
                         <td>
                             <div class="d-flex align-items-center">
-                                <div class="avatar avatar-sm me-3" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
-                                    <span class="avatar-initial rounded-circle bg-label-primary" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:600;">
+                                <div class="avatar avatar-sm me-3 gf-s-4b08eb">
+                                    <span class="avatar-initial rounded-circle bg-label-primary gf-s-f85a07">
                                         {{ strtoupper(substr($commission->staff->name ?? '--', 0, 2)) }}
                                     </span>
                                 </div>

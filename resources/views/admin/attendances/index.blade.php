@@ -1,86 +1,10 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    /* Attendance Management Table Container & Scroll */
-    .attendance-mgmt-container {
-        position: relative;
-        overflow-x: auto !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        touch-action: pan-x pan-y !important;
-        max-height: 72vh;
-        border-radius: 0 0 12px 12px;
-        scrollbar-width: thin;
-        scrollbar-color: #8e8a84 #f1f3f5;
-    }
-    .attendance-mgmt-container::-webkit-scrollbar {
-        height: 10px !important;
-        width: 10px !important;
-    }
-    .attendance-mgmt-container::-webkit-scrollbar-track {
-        background: #f1f3f5 !important;
-        border-radius: 6px !important;
-    }
-    .attendance-mgmt-container::-webkit-scrollbar-thumb {
-        background: #8e8a84 !important;
-        border-radius: 6px !important;
-        border: 2px solid #f1f3f5 !important;
-    }
-    .attendance-mgmt-container::-webkit-scrollbar-thumb:hover {
-        background: #57585b !important;
-    }
-
-    .attendance-management-table {
-        min-width: 1380px;
-        border-collapse: separate !important;
-        border-spacing: 0 !important;
-    }
-    .attendance-management-table th,
-    .attendance-management-table td {
-        vertical-align: middle;
-    }
-
-    /* Sticky Employee Column */
-    .attendance-management-table .sticky-col-emp {
-        position: sticky !important;
-        left: 0 !important;
-        z-index: 5 !important;
-        background-color: #ffffff !important;
-        min-width: 220px !important;
-        width: 240px !important;
-        max-width: 260px !important;
-        border-right: 2px solid #d0d4d9 !important;
-        box-shadow: 4px 0 8px -2px rgba(0, 0, 0, 0.08) !important;
-    }
-
-    /* Sticky Header */
-    .attendance-management-table thead th {
-        position: sticky !important;
-        top: 0 !important;
-        z-index: 6 !important;
-        background-color: #f8f9fa !important;
-    }
-    .attendance-management-table thead .sticky-col-emp {
-        z-index: 10 !important;
-        background-color: #eef1f5 !important;
-    }
-
-    /* Row Hover */
-    .attendance-management-table tbody tr:hover td {
-        background-color: #f6f8fb !important;
-    }
-    .attendance-management-table tbody tr:hover td.sticky-col-emp {
-        background-color: #edf2f7 !important;
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <div class="row mb-4">
         <div class="col-12">
-            <div class="card shadow-sm border-0" style="border-radius: 12px;">
+            <div class="card shadow-sm border-0 gf-s-f9fa07">
                 <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                     <div>
                         <h5 class="card-title mb-0">Attendance Management</h5>
@@ -116,22 +40,22 @@
                 </div>
 
                 <div class="table-responsive attendance-mgmt-container">
-                    <table class="table table-hover align-middle mb-0 attendance-management-table" style="white-space: nowrap; font-size: 0.875rem;">
+                    <table class="table table-hover align-middle mb-0 attendance-management-table gf-s-32c208">
                         <thead class="table-light border-bottom">
                             <tr>
-                                <th scope="col" class="py-3 px-3 text-secondary fw-medium sticky-col-emp" style="min-width: 220px;">Employee</th>
+                                <th scope="col" class="py-3 px-3 text-secondary fw-medium sticky-col-emp gf-s-6c98a1">Employee</th>
                                 
                                 @foreach (range(1, $daysInMonth) as $day)
                                     @php
                                         $dayOfWeek = \Carbon\Carbon::createFromDate($year, $month, $day)->format('D');
                                     @endphp
-                                    <th scope="col" class="text-center px-1 py-2" style="min-width: 32px;">
-                                        <div class="text-dark fw-bold" style="font-size: 0.85rem;">{{ $day }}</div>
-                                        <div class="text-muted" style="font-size: 0.7rem;">{{ $dayOfWeek }}</div>
+                                    <th scope="col" class="text-center px-1 py-2 gf-s-7c48a2">
+                                        <div class="text-dark fw-bold gf-s-933a8e">{{ $day }}</div>
+                                        <div class="text-muted gf-s-cb8a8e">{{ $dayOfWeek }}</div>
                                     </th>
                                 @endforeach
                                 
-                                <th scope="col" class="text-center py-3 px-3 text-secondary fw-medium" style="min-width: 80px;">Total</th>
+                                <th scope="col" class="text-center py-3 px-3 text-secondary fw-medium gf-s-193b97">Total</th>
                             </tr>
                         </thead>
                         <tbody class="border-top-0">
@@ -139,20 +63,20 @@
                             <tr>
                                 <td class="px-3 py-2 sticky-col-emp">
                                     <div class="d-flex align-items-center">
-                                        <div class="avatar avatar-sm me-3" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;">
-                                            <span class="avatar-initial rounded-circle bg-label-primary" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:600;">
+                                        <div class="avatar avatar-sm me-3 gf-s-48a4f8">
+                                            <span class="avatar-initial rounded-circle bg-label-primary gf-s-ced7fc">
                                                 {{ strtoupper(substr($staff->full_name ?? '--', 0, 2)) }}
                                             </span>
                                         </div>
                                         
                                         <div>
-                                            <div class="d-flex align-items-center mb-0 text-dark fw-bold" style="font-size: 0.9rem;">
+                                            <div class="d-flex align-items-center mb-0 text-dark fw-bold gf-s-27895a">
                                                 {{ $staff->full_name }}
                                                 @if(auth()->id() == ($staff->user_id ?? 0))
-                                                <span class="badge bg-secondary ms-2" style="font-size: 0.65rem; border-radius: 4px;">It's you</span>
+                                                <span class="badge bg-secondary ms-2 gf-s-6c7fef">It's you</span>
                                                 @endif
                                             </div>
-                                            <div class="text-muted" style="font-size: 0.8rem;">Staff</div>
+                                            <div class="text-muted gf-s-22b62c">Staff</div>
                                         </div>
                                     </div>
                                 </td>
@@ -172,8 +96,7 @@
                                         $checkInTime = $attendance && $attendance->check_in ? $attendance->check_in->format('H:i') : '';
                                         $checkOutTime = $attendance && $attendance->check_out ? $attendance->check_out->format('H:i') : '';
                                     @endphp
-                                    <td class="text-center px-1 border-start-0 border-end-0 attendance-cell"
-                                        @if(auth()->user()->can('create attendances') || auth()->user()->can('edit attendances')) style="cursor: pointer;" @else style="cursor: default;" @endif
+                                    <td class="text-center px-1 border-start-0 border-end-0 attendance-cell {{ (auth()->user()->can('create attendances') || auth()->user()->can('edit attendances')) ? 'gf-cursor-pointer' : 'gf-cursor-default' }}"
                                         data-staff="{{ $staff->id }}"
                                         data-date="{{ $currentDate }}"
                                         data-status="{{ $currentStatus }}"
@@ -202,14 +125,14 @@
                                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#0dcaf0" viewBox="0 0 16 16"><path d="M6.428 1.151C6.708.527 7.265 0 8 0s1.292.527 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849Z"/></svg>
                                         @else
                                             <!-- Blue Dash for No Record -->
-                                            <span class="text-primary fw-bold" style="font-size: 0.9rem;">-</span>
+                                            <span class="text-primary fw-bold gf-s-27895a">-</span>
                                         @endif
                                         </div>
                                     </td>
                                 @endforeach
                                 
-                                <td class="text-center px-3 text-dark fw-bold" style="font-size: 0.9rem;">
-                                    {{ $staff->attendances->whereIn('status', ['present', 'late', 'leave', 'holiday', 'half_day'])->count() }} <span class="text-muted fw-normal" style="font-size: 0.8rem;">/ {{ $daysInMonth }}</span>
+                                <td class="text-center px-3 text-dark fw-bold gf-s-27895a">
+                                    {{ $staff->attendances->whereIn('status', ['present', 'late', 'leave', 'holiday', 'half_day'])->count() }} <span class="text-muted fw-normal gf-s-22b62c">/ {{ $daysInMonth }}</span>
                                 </td>
                             </tr>
                             @empty
@@ -356,7 +279,7 @@ $(function() {
                 } else if (status === 'leave') {
                     iconHtml = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="#0dcaf0" viewBox="0 0 16 16"><path d="M6.428 1.151C6.708.527 7.265 0 8 0s1.292.527 1.572 1.151C9.861 1.73 10 2.431 10 3v3.691l5.17 2.585a1.5 1.5 0 0 1 .83 1.342V12a.5.5 0 0 1-.582.493l-5.507-.918-.375 2.253 1.318 1.318A.5.5 0 0 1 10.5 16h-5a.5.5 0 0 1-.354-.854l1.319-1.318-.376-2.253-5.507.918A.5.5 0 0 1 0 12v-1.382a1.5 1.5 0 0 1 .83-1.342L6 6.691V3c0-.568.14-1.271.428-1.849Z"/></svg>';
                 } else {
-                    iconHtml = '<span class="text-primary fw-bold" style="font-size: 0.9rem;">-</span>';
+                    iconHtml = '<span class="text-primary fw-bold gf-s-27895a">-</span>';
                 }
                 
                 cell.find('.status-icon-container').html(iconHtml);

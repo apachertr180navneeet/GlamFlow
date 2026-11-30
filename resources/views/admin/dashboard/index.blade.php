@@ -7,8 +7,8 @@
             <form method="GET" action="{{ route('admin.dashboard') }}" id="dashboardFilterForm">
                 <div class="row align-items-end g-3">
                     <div class="col-md-4">
-                        <label class="form-label text-uppercase text-dark fw-bold mb-2" style="font-size: 0.7rem; letter-spacing: 0.8px;">Store</label>
-                        <select name="store_id" id="dashboardStoreSelect" class="form-select rounded-3 style-glass-input" style="height: 44px;" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
+                        <label class="form-label text-uppercase text-dark fw-bold mb-2 gf-s-88fedb">Store</label>
+                        <select name="store_id" id="dashboardStoreSelect" class="form-select rounded-3 style-glass-input gf-s-317192" {{ (auth()->user()->store_id && !($canViewAllStores ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view stores')))) ? 'disabled' : '' }}>
                             <option value="">All Stores</option>
                             @foreach($stores as $store)
                                 <option value="{{ $store->id }}" {{ (string)($selectedStoreId ?? request('store_id')) === (string)$store->id ? 'selected' : '' }}>{{ $store->store_name ?? $store->name }}</option>
@@ -19,8 +19,8 @@
                         @endif
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label text-uppercase text-dark fw-bold mb-2" style="font-size: 0.7rem; letter-spacing: 0.8px;">Branch</label>
-                        <select name="branch_id" id="dashboardBranchSelect" class="form-select rounded-3 style-glass-input" style="height: 44px;" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
+                        <label class="form-label text-uppercase text-dark fw-bold mb-2 gf-s-88fedb">Branch</label>
+                        <select name="branch_id" id="dashboardBranchSelect" class="form-select rounded-3 style-glass-input gf-s-317192" {{ (auth()->user()->branch_id && !($canViewAllBranches ?? (auth()->user()->hasRole('Admin') || auth()->user()->can('view branches')))) ? 'disabled' : '' }}>
                             <option value="">All Branches</option>
                             @foreach($branches as $branch)
                                 <option value="{{ $branch->id }}" data-store-id="{{ $branch->store_id }}" {{ (string)($selectedBranchId ?? request('branch_id')) === (string)$branch->id ? 'selected' : '' }}>{{ $branch->name }}</option>
@@ -31,10 +31,10 @@
                         @endif
                     </div>
                     <div class="col-md-4 d-flex gap-2">
-                        <button type="submit" class="btn btn-primary flex-grow-1 rounded-3 fw-bold text-white text-uppercase d-flex align-items-center justify-content-center" style="height: 44px; letter-spacing: 1px;">
+                        <button type="submit" class="btn btn-primary flex-grow-1 rounded-3 fw-bold text-white text-uppercase d-flex align-items-center justify-content-center gf-s-7a8df0">
                             <i class="bx bx-filter-alt me-2 fs-5"></i> Filter
                         </button>
-                        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary flex-grow-1 rounded-3 fw-bold text-uppercase d-flex align-items-center justify-content-center" style="height: 44px; letter-spacing: 1px;">
+                        <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary flex-grow-1 rounded-3 fw-bold text-uppercase d-flex align-items-center justify-content-center gf-s-7a8df0">
                             <i class="bx bx-reset me-2 fs-5"></i> Reset
                         </a>
                     </div>
@@ -49,11 +49,11 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Today Revenue</span>
+                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Today Revenue</span>
                             <h4 class="mb-0 fw-bold text-dark">₹{{ number_format($todayRevenue, 2) }}</h4>
                         </div>
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background: rgba(197, 160, 89, 0.18); border: 1px solid rgba(197, 160, 89, 0.3);">
-                            <i class="bx bx-wallet fs-4" style="color: #9e7d3b;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center gf-s-ec9c52">
+                            <i class="bx bx-wallet fs-4 gf-s-5b509d"></i>
                         </div>
                     </div>
                 </div>
@@ -64,11 +64,11 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Monthly Revenue</span>
+                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Monthly Revenue</span>
                             <h4 class="mb-0 fw-bold text-dark">₹{{ number_format($monthlyRevenue, 2) }}</h4>
                         </div>
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background: rgba(78, 81, 82, 0.15); border: 1px solid rgba(78, 81, 82, 0.25);">
-                            <i class="bx bx-line-chart fs-4" style="color: #4e5152;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center gf-s-2d9922">
+                            <i class="bx bx-line-chart fs-4 gf-s-eadaf6"></i>
                         </div>
                     </div>
                 </div>
@@ -79,11 +79,11 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Total Customers</span>
+                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Total Customers</span>
                             <h4 class="mb-0 fw-bold text-dark">{{ $totalCustomers }}</h4>
                         </div>
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.25);">
-                            <i class="bx bx-group fs-4" style="color: #10b981;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center gf-s-887513">
+                            <i class="bx bx-group fs-4 gf-s-139f2f"></i>
                         </div>
                     </div>
                 </div>
@@ -94,11 +94,11 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">New Customers</span>
+                            <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">New Customers</span>
                             <h4 class="mb-0 fw-bold text-dark">{{ $newCustomers }}</h4>
                         </div>
-                        <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background: rgba(229, 169, 60, 0.18); border: 1px solid rgba(229, 169, 60, 0.3);">
-                            <i class="bx bx-user-plus fs-4" style="color: #d97706;"></i>
+                        <div class="rounded-3 d-flex align-items-center justify-content-center gf-s-fef5dc">
+                            <i class="bx bx-user-plus fs-4 gf-s-8d7607"></i>
                         </div>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
         <div class="col-12 col-sm-6 col-md-4 col-xl">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-body p-3">
-                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Today Appts</span>
+                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Today Appts</span>
                     <h5 class="mb-0 fw-bold text-dark">{{ $todayAppointments }}</h5>
                 </div>
             </div>
@@ -118,23 +118,23 @@
         <div class="col-12 col-sm-6 col-md-4 col-xl">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-body p-3">
-                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Completed</span>
-                    <h5 class="mb-0 fw-bold" style="color: #10b981;">{{ $completedAppointments }}</h5>
+                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Completed</span>
+                    <h5 class="mb-0 fw-bold gf-s-139f2f">{{ $completedAppointments }}</h5>
                 </div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-body p-3">
-                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Pending</span>
-                    <h5 class="mb-0 fw-bold" style="color: #f59e0b;">{{ $pendingAppointments }}</h5>
+                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Pending</span>
+                    <h5 class="mb-0 fw-bold gf-s-aba882">{{ $pendingAppointments }}</h5>
                 </div>
             </div>
         </div>
         <div class="col-12 col-sm-6 col-md-4 col-xl">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-body p-3">
-                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Staff Count</span>
+                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Staff Count</span>
                     <h5 class="mb-0 fw-bold text-dark">{{ $staffCount }}</h5>
                 </div>
             </div>
@@ -142,8 +142,8 @@
         <div class="col-12 col-sm-6 col-md-4 col-xl">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-body p-3">
-                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Total Expense</span>
-                    <h5 class="mb-0 fw-bold" style="color: #ef4444;">₹{{ number_format($totalExpense, 2) }}</h5>
+                    <span class="d-block text-muted mb-1 text-uppercase fw-semibold gf-s-c1c863">Total Expense</span>
+                    <h5 class="mb-0 fw-bold gf-s-c4976e">₹{{ number_format($totalExpense, 2) }}</h5>
                 </div>
             </div>
         </div>
@@ -153,22 +153,22 @@
         <div class="col-md-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0 d-flex justify-content-between align-items-center">
-                    <h6 class="card-title mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Daily Revenue</h6>
-                    <span class="badge rounded-pill bg-label-primary" style="font-size: 0.65rem;">Last 7 Days</span>
+                    <h6 class="card-title mb-0 fw-bold text-dark gf-s-27895a">Daily Revenue</h6>
+                    <span class="badge rounded-pill bg-label-primary gf-s-3b4cd3">Last 7 Days</span>
                 </div>
                 <div class="card-body p-3">
-                    <div id="dailyRevenueChart" style="min-height: 250px;"></div>
+                    <div class="gf-s-705e0a" id="dailyRevenueChart"></div>
                 </div>
             </div>
         </div>
         <div class="col-md-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0 d-flex justify-content-between align-items-center">
-                    <h6 class="card-title mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Monthly Revenue</h6>
-                    <span class="badge rounded-pill bg-label-info" style="font-size: 0.65rem;">Monthly Overview</span>
+                    <h6 class="card-title mb-0 fw-bold text-dark gf-s-27895a">Monthly Revenue</h6>
+                    <span class="badge rounded-pill bg-label-info gf-s-3b4cd3">Monthly Overview</span>
                 </div>
                 <div class="card-body p-3">
-                    <div id="monthlyRevenueChart" style="min-height: 250px;"></div>
+                    <div class="gf-s-705e0a" id="monthlyRevenueChart"></div>
                 </div>
             </div>
         </div>
@@ -178,22 +178,22 @@
         <div class="col-md-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0 d-flex justify-content-between align-items-center">
-                    <h6 class="card-title mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Appointment Trend</h6>
-                    <span class="badge rounded-pill bg-label-warning" style="font-size: 0.65rem;">Volume Trend</span>
+                    <h6 class="card-title mb-0 fw-bold text-dark gf-s-27895a">Appointment Trend</h6>
+                    <span class="badge rounded-pill bg-label-warning gf-s-3b4cd3">Volume Trend</span>
                 </div>
                 <div class="card-body p-3">
-                    <div id="appointmentTrendChart" style="min-height: 250px;"></div>
+                    <div class="gf-s-705e0a" id="appointmentTrendChart"></div>
                 </div>
             </div>
         </div>
         <div class="col-md-6">
             <div class="card border-0 shadow-sm rounded-4 h-100 style-glass-card">
                 <div class="card-header bg-transparent border-0 pt-3 px-3 pb-0 d-flex justify-content-between align-items-center">
-                    <h6 class="card-title mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Customer Growth</h6>
-                    <span class="badge rounded-pill bg-label-success" style="font-size: 0.65rem;">New Acquisition</span>
+                    <h6 class="card-title mb-0 fw-bold text-dark gf-s-27895a">Customer Growth</h6>
+                    <span class="badge rounded-pill bg-label-success gf-s-3b4cd3">New Acquisition</span>
                 </div>
                 <div class="card-body p-3">
-                    <div id="customerGrowthChart" style="min-height: 250px;"></div>
+                    <div class="gf-s-705e0a" id="customerGrowthChart"></div>
                 </div>
             </div>
         </div>
@@ -203,30 +203,30 @@
         <div class="col-12">
             <div class="card border-0 shadow-sm rounded-4 style-glass-card">
                 <div class="card-header bg-transparent border-0 d-flex justify-content-between align-items-center pt-3 px-3 pb-0">
-                    <h6 class="card-title mb-0 fw-bold text-dark" style="font-size: 0.9rem;">Recent Appointments</h6>
-                    <a href="{{ route('admin.appointments.index') }}" class="btn btn-sm rounded-pill px-3 fw-bold text-white" style="background: linear-gradient(135deg, #4e5152 0%, #c5a059 100%); border: none; font-size: 0.75rem;">View All</a>
+                    <h6 class="card-title mb-0 fw-bold text-dark gf-s-27895a">Recent Appointments</h6>
+                    <a href="{{ route('admin.appointments.index') }}" class="btn btn-sm rounded-pill px-3 fw-bold text-white gf-s-bb1e22">View All</a>
                 </div>
                 <div class="table-responsive text-nowrap px-3 pb-3 mt-3">
-                    <table class="table table-borderless table-hover mb-0" style="font-size: 0.85rem;">
+                    <table class="table table-borderless table-hover mb-0 gf-s-933a8e">
                         <thead class="border-bottom">
                             <tr>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px; padding-left: 0;">Customer</th>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Service</th>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Staff</th>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Date</th>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px;">Time</th>
-                                <th class="text-uppercase text-muted fw-semibold" style="font-size: 0.65rem; letter-spacing: 0.5px; padding-right: 0;">Status</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-03622b">Customer</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-c1c863">Service</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-c1c863">Staff</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-c1c863">Date</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-c1c863">Time</th>
+                                <th class="text-uppercase text-muted fw-semibold gf-s-d6ea07">Status</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($recentAppointments as $appt)
                             <tr>
-                                <td style="padding-left: 0;" class="fw-semibold text-dark">{{ $appt->customer->full_name ?? $appt->customer->name ?? 'N/A' }}</td>
+                                <td class="fw-semibold text-dark gf-s-db1d6d">{{ $appt->customer->full_name ?? $appt->customer->name ?? 'N/A' }}</td>
                                 <td>{{ $appt->service->service_name ?? 'N/A' }}</td>
                                 <td>{{ $appt->staff->full_name ?? $appt->staff->name ?? 'N/A' }}</td>
                                 <td>{{ $appt->appointment_date ? \Carbon\Carbon::parse($appt->appointment_date)->format('d M Y') : 'N/A' }}</td>
                                 <td>{{ $appt->appointment_date ? \Carbon\Carbon::parse($appt->appointment_date)->format('h:i A') : 'N/A' }}</td>
-                                <td style="padding-right: 0;">
+                                <td class="gf-s-2b89f6">
                                     @php
                                         $statusClass = match($appt->status) {
                                             'completed' => 'bg-label-success',
@@ -239,7 +239,7 @@
                                             default => 'bg-label-secondary'
                                         };
                                     @endphp
-                                    <span class="badge {{ $statusClass }} rounded-pill" style="font-size: 0.7rem; padding: 0.35em 0.8em;">{{ ucfirst(str_replace('_', ' ', $appt->status)) }}</span>
+                                    <span class="badge {{ $statusClass }} rounded-pill gf-s-634116">{{ ucfirst(str_replace('_', ' ', $appt->status)) }}</span>
                                 </td>
                             </tr>
                             @empty

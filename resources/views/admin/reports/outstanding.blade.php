@@ -1,44 +1,5 @@
 @extends('admin.layouts.app')
 
-@section('style')
-<style>
-    .due-card {
-        border-radius: 12px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .due-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important;
-    }
-    .nav-tabs .nav-link {
-        font-weight: 600;
-        font-size: 0.85rem;
-        color: #697a8d;
-        border-radius: 8px 8px 0 0;
-        padding: 0.65rem 1.25rem;
-    }
-    .nav-tabs .nav-link.active {
-        color: #566a7f;
-        background-color: #fff;
-        border-color: #d9dee3 #d9dee3 #fff;
-    }
-    .table th, .table td {
-        vertical-align: middle;
-    }
-    
-    @media print {
-        body { background: #fff !important; font-size: 11px !important; }
-        .layout-menu, .layout-navbar, .content-footer, .no-print, .btn, .nav-tabs, .filter-card { display: none !important; }
-        .tab-content > .tab-pane { display: block !important; opacity: 1 !important; visibility: visible !important; margin-bottom: 2rem; }
-        .layout-page { padding: 0 !important; margin: 0 !important; }
-        .content-wrapper { padding: 0 !important; }
-        .container-fluid { padding: 0 !important; max-width: 100% !important; }
-        .card { border: none !important; box-shadow: none !important; }
-        .table-responsive { overflow: visible !important; }
-    }
-</style>
-@endsection
-
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
     <!-- Header with breadcrumb and actions -->
@@ -58,7 +19,7 @@
     </div>
 
     <!-- Filter Card -->
-    <div class="card shadow-sm border-0 mb-4 filter-card no-print" style="border-radius: 12px;">
+    <div class="card shadow-sm border-0 mb-4 filter-card no-print gf-s-f9fa07">
         <div class="card-body py-3">
             <form method="GET" action="{{ route('admin.reports.outstanding') }}" class="row g-2 align-items-end" id="outstandingFilterForm">
                 <div class="col-12 col-sm-6 col-md-2">
@@ -115,63 +76,63 @@
     <div class="row g-3 mb-4">
         <!-- Grand Total Outstanding -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card shadow-sm border-0 due-card h-100" style="border-left: 4px solid #dc3545 !important;">
+            <div class="card shadow-sm border-0 due-card h-100 gf-s-3e9e73">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem;">Total Outstanding Due</small>
+                        <small class="text-muted text-uppercase fw-bold gf-s-dbc8d1">Total Outstanding Due</small>
                         <span class="avatar-initial rounded bg-label-danger p-1"><i class="bx bx-error-alt fs-5"></i></span>
                     </div>
                     <h3 class="mb-0 fw-bold text-danger">₹{{ number_format($grandTotalOutstanding, 2) }}</h3>
-                    <small class="text-muted" style="font-size: 0.75rem;">Combined Service + Package Dues</small>
+                    <small class="text-muted gf-s-a2b44b">Combined Service + Package Dues</small>
                 </div>
             </div>
         </div>
 
         <!-- Appointment Dues -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card shadow-sm border-0 due-card h-100" style="border-left: 4px solid #fd7e14 !important;">
+            <div class="card shadow-sm border-0 due-card h-100 gf-s-3ad4a9">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem;">Appointment Dues</small>
+                        <small class="text-muted text-uppercase fw-bold gf-s-dbc8d1">Appointment Dues</small>
                         <span class="avatar-initial rounded bg-label-warning p-1"><i class="bx bx-calendar-event fs-5"></i></span>
                     </div>
                     <h3 class="mb-0 fw-bold text-warning">₹{{ number_format($totalAppointmentDue, 2) }}</h3>
-                    <small class="text-muted" style="font-size: 0.75rem;">{{ $outstandingAppointments->count() }} Unsettled Appointments</small>
+                    <small class="text-muted gf-s-a2b44b">{{ $outstandingAppointments->count() }} Unsettled Appointments</small>
                 </div>
             </div>
         </div>
 
         <!-- Package Dues -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card shadow-sm border-0 due-card h-100" style="border-left: 4px solid #6f42c1 !important;">
+            <div class="card shadow-sm border-0 due-card h-100 gf-s-ab3f79">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem;">Package Dues</small>
-                        <span class="avatar-initial rounded bg-label-primary p-1" style="background-color:#e0cffc !important; color:#3d0a91;"><i class="bx bx-package fs-5"></i></span>
+                        <small class="text-muted text-uppercase fw-bold gf-s-dbc8d1">Package Dues</small>
+                        <span class="avatar-initial rounded bg-label-primary p-1 gf-s-f9c948"><i class="bx bx-package fs-5"></i></span>
                     </div>
-                    <h3 class="mb-0 fw-bold" style="color: #6f42c1;">₹{{ number_format($totalPackageDue, 2) }}</h3>
-                    <small class="text-muted" style="font-size: 0.75rem;">{{ $outstandingPackages->count() }} Packages with Balance</small>
+                    <h3 class="mb-0 fw-bold gf-s-b6bcb2">₹{{ number_format($totalPackageDue, 2) }}</h3>
+                    <small class="text-muted gf-s-a2b44b">{{ $outstandingPackages->count() }} Packages with Balance</small>
                 </div>
             </div>
         </div>
 
         <!-- Customers with Dues -->
         <div class="col-12 col-sm-6 col-lg-3">
-            <div class="card shadow-sm border-0 due-card h-100" style="border-left: 4px solid #0dcaf0 !important;">
+            <div class="card shadow-sm border-0 due-card h-100 gf-s-b433a3">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem;">Customers With Dues</small>
+                        <small class="text-muted text-uppercase fw-bold gf-s-dbc8d1">Customers With Dues</small>
                         <span class="avatar-initial rounded bg-label-info p-1"><i class="bx bx-user-voice fs-5"></i></span>
                     </div>
                     <h3 class="mb-0 fw-bold text-info">{{ $totalCustomersDueCount }}</h3>
-                    <small class="text-muted" style="font-size: 0.75rem;">Unique Customer Accounts</small>
+                    <small class="text-muted gf-s-a2b44b">Unique Customer Accounts</small>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Detailed Tabs Card -->
-    <div class="card shadow-sm border-0" style="border-radius: 12px;">
+    <div class="card shadow-sm border-0 gf-s-f9fa07">
         <div class="card-header border-bottom bg-transparent pb-0">
             <ul class="nav nav-tabs card-header-tabs" role="tablist">
                 <li class="nav-item">
@@ -189,7 +150,7 @@
                 <li class="nav-item">
                     <button class="nav-link" data-bs-toggle="tab" data-bs-target="#packageTab" type="button" role="tab">
                         <i class="bx bx-gift me-1"></i> Package Dues
-                        <span class="badge rounded-pill ms-1" style="background-color:#6f42c1;">{{ count($outstandingPackages) }}</span>
+                        <span class="badge rounded-pill ms-1 gf-s-2d5762">{{ count($outstandingPackages) }}</span>
                     </button>
                 </li>
             </ul>
@@ -202,7 +163,7 @@
                     <table class="table table-hover align-middle mb-0" id="customerDueTable">
                         <thead class="table-light">
                             <tr>
-                                <th class="text-center" style="width: 40px;">#</th>
+                                <th class="text-center gf-s-d230d1">#</th>
                                 <th>Customer Name</th>
                                 <th>Contact</th>
                                 <th>Store / Branch</th>
@@ -251,7 +212,7 @@
                                     <td class="text-end fw-semibold text-warning">
                                         ₹{{ number_format($cs['appointment_due'], 2) }}
                                     </td>
-                                    <td class="text-end fw-semibold" style="color: #6f42c1;">
+                                    <td class="text-end fw-semibold gf-s-b6bcb2">
                                         ₹{{ number_format($cs['package_due'], 2) }}
                                     </td>
                                     <td class="text-end">
@@ -297,7 +258,7 @@
                     <table class="table table-hover align-middle mb-0" id="appointmentDueTable">
                         <thead class="table-light">
                             <tr>
-                                <th class="text-center" style="width: 40px;">#</th>
+                                <th class="text-center gf-s-d230d1">#</th>
                                 <th>Appointment #</th>
                                 <th>Date & Time</th>
                                 <th>Customer</th>
@@ -347,7 +308,7 @@
                                     <td class="text-end text-success fw-semibold">₹{{ number_format($apt->paid_amount ?? 0, 2) }}</td>
                                     <td class="text-end fw-bold text-danger fs-6">₹{{ number_format($aptDue, 2) }}</td>
                                     <td class="text-center">
-                                        <span class="badge bg-label-{{ $apt->payment_status === 'partial' ? 'warning' : 'danger' }} text-uppercase" style="font-size: 0.7rem;">
+                                        <span class="badge bg-label-{{ $apt->payment_status === 'partial' ? 'warning' : 'danger' }} text-uppercase gf-s-cb8a8e">
                                             {{ $apt->payment_status ?? 'Pending' }}
                                         </span>
                                     </td>
@@ -376,7 +337,7 @@
                     <table class="table table-hover align-middle mb-0" id="packageDueTable">
                         <thead class="table-light">
                             <tr>
-                                <th class="text-center" style="width: 40px;">#</th>
+                                <th class="text-center gf-s-d230d1">#</th>
                                 <th>Customer</th>
                                 <th>Package Details</th>
                                 <th>Purchase Date</th>
