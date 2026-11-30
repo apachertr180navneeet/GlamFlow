@@ -17,6 +17,7 @@
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/core.css')}}" class="template-customizer-core-css" />
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/theme-default.css')}}" class="template-customizer-theme-css" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/demo.css')}}" />
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/modern-admin.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/admin-pages.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/bootstrapDataTable.css')}}" />
@@ -51,6 +52,8 @@
                 <script src="{{asset('assets/admin/js/main.js')}}"></script>
                 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
                 <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+                <script src="{{asset('assets/admin/js/luxury-select.js')}}"></script>
                 <script src="{{asset('assets/admin/js/jquery-validation-init.js')}}"></script>
                 <script src="{{asset('assets/admin/js/dataTable.js')}}"></script>
                 <script src="{{asset('assets/admin/js/bootstrapDataTable.js')}}"></script>

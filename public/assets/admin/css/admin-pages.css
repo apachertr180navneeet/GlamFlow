@@ -997,7 +997,7 @@
 }
 
 .gf-modal-header-luxury small {
-    color: #E8C7B8;
+    color: #E8C7B8 !important;
 }
 
 .gf-modal-header-luxury .btn-close {
@@ -1024,4 +1024,452 @@ table.dataTable {
 /* Ensure DataTables always span full container width */
 table.dataTable {
     width: 100% !important;
+}
+
+/* =========================================================
+   Glamora Luxury Table UI
+   ========================================================= */
+.card > .card-header.gf-table-card-header,
+.gf-table-card-header {
+    background: #FFFFFF !important;
+    border: none !important;
+    border-bottom: 1px solid #EFE6E0 !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    padding: 1.25rem 1.5rem !important;
+}
+
+.gf-luxury-table {
+    width: 100% !important;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+}
+
+.gf-luxury-table thead th {
+    background-color: #F8F3EF !important;
+    color: #6B5B60 !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.7px !important;
+    padding: 0.9rem 1.15rem !important;
+    border-top: 1px solid #EFE6E0 !important;
+    border-bottom: 1px solid #E8C7B8 !important;
+    white-space: nowrap;
+}
+
+.gf-luxury-table tbody td {
+    padding: 1rem 1.15rem !important;
+    vertical-align: middle !important;
+    border-bottom: 1px solid #F5EDE8 !important;
+    color: #332A2D;
+    font-size: 0.9rem;
+}
+
+.gf-luxury-table tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+.gf-luxury-table tbody tr:hover td {
+    background-color: #FDF9F6 !important;
+}
+
+.gf-luxury-table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.gf-col-sno {
+    width: 64px;
+    text-align: center !important;
+    font-weight: 600;
+    color: #6B5B60 !important;
+}
+
+.gf-status-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    border: none !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gf-status-pill-btn:hover {
+    transform: translateY(-1px);
+}
+
+.gf-status-pill-btn.is-active {
+    background-color: rgba(57, 134, 106, 0.14) !important;
+    color: #39866A !important;
+}
+
+.gf-status-pill-btn.is-inactive {
+    background-color: rgba(214, 155, 67, 0.16) !important;
+    color: #B57E29 !important;
+}
+
+.gf-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.gf-action-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    transition: all 0.16s ease;
+}
+
+.gf-action-btn-edit {
+    background: rgba(183, 110, 121, 0.1) !important;
+    color: #B76E79 !important;
+    border: 1px solid rgba(183, 110, 121, 0.25) !important;
+}
+
+.gf-action-btn-edit:hover {
+    background: #B76E79 !important;
+    color: #FFFFFF !important;
+}
+
+.gf-action-btn-delete {
+    background: rgba(220, 53, 69, 0.08) !important;
+    color: #dc3545 !important;
+    border: 1px solid rgba(220, 53, 69, 0.22) !important;
+}
+
+.gf-action-btn-delete:hover {
+    background: #dc3545 !important;
+    color: #FFFFFF !important;
+}
+
+/* Enhanced KPI Accent Borders & Seamless Search Group */
+.gf-kpi-accent-rose {
+    border-left: 4px solid #B76E79 !important;
+}
+
+.gf-kpi-accent-success {
+    border-left: 4px solid #39866A !important;
+}
+
+.gf-kpi-accent-warning {
+    border-left: 4px solid #D69B43 !important;
+}
+
+.gf-kpi-sub {
+    font-size: 0.76rem;
+    color: #8C7B80;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.gf-search-group {
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 12px !important;
+    background: #F8F3EF !important;
+    overflow: hidden !important;
+    min-width: 260px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.gf-search-group:focus-within {
+    border-color: #B76E79 !important;
+    box-shadow: 0 0 0 3.5px rgba(183, 110, 121, 0.16) !important;
+    background: #FFFFFF !important;
+}
+
+.gf-search-group .input-group-text {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #6B5B60 !important;
+    padding: 0 0.45rem 0 0.9rem !important;
+}
+
+.gf-search-group:focus-within .input-group-text {
+    color: #B76E79 !important;
+}
+
+.gf-search-group .form-control {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0.55rem 0.9rem 0.55rem 0.25rem !important;
+    font-size: 0.88rem !important;
+    color: #332A2D !important;
+}
+
+.gf-pill-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-left: 0.35rem;
+    background: rgba(68, 52, 58, 0.1);
+    color: inherit;
+}
+
+.gf-filter-pill.active .gf-pill-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+}
+
+.gf-store-info-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px;
+    background: #F8F3EF;
+    border: 1px solid rgba(232, 199, 184, 0.45);
+    font-size: 0.84rem;
+    color: #332A2D;
+}
+
+.gf-store-info-chip i {
+    color: #B76E79;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.gf-store-card-footer {
+    background: #FDF9F6;
+    border-top: 1px solid #EFE6E0;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.gf-btn-soft-rose {
+    background: rgba(183, 110, 121, 0.12) !important;
+    color: #B76E79 !important;
+    border: 1px solid rgba(183, 110, 121, 0.25) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 0.42rem 0.95rem !important;
+    transition: all 0.16s ease;
+}
+
+.gf-btn-soft-rose:hover {
+    background: #B76E79 !important;
+    color: #FFFFFF !important;
+}
+
+.gf-btn-soft-danger {
+    background: rgba(220, 53, 69, 0.08) !important;
+    color: #dc3545 !important;
+    border: 1px solid rgba(220, 53, 69, 0.22) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+    padding: 0.42rem 0.95rem !important;
+    transition: all 0.16s ease;
+}
+
+.gf-btn-soft-danger:hover {
+    background: #dc3545 !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================================================
+   Glamora Seamless Luxury Inputs & Modal Footer
+   ========================================================= */
+.gf-luxury-input-group {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 12px !important;
+    background: #F8F3EF !important;
+    overflow: hidden !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.gf-luxury-input-group:focus-within {
+    border-color: #B76E79 !important;
+    box-shadow: 0 0 0 3.5px rgba(183, 110, 121, 0.16) !important;
+    background: #FFFFFF !important;
+}
+
+.gf-luxury-input-group .input-group-text {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: #6B5B60 !important;
+    padding: 0 0.5rem 0 0.95rem !important;
+}
+
+.gf-luxury-input-group:focus-within .input-group-text {
+    color: #B76E79 !important;
+}
+
+.gf-luxury-input-group .form-control {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0.72rem 0.9rem 0.72rem 0.25rem !important;
+    font-size: 0.92rem !important;
+    color: #332A2D !important;
+}
+
+.gf-luxury-textarea {
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 12px !important;
+    background: #F8F3EF !important;
+    padding: 0.75rem 0.95rem !important;
+    font-size: 0.92rem !important;
+    color: #332A2D !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.gf-luxury-textarea:focus {
+    border-color: #B76E79 !important;
+    box-shadow: 0 0 0 3.5px rgba(183, 110, 121, 0.16) !important;
+    background: #FFFFFF !important;
+}
+
+.gf-modal-footer-luxury {
+    background: #FDF9F6;
+    border-top: 1px solid #EFE6E0 !important;
+    padding: 1rem 1.5rem !important;
+}
+
+/* =========================================================
+   Glamora Rose Gold Luxury Select2 Dropdowns
+   ========================================================= */
+.select2-container {
+    width: 100% !important;
+}
+
+.select2-container--default .select2-selection--single {
+    height: 44px !important;
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 12px !important;
+    background-color: #F8F3EF !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 2.25rem 0 0.95rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single,
+.select2-container--default.select2-container--focus .select2-selection--single {
+    border-color: #B76E79 !important;
+    background-color: #FFFFFF !important;
+    box-shadow: 0 0 0 3.5px rgba(183, 110, 121, 0.16) !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #332A2D !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: #9C8A90 !important;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 100% !important;
+    right: 0.75rem !important;
+    top: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #B76E79 transparent transparent transparent !important;
+    border-width: 6px 5px 0 5px !important;
+    transition: transform 0.2s ease;
+}
+
+.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: transparent transparent #B76E79 transparent !important;
+    border-width: 0 5px 6px 5px !important;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single {
+    background-color: #EFE6E0 !important;
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.select2-dropdown {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 16px 38px rgba(68, 52, 58, 0.16) !important;
+    padding: 6px !important;
+    margin-top: 4px !important;
+    overflow: hidden !important;
+    z-index: 1090 !important;
+}
+
+.select2-search--dropdown {
+    padding: 4px 4px 8px !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1.5px solid #E8C7B8 !important;
+    border-radius: 10px !important;
+    background: #F8F3EF !important;
+    padding: 0.45rem 0.75rem !important;
+    font-size: 0.88rem !important;
+    color: #332A2D !important;
+    outline: none !important;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field:focus {
+    border-color: #B76E79 !important;
+    background: #FFFFFF !important;
+}
+
+.select2-results__options {
+    max-height: 240px !important;
+}
+
+.select2-container--default .select2-results__option {
+    border-radius: 9px !important;
+    padding: 0.55rem 0.85rem !important;
+    font-size: 0.9rem !important;
+    color: #332A2D !important;
+    margin-bottom: 2px !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
+    background: linear-gradient(135deg, #B76E79 0%, #9F5964 100%) !important;
+    color: #FFFFFF !important;
+}
+
+.select2-container--default .select2-results__option--selected {
+    background-color: rgba(232, 199, 184, 0.35) !important;
+    color: #44343A !important;
+    font-weight: 600 !important;
 }

@@ -33,13 +33,19 @@
     </div>
 
     <!-- Summary KPI Cards -->
+    @php
+        $totalStoresCount = method_exists($stores, 'total') ? $stores->total() : $stores->count();
+        $activeStoresCount = $stores->where('status', 1)->count();
+        $inactiveStoresCount = $stores->where('status', 0)->count();
+    @endphp
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-4">
-            <div class="card gf-kpi-card h-100">
+            <div class="card gf-kpi-card gf-kpi-accent-rose h-100">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <span class="gf-kpi-label">Total Stores</span>
-                        <h4 class="gf-kpi-value">{{ method_exists($stores, 'total') ? $stores->total() : $stores->count() }}</h4>
+                        <h4 class="gf-kpi-value">{{ $totalStoresCount }}</h4>
+                        <span class="gf-kpi-sub">Registered salon studios</span>
                     </div>
                     <div class="gf-kpi-icon gf-kpi-icon-rose">
                         <i class="bx bx-store"></i>
@@ -48,11 +54,12 @@
             </div>
         </div>
         <div class="col-12 col-sm-4">
-            <div class="card gf-kpi-card h-100">
+            <div class="card gf-kpi-card gf-kpi-accent-success h-100">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <span class="gf-kpi-label">Active Stores</span>
-                        <h4 class="gf-kpi-value text-success">{{ $stores->where('status', 1)->count() }}</h4>
+                        <h4 class="gf-kpi-value text-success">{{ $activeStoresCount }}</h4>
+                        <span class="gf-kpi-sub">Currently operational</span>
                     </div>
                     <div class="gf-kpi-icon gf-kpi-icon-success">
                         <i class="bx bx-check-circle"></i>
@@ -61,11 +68,12 @@
             </div>
         </div>
         <div class="col-12 col-sm-4">
-            <div class="card gf-kpi-card h-100">
+            <div class="card gf-kpi-card gf-kpi-accent-warning h-100">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <span class="gf-kpi-label">Inactive Stores</span>
-                        <h4 class="gf-kpi-value text-warning">{{ $stores->where('status', 0)->count() }}</h4>
+                        <h4 class="gf-kpi-value text-warning">{{ $inactiveStoresCount }}</h4>
+                        <span class="gf-kpi-sub">Paused or archived</span>
                     </div>
                     <div class="gf-kpi-icon gf-kpi-icon-warning">
                         <i class="bx bx-pause-circle"></i>
@@ -79,13 +87,13 @@
     <div class="card border-0 mb-4">
         <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div class="gf-filter-pills" id="storeStatusPills">
-                <button type="button" class="gf-filter-pill active" data-filter="all">All</button>
-                <button type="button" class="gf-filter-pill" data-filter="1">Active</button>
-                <button type="button" class="gf-filter-pill" data-filter="0">Inactive</button>
+                <button type="button" class="gf-filter-pill active" data-filter="all">All <span class="gf-pill-count">{{ $totalStoresCount }}</span></button>
+                <button type="button" class="gf-filter-pill" data-filter="1">Active <span class="gf-pill-count">{{ $activeStoresCount }}</span></button>
+                <button type="button" class="gf-filter-pill" data-filter="0">Inactive <span class="gf-pill-count">{{ $inactiveStoresCount }}</span></button>
             </div>
-            <div class="input-group input-group-merge w-auto">
+            <div class="input-group gf-search-group w-auto">
                 <span class="input-group-text"><i class="bx bx-search"></i></span>
-                <input type="text" id="storeSearchInput" class="form-control" placeholder="Search stores...">
+                <input type="text" id="storeSearchInput" class="form-control" placeholder="Search by name, phone, email...">
             </div>
         </div>
     </div>
@@ -101,58 +109,60 @@
              data-status="{{ $store->status ? '1' : '0' }}"
              data-search="{{ strtolower(($store->store_name ?? '') . ' ' . ($store->phone ?? '') . ' ' . ($store->email ?? '') . ' ' . ($store->address ?? '')) }}">
             <div class="card gf-store-card h-100">
-                <div class="card-body p-4 d-flex flex-column justify-content-between">
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start gap-2">
-                            <div class="d-flex align-items-center gap-3">
-                                <span class="gf-store-avatar-lg">{{ $initials }}</span>
-                                <div>
-                                    <h5 class="fw-bold mb-1">{{ $store->store_name }}</h5>
-                                    <small class="text-muted">Studio #{{ $store->id }}</small>
-                                </div>
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="gf-store-avatar-lg">{{ $initials }}</span>
+                            <div>
+                                <h5 class="fw-bold mb-0">{{ $store->store_name }}</h5>
+                                <small class="text-muted">Studio #{{ $store->id }}</small>
                             </div>
-                            @can('edit stores')
-                            <button class="btn btn-sm rounded-pill px-3 toggle-status {{ $store->status ? 'btn-success' : 'btn-secondary' }}" data-status="{{ $store->status }}">
-                                {{ $store->status ? 'Active' : 'Inactive' }}
-                            </button>
-                            @else
-                            <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-secondary' }}">
-                                {{ $store->status ? 'Active' : 'Inactive' }}
-                            </span>
-                            @endcan
                         </div>
-
-                        <ul class="gf-store-info-list">
-                            <li class="gf-store-info-item">
-                                <i class="bx bx-phone"></i>
-                                <span>{{ $store->phone ?: 'No phone added' }}</span>
-                            </li>
-                            <li class="gf-store-info-item">
-                                <i class="bx bx-envelope"></i>
-                                <span>{{ $store->email ?: 'No email added' }}</span>
-                            </li>
-                            <li class="gf-store-info-item">
-                                <i class="bx bx-map"></i>
-                                <span>{{ $store->address ?: 'No address added' }}</span>
-                            </li>
-                        </ul>
+                        @can('edit stores')
+                        <button type="button" class="gf-status-pill-btn toggle-status {{ $store->status ? 'is-active' : 'is-inactive' }}" data-status="{{ $store->status }}">
+                            <span class="gf-status-dot"></span>
+                            <span class="gf-status-text">{{ $store->status ? 'Active' : 'Inactive' }}</span>
+                        </button>
+                        @else
+                        <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-warning' }}">
+                            {{ $store->status ? 'Active' : 'Inactive' }}
+                        </span>
+                        @endcan
                     </div>
 
-                    @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
-                    <div class="d-flex justify-content-end gap-2 pt-3 mt-3 border-top">
+                    <div class="gf-store-info-list">
+                        <div class="gf-store-info-chip">
+                            <i class="bx bx-phone"></i>
+                            <span>{{ $store->phone ?: 'No phone added' }}</span>
+                        </div>
+                        <div class="gf-store-info-chip">
+                            <i class="bx bx-envelope"></i>
+                            <span>{{ $store->email ?: 'No email added' }}</span>
+                        </div>
+                        <div class="gf-store-info-chip">
+                            <i class="bx bx-map"></i>
+                            <span>{{ $store->address ?: 'No address added' }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
+                <div class="gf-store-card-footer">
+                    <small class="text-muted">Manage Studio</small>
+                    <div class="d-flex align-items-center gap-2">
                         @can('edit stores')
-                        <button type="button" class="btn btn-sm btn-outline-primary edit-store">
+                        <button type="button" class="btn btn-sm gf-btn-soft-rose edit-store">
                             <i class="bx bx-edit-alt me-1"></i> Edit
                         </button>
                         @endcan
                         @can('delete stores')
-                        <button type="button" class="btn btn-sm btn-outline-danger delete-store">
+                        <button type="button" class="btn btn-sm gf-btn-soft-danger delete-store">
                             <i class="bx bx-trash me-1"></i> Delete
                         </button>
                         @endcan
                     </div>
-                    @endif
                 </div>
+                @endif
             </div>
         </div>
         @empty
@@ -176,23 +186,28 @@
     <!-- Table View (Toggleable) -->
     <div class="row gf-hidden" id="storesTableSection">
         <div class="col-12">
-            <div class="card border-0">
-                <div class="card-header bg-transparent border-bottom d-flex justify-content-between align-items-center">
-                    <div>
-                        <h5 class="card-title mb-0">All Stores</h5>
-                        <small class="text-muted">Click status to activate or deactivate a store</small>
+            <div class="card border-0 overflow-hidden">
+                <div class="card-header gf-table-card-header d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="gf-section-icon">
+                            <i class="bx bx-list-ul"></i>
+                        </span>
+                        <div>
+                            <h5 class="card-title mb-0">All Stores</h5>
+                            <small class="text-muted">Click status pill to activate or deactivate a store</small>
+                        </div>
                     </div>
                 </div>
-                <div class="card-body pt-3">
+                <div class="card-body p-0">
                     <div class="table-responsive text-nowrap">
-                        <table class="table table-hover align-middle w-100" id="storesTable">
-                            <thead class="table-light">
+                        <table class="table gf-luxury-table align-middle mb-0 w-100" id="storesTable">
+                            <thead>
                                 <tr>
-                                    <th>S.No.</th>
-                                    <th>Store Name</th>
-                                    <th>Phone</th>
-                                    <th>Email</th>
-                                    <th>Status</th>
+                                    <th class="gf-col-sno">#</th>
+                                    <th class="text-start">Store Name</th>
+                                    <th class="text-start">Phone</th>
+                                    <th class="text-start">Email</th>
+                                    <th class="text-start">Status</th>
                                     @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
                                     <th class="text-end">Actions</th>
                                     @endif
@@ -204,36 +219,58 @@
                                     $initials = collect(explode(' ', trim($store->store_name ?? 'S')))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('') ?: 'S';
                                 @endphp
                                 <tr data-id="{{ $store->id }}" data-status="{{ $store->status ? '1' : '0' }}">
-                                    <td></td>
-                                    <td>
-                                        <div class="d-flex align-items-center gap-2">
+                                    <td class="gf-col-sno"></td>
+                                    <td class="text-start">
+                                        <div class="d-flex align-items-center gap-3">
                                             <span class="gf-dash-avatar">{{ $initials }}</span>
-                                            <span class="fw-semibold">{{ $store->store_name }}</span>
+                                            <div>
+                                                <div class="fw-semibold">{{ $store->store_name }}</div>
+                                                @if($store->address)
+                                                    <small class="text-muted">{{ \Illuminate\Support\Str::limit($store->address, 40) }}</small>
+                                                @endif
+                                            </div>
                                         </div>
                                     </td>
-                                    <td>{{ $store->phone ?: '-' }}</td>
-                                    <td>{{ $store->email ?: '-' }}</td>
-                                    <td>
+                                    <td class="text-start">
+                                        @if($store->phone)
+                                            <span class="d-inline-flex align-items-center gap-1"><i class="bx bx-phone text-primary"></i>{{ $store->phone }}</span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-start">
+                                        @if($store->email)
+                                            <span class="d-inline-flex align-items-center gap-1"><i class="bx bx-envelope text-primary"></i>{{ $store->email }}</span>
+                                        @else
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-start">
                                         @can('edit stores')
-                                        <button class="btn btn-sm rounded-pill px-3 toggle-status {{ $store->status ? 'btn-success' : 'btn-secondary' }}" data-status="{{ $store->status }}">
-                                            {{ $store->status ? 'Active' : 'Inactive' }}
+                                        <button type="button" class="gf-status-pill-btn toggle-status {{ $store->status ? 'is-active' : 'is-inactive' }}" data-status="{{ $store->status }}">
+                                            <span class="gf-status-dot"></span>
+                                            <span class="gf-status-text">{{ $store->status ? 'Active' : 'Inactive' }}</span>
                                         </button>
                                         @else
-                                        <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-secondary' }}">
+                                        <span class="badge rounded-pill {{ $store->status ? 'bg-label-success' : 'bg-label-warning' }}">
                                             {{ $store->status ? 'Active' : 'Inactive' }}
                                         </span>
                                         @endcan
                                     </td>
                                     @if(auth()->user()->can('edit stores') || auth()->user()->can('delete stores'))
                                     <td class="text-end">
-                                        <button type="button" class="btn btn-sm btn-outline-primary edit-store me-1" title="Edit">
-                                            <i class="bx bx-edit-alt"></i>
-                                        </button>
-                                        @can('delete stores')
-                                        <button type="button" class="btn btn-sm btn-outline-danger delete-store" title="Delete">
-                                            <i class="bx bx-trash"></i>
-                                        </button>
-                                        @endcan
+                                        <div class="d-inline-flex align-items-center gap-2">
+                                            @can('edit stores')
+                                            <button type="button" class="btn gf-action-btn gf-action-btn-edit edit-store" title="Edit Store">
+                                                <i class="bx bx-edit-alt"></i>
+                                            </button>
+                                            @endcan
+                                            @can('delete stores')
+                                            <button type="button" class="btn gf-action-btn gf-action-btn-delete delete-store" title="Delete Store">
+                                                <i class="bx bx-trash"></i>
+                                            </button>
+                                            @endcan
+                                        </div>
                                     </td>
                                     @endif
                                 </tr>
@@ -270,8 +307,8 @@
                 </div>
                 <div class="modal-body p-4">
                     <div class="mb-3">
-                        <label class="form-label" for="store_name">Store Name <span class="text-danger">*</span></label>
-                        <div class="input-group input-group-merge">
+                        <label class="form-label fw-semibold" for="store_name">Store Name <span class="text-danger">*</span></label>
+                        <div class="input-group gf-luxury-input-group">
                             <span class="input-group-text"><i class="bx bx-store"></i></span>
                             <input type="text" name="store_name" id="store_name" class="form-control" placeholder="e.g. Glamora Flagship Studio" required>
                         </div>
@@ -279,37 +316,30 @@
                     </div>
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <label class="form-label" for="phone">Phone</label>
-                            <div class="input-group input-group-merge">
+                            <label class="form-label fw-semibold" for="phone">Phone</label>
+                            <div class="input-group gf-luxury-input-group">
                                 <span class="input-group-text"><i class="bx bx-phone"></i></span>
                                 <input type="text" name="phone" id="phone" class="form-control" placeholder="Enter phone number">
                             </div>
                             <span class="text-danger small error-phone"></span>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label" for="email">Email</label>
-                            <div class="input-group input-group-merge">
+                            <label class="form-label fw-semibold" for="email">Email</label>
+                            <div class="input-group gf-luxury-input-group">
                                 <span class="input-group-text"><i class="bx bx-envelope"></i></span>
                                 <input type="email" name="email" id="email" class="form-control" placeholder="store@glamora.com">
                             </div>
                             <span class="text-danger small error-email"></span>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label" for="status">Status</label>
-                        <select name="status" id="status" class="form-select">
-                            <option value="active" selected>Active</option>
-                            <option value="inactive">Inactive</option>
-                        </select>
-                    </div>
                     <div class="mb-0">
-                        <label class="form-label" for="address">Address</label>
-                        <textarea name="address" id="address" class="form-control" rows="2" placeholder="Enter store address"></textarea>
+                        <label class="form-label fw-semibold" for="address">Address</label>
+                        <textarea name="address" id="address" class="form-control gf-luxury-textarea" rows="3" placeholder="Enter full studio address"></textarea>
                         <span class="text-danger small error-address"></span>
                     </div>
                 </div>
-                <div class="modal-footer border-top">
-                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <div class="modal-footer gf-modal-footer-luxury">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary px-4" id="saveBtn">
                         <i class="bx bx-save me-1"></i> Save Store
                     </button>
@@ -324,18 +354,23 @@
 <script>
 $(document).ready(function() {
     var table = $('#storesTable').DataTable({
-        paging: false,
-        info: false,
+        paging: true,
+        pageLength: 10,
+        info: true,
         lengthChange: false,
         searching: true,
         autoWidth: false,
-        dom: 't',
+        dom: "t<'d-flex flex-wrap justify-content-between align-items-center px-4 py-3 border-top'<'text-muted small'i><'mb-0'p>>",
         order: [[1, 'asc']],
-        columnDefs: [{ targets: 0, orderable: false }],
+        columnDefs: [
+            { targets: 0, orderable: false },
+            { targets: -1, orderable: false }
+        ],
         drawCallback: function() {
             var api = this.api();
-            api.column(0, { search: 'applied', order: 'applied' }).nodes().each(function(cell, i) {
-                cell.innerHTML = i + 1;
+            var info = api.page.info();
+            api.column(0, { search: 'applied', order: 'applied', page: 'current' }).nodes().each(function(cell, i) {
+                cell.innerHTML = info.start + i + 1;
             });
         }
     });
@@ -425,7 +460,6 @@ $(document).ready(function() {
                 $('#store_name').val(data.store_name);
                 $('#phone').val(data.phone);
                 $('#email').val(data.email);
-                $('#status').val(data.status == 1 ? 'active' : 'inactive');
                 $('#address').val(data.address);
                 $('#storeModal').modal('show');
             }
@@ -476,10 +510,17 @@ $(document).ready(function() {
                     success: function(res) {
                         if (res.success) {
                             $('[data-id="' + id + '"] .toggle-status').each(function() {
-                                $(this)
-                                    .toggleClass('btn-success btn-secondary')
-                                    .text(res.status ? 'Active' : 'Inactive')
-                                    .attr('data-status', res.status);
+                                var $pill = $(this);
+                                if ($pill.hasClass('gf-status-pill-btn')) {
+                                    $pill.toggleClass('is-active is-inactive', false)
+                                        .addClass(res.status ? 'is-active' : 'is-inactive')
+                                        .attr('data-status', res.status);
+                                    $pill.find('.gf-status-text').text(res.status ? 'Active' : 'Inactive');
+                                } else {
+                                    $pill.toggleClass('btn-success btn-secondary')
+                                        .text(res.status ? 'Active' : 'Inactive')
+                                        .attr('data-status', res.status);
+                                }
                             });
                             $('[data-id="' + id + '"]').attr('data-status', res.status ? '1' : '0');
                             setFlesh('success', res.message);
@@ -497,7 +538,6 @@ $(document).ready(function() {
         $('#modalTitle').text('Add Store');
         $('#storeForm')[0].reset();
         $('#storeId').val('');
-        $('#status').val('active');
         $('#storeForm .text-danger.small').empty();
         if ($('#storeForm').data('validator')) {
             $('#storeForm').validate().resetForm();

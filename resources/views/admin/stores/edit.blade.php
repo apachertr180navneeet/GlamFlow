@@ -36,40 +36,32 @@
                         @method('PUT')
                         <div class="row g-3">
                             <div class="col-md-6">
-                                <label class="form-label" for="store_name">Store Name <span class="text-danger">*</span></label>
-                                <div class="input-group input-group-merge">
+                                <label class="form-label fw-semibold" for="store_name">Store Name <span class="text-danger">*</span></label>
+                                <div class="input-group gf-luxury-input-group">
                                     <span class="input-group-text"><i class="bx bx-store"></i></span>
                                     <input type="text" id="store_name" name="store_name" class="form-control @error('store_name') is-invalid @enderror" placeholder="e.g. Glamora Flagship Studio" value="{{ old('store_name', $store->store_name) }}" required>
                                 </div>
                                 @error('store_name') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label" for="phone">Phone</label>
-                                <div class="input-group input-group-merge">
+                                <label class="form-label fw-semibold" for="phone">Phone</label>
+                                <div class="input-group gf-luxury-input-group">
                                     <span class="input-group-text"><i class="bx bx-phone"></i></span>
                                     <input type="text" id="phone" name="phone" class="form-control @error('phone') is-invalid @enderror" placeholder="Enter phone number" value="{{ old('phone', $store->phone) }}">
                                 </div>
                                 @error('phone') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label" for="email">Email</label>
-                                <div class="input-group input-group-merge">
+                                <label class="form-label fw-semibold" for="email">Email</label>
+                                <div class="input-group gf-luxury-input-group">
                                     <span class="input-group-text"><i class="bx bx-envelope"></i></span>
                                     <input type="email" id="email" name="email" class="form-control @error('email') is-invalid @enderror" placeholder="store@glamora.com" value="{{ old('email', $store->email) }}">
                                 </div>
                                 @error('email') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                             </div>
-                            <div class="col-md-6">
-                                <label class="form-label" for="status">Status</label>
-                                <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
-                                    <option value="active" {{ old('status', $store->status) == 'active' ? 'selected' : '' }}>Active</option>
-                                    <option value="inactive" {{ old('status', $store->status) == 'inactive' ? 'selected' : '' }}>Inactive</option>
-                                </select>
-                                @error('status') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
-                            </div>
                             <div class="col-12">
-                                <label class="form-label" for="address">Address</label>
-                                <textarea id="address" name="address" class="form-control @error('address') is-invalid @enderror" rows="3" placeholder="Enter store address">{{ old('address', $store->address) }}</textarea>
+                                <label class="form-label fw-semibold" for="address">Address</label>
+                                <textarea id="address" name="address" class="form-control gf-luxury-textarea @error('address') is-invalid @enderror" rows="3" placeholder="Enter store address">{{ old('address', $store->address) }}</textarea>
                                 @error('address') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
                             </div>
                         </div>
