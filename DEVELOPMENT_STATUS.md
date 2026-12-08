@@ -7,7 +7,7 @@
 | Phase | Description | Status |
 | :--- | :--- | :--- |
 | **Phase 1** | Foundation, Multi-Company/Branch Isolation, Permissions & Enterprise Blue UI | `Completed` |
-| **Phase 2** | Dashboard, Customer CRM, Services, Staff & Appointments (Double-Booking Lock) | `Pending` |
+| **Phase 2** | Dashboard, Customer CRM, Services, Staff & Appointments (Double-Booking Lock) | `Completed` |
 | **Phase 3** | POS & Billing, Payments, GST & Invoice Printing | `Pending` |
 | **Phase 4** | Inventory (FIFO), Purchase & Service Consumable Auto-Deduction | `Pending` |
 | **Phase 5** | Commission & Incentives, Staff HR & Payroll | `Pending` |

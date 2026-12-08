@@ -9,10 +9,25 @@ class Appointment extends Model
 {
     use SoftDeletes;
     protected $fillable = [
-        'appointment_number', 'store_id', 'branch_id', 'customer_id', 'staff_id', 'service_id',
-        'appointment_date', 'end_time', 'check_in_time', 'completed_time', 'status', 'notes',
+        'appointment_number', 'company_id', 'store_id', 'branch_id', 'customer_id', 'staff_id', 'room_id', 'chair_id', 'service_id',
+        'appointment_date', 'end_time', 'check_in_time', 'completed_time', 'status', 'booking_source', 'notes', 'no_show_reason',
         'total_amount', 'discount', 'final_amount', 'paid_amount', 'payment_status', 'payment_type', 'cash_amount', 'upi_amount', 'card_amount', 'upi_reference'
     ];
+
+    public function room()
+    {
+        return $this->belongsTo(SalonResource::class, 'room_id');
+    }
+
+    public function chair()
+    {
+        return $this->belongsTo(SalonResource::class, 'chair_id');
+    }
+
+    public function reminders()
+    {
+        return $this->hasMany(AppointmentReminder::class);
+    }
 
     public function getCreditAmountAttribute()
     {

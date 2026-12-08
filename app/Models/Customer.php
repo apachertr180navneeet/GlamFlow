@@ -9,14 +9,31 @@ class Customer extends Model
 {
     use SoftDeletes;
     protected $fillable = [
-        'name', 'mobile', 'email', 'gender', 'dob',
-        'address', 'notes', 'loyalty_points', 'has_received_link'
+        'company_id', 'branch_id', 'name', 'mobile', 'email', 'gender', 'dob', 'anniversary_date',
+        'address', 'notes', 'allergies', 'preferences', 'loyalty_points', 'is_vip', 'vip_tier', 'has_received_link'
     ];
 
     protected $casts = [
         'dob' => 'date',
+        'anniversary_date' => 'date',
+        'is_vip' => 'boolean',
         'has_received_link' => 'boolean',
     ];
+
+    public function photos()
+    {
+        return $this->hasMany(CustomerPhoto::class);
+    }
+
+    public function customerNotes()
+    {
+        return $this->hasMany(CustomerNote::class);
+    }
+
+    public function followups()
+    {
+        return $this->hasMany(CustomerFollowup::class);
+    }
 
     public function appointments()
     {
