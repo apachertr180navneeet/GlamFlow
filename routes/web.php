@@ -37,6 +37,7 @@ use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\LaundryOrderController;
 use App\Http\Controllers\Admin\PosInvoiceController;
 use App\Http\Controllers\Admin\EnterpriseReportController;
+use App\Http\Controllers\Admin\ErpModuleController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -83,6 +84,26 @@ Route::name('admin.')->prefix('admin')->group(function () {
         // Branches
         Route::resource('branches', BranchController::class);
         Route::post('branches/{id}/toggle-status', [BranchController::class, 'toggleStatus'])->name('branches.toggle-status');
+
+        // Enterprise ERP Module Views (Sidebar Hubs)
+        Route::prefix('erp')->name('erp.')->group(function () {
+            Route::get('companies', [ErpModuleController::class, 'companies'])->name('companies.index');
+            Route::get('pos', [ErpModuleController::class, 'posInvoices'])->name('pos.index');
+            Route::get('inventory', [ErpModuleController::class, 'inventory'])->name('inventory.index');
+            Route::get('purchase', [ErpModuleController::class, 'purchase'])->name('purchase.index');
+            Route::get('commissions', [ErpModuleController::class, 'commissions'])->name('commissions.index');
+            Route::get('memberships', [ErpModuleController::class, 'memberships'])->name('memberships.index');
+            Route::get('coupons', [ErpModuleController::class, 'coupons'])->name('coupons.index');
+            Route::get('loyalty-wallet', [ErpModuleController::class, 'loyaltyWallet'])->name('loyalty-wallet.index');
+            Route::get('gift-cards', [ErpModuleController::class, 'giftCards'])->name('gift-cards.index');
+            Route::get('accounts', [ErpModuleController::class, 'accounts'])->name('accounts.index');
+            Route::get('gst', [ErpModuleController::class, 'gst'])->name('gst.index');
+            Route::get('marketing', [ErpModuleController::class, 'marketing'])->name('marketing.index');
+            Route::get('online-bookings', [ErpModuleController::class, 'onlineBookings'])->name('online-bookings.index');
+            Route::get('spa', [ErpModuleController::class, 'spa'])->name('spa.index');
+            Route::get('equipments', [ErpModuleController::class, 'equipments'])->name('equipments.index');
+            Route::get('complaints', [ErpModuleController::class, 'complaints'])->name('complaints.index');
+        });
 
         // Enterprise Reports & Analytics
         Route::prefix('erp-reports')->name('erp-reports.')->group(function () {
