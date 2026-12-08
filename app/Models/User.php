@@ -25,7 +25,7 @@ class User extends Authenticatable
     ];
 
     protected $fillable = [
-        'store_id', 'branch_id', 'first_name', 'last_name', 'full_name', 'slug', 'email', 'phone',
+        'company_id', 'store_id', 'branch_id', 'first_name', 'last_name', 'full_name', 'slug', 'email', 'phone',
         'password', 'address', 'area', 'city', 'state', 'country', 'country_code',
         'zipcode', 'latitude', 'longitude', 'timezone', 'avatar', 'bio',
         'device_token', 'device_type', 'status', 'role'
@@ -39,6 +39,11 @@ class User extends Authenticatable
         return "";
     }
 
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
     public function store()
     {
         return $this->belongsTo(Store::class);
@@ -47,6 +52,18 @@ class User extends Authenticatable
     public function branch()
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    public function accessibleBranches()
+    {
+        return $this->belongsToMany(Branch::class, 'user_branches')
+            ->withPivot('is_default')
+            ->withTimestamps();
+    }
+
+    public function loginHistories()
+    {
+        return $this->hasMany(LoginHistory::class);
     }
 
     public function staff()

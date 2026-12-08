@@ -9,8 +9,13 @@ class Store extends Model
 {
     use SoftDeletes;
     protected $fillable = [
-        'store_name', 'phone', 'email', 'address', 'status'
+        'company_id', 'store_name', 'phone', 'email', 'address', 'status'
     ];
+
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
 
     public function users()
     {
