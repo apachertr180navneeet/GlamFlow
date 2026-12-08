@@ -305,7 +305,7 @@
 		<li class="menu-header small text-uppercase"><span class="menu-header-text">MARKETING &amp; LOGS</span></li>
 		<li class="menu-item {{ request()->routeIs('admin.erp.marketing.*') || request()->routeIs('admin.crm.*') ? 'active open' : '' }}">
 			<a href="javascript:void(0);" class="menu-link menu-toggle">
-				<i class="menu-icon tf-icons bx bx-megaphone"></i>
+				<i class="menu-icon tf-icons bx bx-broadcast"></i>
 				<div>Campaigns &amp; Logs</div>
 			</a>
 			<ul class="menu-sub">
