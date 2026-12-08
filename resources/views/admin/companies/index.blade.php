@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
-    <!-- Hero Header -->
+    <!-- Luxury Hero Header -->
     <div class="card gf-dash-hero mb-4">
         <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
@@ -11,10 +11,18 @@
                 </span>
                 <h3 class="gf-dash-hero-title">Companies</h3>
                 <p class="gf-dash-hero-sub">
-                    Manage multi-company tenants, GSTINs, business types, and currency settings.
+                    Manage multi-company tenants, GSTINs, business types, and operational availability.
                 </p>
             </div>
-            <div>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="d-inline-flex align-items-center gap-2" role="group" aria-label="View Switcher">
+                    <button type="button" class="btn gf-dash-hero-btn-light active" id="btnCardView">
+                        <i class="bx bx-grid-alt me-1"></i> Cards
+                    </button>
+                    <button type="button" class="btn gf-dash-hero-btn-light" id="btnTableView">
+                        <i class="bx bx-list-ul me-1"></i> Table
+                    </button>
+                </div>
                 <button type="button" class="btn btn-primary px-3" id="btnAddCompany">
                     <i class="bx bx-plus me-1"></i> Add Company
                 </button>
@@ -22,18 +30,7 @@
         </div>
     </div>
 
-    @if($errors->any())
-        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
-            <ul class="mb-0 ps-3">
-                @foreach($errors->all() as $err)
-                    <li>{{ $err }}</li>
-                @endforeach
-            </ul>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
-    <!-- KPI Cards -->
+    <!-- Summary KPI Cards -->
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-4">
             <div class="card gf-kpi-card gf-kpi-accent-rose h-100">
@@ -79,109 +76,193 @@
         </div>
     </div>
 
-    <!-- Filter + Table Card -->
-    <div class="card">
-        <div class="card-header border-bottom">
-            <form method="GET" action="{{ route('admin.erp.companies.index') }}" class="row g-2 align-items-center">
-                <div class="col-md-5">
-                    <input type="text" name="search" value="{{ $search }}" class="form-control" placeholder="Search by name, code, GSTIN, email or phone...">
-                </div>
-                <div class="col-md-3">
-                    <select name="status" class="form-select">
-                        <option value="">All Status</option>
-                        <option value="1" {{ $status === '1' ? 'selected' : '' }}>Active</option>
-                        <option value="0" {{ $status === '0' ? 'selected' : '' }}>Inactive</option>
-                    </select>
-                </div>
-                <div class="col-md-4 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary">
-                        <i class="bx bx-search me-1"></i> Filter
-                    </button>
-                    <a href="{{ route('admin.erp.companies.index') }}" class="btn btn-outline-secondary">Reset</a>
-                </div>
-            </form>
+    <!-- Filter & Search Bar -->
+    <div class="card border-0 mb-4">
+        <div class="card-body p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div class="gf-filter-pills" id="companyStatusPills">
+                <button type="button" class="gf-filter-pill active" data-filter="all">All <span class="gf-pill-count">{{ $totalCount }}</span></button>
+                <button type="button" class="gf-filter-pill" data-filter="1">Active <span class="gf-pill-count">{{ $activeCount }}</span></button>
+                <button type="button" class="gf-filter-pill" data-filter="0">Inactive <span class="gf-pill-count">{{ $inactiveCount }}</span></button>
+            </div>
+            <div class="input-group gf-search-group w-auto">
+                <span class="input-group-text"><i class="bx bx-search"></i></span>
+                <input type="text" id="companySearchInput" class="form-control" value="{{ $search }}" placeholder="Search by name, code, GSTIN...">
+            </div>
         </div>
+    </div>
 
-        <div class="card-body p-0">
-            @if($companies->isEmpty())
-                <div class="text-center py-5 px-3">
-                    <div class="mb-3 text-muted">
-                        <i class="bx bx-buildings" style="font-size: 3rem;"></i>
-                    </div>
-                    <h6 class="fw-semibold mb-1">No companies found</h6>
-                    <p class="text-muted small mb-0">Click "Add Company" to create your first company.</p>
+    <!-- Card Grid View -->
+    <div class="row g-3 mb-4" id="companiesCardGrid">
+        @forelse($companies as $company)
+        @php
+            $initials = collect(explode(' ', trim($company->name ?? 'C')))->filter()->map(fn($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('') ?: 'C';
+        @endphp
+        <div class="col-12 col-md-6 col-xl-4 company-card-col"
+             data-id="{{ $company->id }}"
+             data-status="{{ $company->is_active ? '1' : '0' }}"
+             data-search="{{ strtolower(($company->name ?? '') . ' ' . ($company->code ?? '') . ' ' . ($company->gstin ?? '') . ' ' . ($company->phone ?? '') . ' ' . ($company->email ?? '')) }}">
+            <div class="card gf-store-card-v2 h-100">
+                <div class="gf-store-card-banner">
+                    <button type="button"
+                        class="gf-status-pill-btn gf-store-banner-pill btn-toggle-company-status {{ $company->is_active ? 'is-active' : 'is-inactive' }}"
+                        data-url="{{ route('admin.companies.toggle-status', $company->id) }}">
+                        <span class="gf-status-dot"></span>
+                        <span class="gf-status-text">{{ $company->is_active ? 'Active' : 'Inactive' }}</span>
+                    </button>
                 </div>
-            @else
-                <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Code</th>
-                                <th>Company Name</th>
-                                <th>Business Type</th>
-                                <th>GSTIN</th>
-                                <th>Contact</th>
-                                <th>Currency</th>
-                                <th>Status</th>
-                                <th class="text-end">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($companies as $company)
+
+                <div class="card-body pt-0 px-4 pb-4">
+                    <div class="d-flex align-items-end gap-3 mb-3">
+                        <span class="gf-store-avatar-overlap">{{ $initials }}</span>
+                        <div class="pb-1">
+                            <h5 class="fw-bold mb-0">{{ $company->name }}</h5>
+                            <small class="text-muted">{{ $company->code }} &bull; {{ ucwords(str_replace('_', ' ', $company->business_type)) }}</small>
+                        </div>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-phone"></i> Phone</span>
+                                <div class="gf-store-detail-value">{{ $company->phone ?: 'Not set' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-envelope"></i> Email</span>
+                                <div class="gf-store-detail-value">{{ $company->email ?: 'Not set' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-file"></i> GSTIN</span>
+                                <div class="gf-store-detail-value">{{ $company->gstin ?: 'Not set' }}</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="gf-store-detail-box">
+                                <span class="gf-store-detail-label"><i class="bx bx-money"></i> Currency</span>
+                                <div class="gf-store-detail-value">{{ $company->currency }} ({{ $company->currency_symbol }})</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gf-store-card-footer mt-auto">
+                    <small class="text-muted"><i class="bx bx-calendar me-1"></i>{{ optional($company->created_at)->format('M Y') ?: 'Company' }}</small>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company"
+                            data-company='@json($company)'
+                            data-update-url="{{ route('admin.companies.update', $company->id) }}">
+                            <i class="bx bx-edit-alt me-1"></i> Edit
+                        </button>
+                        <form method="POST" action="{{ route('admin.companies.destroy', $company->id) }}" class="d-inline"
+                            onsubmit="return confirm('Delete this company?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm gf-btn-soft-danger">
+                                <i class="bx bx-trash me-1"></i> Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        @empty
+        <div class="col-12">
+            <div class="card border-0">
+                <div class="card-body text-center py-5">
+                    <span class="gf-section-icon mb-3"><i class="bx bx-buildings"></i></span>
+                    <h5 class="fw-bold mb-1">No Companies Found</h5>
+                    <p class="text-muted mb-3">Get started by adding your first company.</p>
+                    <button type="button" class="btn btn-primary" id="btnAddCompanyEmpty">
+                        <i class="bx bx-plus me-1"></i> Add Company
+                    </button>
+                </div>
+            </div>
+        </div>
+        @endforelse
+    </div>
+
+    <!-- Table View (Toggleable) -->
+    <div class="row gf-hidden" id="companiesTableSection">
+        <div class="col-12">
+            <div class="card border-0 overflow-hidden gf-table-wrap">
+                <div class="card-header gf-table-card-header d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="gf-section-icon">
+                            <i class="bx bx-list-ul"></i>
+                        </span>
+                        <div>
+                            <h5 class="card-title mb-0">All Companies</h5>
+                            <small class="text-muted">Click status pill to activate or deactivate a company</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive text-nowrap">
+                        <table class="table gf-luxury-table align-middle mb-0 w-100" id="companiesTable">
+                            <thead>
                                 <tr>
+                                    <th>Code</th>
+                                    <th>Company Name</th>
+                                    <th>Business Type</th>
+                                    <th>GSTIN</th>
+                                    <th>Contact</th>
+                                    <th>Currency</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($companies as $company)
+                                <tr class="company-table-row"
+                                    data-status="{{ $company->is_active ? '1' : '0' }}"
+                                    data-search="{{ strtolower(($company->name ?? '') . ' ' . ($company->code ?? '') . ' ' . ($company->gstin ?? '') . ' ' . ($company->phone ?? '') . ' ' . ($company->email ?? '')) }}">
                                     <td><span class="badge bg-label-primary">{{ $company->code }}</span></td>
-                                    <td>
-                                        <div class="fw-semibold">{{ $company->name }}</div>
-                                        @if($company->legal_name)
-                                            <small class="text-muted">{{ $company->legal_name }}</small>
-                                        @endif
-                                    </td>
+                                    <td class="fw-semibold">{{ $company->name }}</td>
                                     <td>{{ ucwords(str_replace('_', ' ', $company->business_type)) }}</td>
                                     <td>{{ $company->gstin ?? '-' }}</td>
-                                    <td>
-                                        <div>{{ $company->phone ?? '-' }}</div>
-                                        <small class="text-muted">{{ $company->email ?? '' }}</small>
-                                    </td>
+                                    <td>{{ $company->phone ?? $company->email ?? '-' }}</td>
                                     <td>{{ $company->currency }} ({{ $company->currency_symbol }})</td>
                                     <td>
                                         <button type="button"
-                                            class="btn btn-sm {{ $company->is_active ? 'btn-outline-success' : 'btn-outline-secondary' }} btn-toggle-company-status"
+                                            class="gf-status-pill-btn btn-toggle-company-status {{ $company->is_active ? 'is-active' : 'is-inactive' }}"
                                             data-url="{{ route('admin.companies.toggle-status', $company->id) }}">
-                                            {{ $company->is_active ? 'Active' : 'Inactive' }}
+                                            <span class="gf-status-dot"></span>
+                                            <span class="gf-status-text">{{ $company->is_active ? 'Active' : 'Inactive' }}</span>
                                         </button>
                                     </td>
                                     <td class="text-end">
-                                        <button type="button" class="btn btn-sm btn-icon btn-outline-info btn-view-company"
-                                            data-company='@json($company)' title="View">
-                                            <i class="bx bx-show"></i>
-                                        </button>
-                                        <button type="button" class="btn btn-sm btn-icon btn-outline-primary btn-edit-company"
+                                        <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company"
                                             data-company='@json($company)'
-                                            data-update-url="{{ route('admin.companies.update', $company->id) }}" title="Edit">
-                                            <i class="bx bx-edit"></i>
+                                            data-update-url="{{ route('admin.companies.update', $company->id) }}">
+                                            <i class="bx bx-edit-alt me-1"></i> Edit
                                         </button>
                                         <form method="POST" action="{{ route('admin.companies.destroy', $company->id) }}" class="d-inline"
                                             onsubmit="return confirm('Delete this company?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-icon btn-outline-danger" title="Delete">
-                                                <i class="bx bx-trash"></i>
+                                            <button type="submit" class="btn btn-sm gf-btn-soft-danger">
+                                                <i class="bx bx-trash me-1"></i> Delete
                                             </button>
                                         </form>
                                     </td>
                                 </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-                @if($companies->hasPages())
-                    <div class="p-3 border-top">
-                        {{ $companies->links() }}
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
-                @endif
-            @endif
+                </div>
+            </div>
         </div>
     </div>
+
+    @if($companies->hasPages())
+    <div class="mt-3">
+        {{ $companies->links() }}
+    </div>
+    @endif
 </div>
 
 <!-- Add / Edit Company Modal -->
@@ -276,35 +357,59 @@
         </div>
     </div>
 </div>
-
-<!-- View Company Modal -->
-<div class="modal fade" id="viewCompanyModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-md modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-bottom">
-                <h5 class="modal-title fw-bold" id="vc_title">Company Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" id="vc_body"></div>
-            <div class="modal-footer border-top">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
 @endsection
 
 @section('script')
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const companyModalEl = document.getElementById('companyModal');
-    const companyModal = new bootstrap.Modal(companyModalEl);
-    const viewModal = new bootstrap.Modal(document.getElementById('viewCompanyModal'));
+    const companyModal = new bootstrap.Modal(document.getElementById('companyModal'));
     const form = document.getElementById('companyForm');
     const methodInput = document.getElementById('companyFormMethod');
     const titleEl = document.getElementById('companyModalTitle');
 
-    document.getElementById('btnAddCompany').addEventListener('click', function () {
+    const btnCardView = document.getElementById('btnCardView');
+    const btnTableView = document.getElementById('btnTableView');
+    const cardGrid = document.getElementById('companiesCardGrid');
+    const tableSection = document.getElementById('companiesTableSection');
+
+    btnCardView.addEventListener('click', function () {
+        btnCardView.classList.add('active');
+        btnTableView.classList.remove('active');
+        cardGrid.classList.remove('gf-hidden');
+        tableSection.classList.add('gf-hidden');
+    });
+
+    btnTableView.addEventListener('click', function () {
+        btnTableView.classList.add('active');
+        btnCardView.classList.remove('active');
+        tableSection.classList.remove('gf-hidden');
+        cardGrid.classList.add('gf-hidden');
+    });
+
+    let activeFilter = 'all';
+    const searchInput = document.getElementById('companySearchInput');
+
+    function applyFilters() {
+        const q = (searchInput.value || '').toLowerCase().trim();
+        document.querySelectorAll('.company-card-col, .company-table-row').forEach(el => {
+            const matchesStatus = activeFilter === 'all' || el.dataset.status === activeFilter;
+            const matchesSearch = !q || (el.dataset.search || '').includes(q);
+            el.style.display = (matchesStatus && matchesSearch) ? '' : 'none';
+        });
+    }
+
+    document.querySelectorAll('#companyStatusPills .gf-filter-pill').forEach(pill => {
+        pill.addEventListener('click', function () {
+            document.querySelectorAll('#companyStatusPills .gf-filter-pill').forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            activeFilter = this.dataset.filter;
+            applyFilters();
+        });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+
+    function openAddModal() {
         form.action = "{{ route('admin.companies.store') }}";
         methodInput.value = 'POST';
         titleEl.textContent = 'Add Company';
@@ -313,7 +418,11 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('c_currency_symbol').value = '₹';
         document.getElementById('c_is_active').checked = true;
         companyModal.show();
-    });
+    }
+
+    document.getElementById('btnAddCompany').addEventListener('click', openAddModal);
+    const btnEmpty = document.getElementById('btnAddCompanyEmpty');
+    if (btnEmpty) btnEmpty.addEventListener('click', openAddModal);
 
     document.querySelectorAll('.btn-edit-company').forEach(btn => {
         btn.addEventListener('click', function () {
@@ -340,23 +449,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    document.querySelectorAll('.btn-view-company').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const c = JSON.parse(this.dataset.company);
-            document.getElementById('vc_title').textContent = c.name + ' (' + c.code + ')';
-            document.getElementById('vc_body').innerHTML = `
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Legal Name</dt><dd class="col-sm-8">${c.legal_name || '-'}</dd>
-                    <dt class="col-sm-4">Business Type</dt><dd class="col-sm-8">${c.business_type || '-'}</dd>
-                    <dt class="col-sm-4">GSTIN / PAN</dt><dd class="col-sm-8">${c.gstin || '-'} / ${c.pan || '-'}</dd>
-                    <dt class="col-sm-4">Email / Phone</dt><dd class="col-sm-8">${c.email || '-'} / ${c.phone || '-'}</dd>
-                    <dt class="col-sm-4">Address</dt><dd class="col-sm-8">${c.address || '-'} ${c.city || ''} ${c.state || ''} ${c.pincode || ''}</dd>
-                    <dt class="col-sm-4">Currency</dt><dd class="col-sm-8">${c.currency} (${c.currency_symbol})</dd>
-                </dl>`;
-            viewModal.show();
-        });
-    });
-
     document.querySelectorAll('.btn-toggle-company-status').forEach(btn => {
         btn.addEventListener('click', function () {
             const el = this;
@@ -370,8 +462,10 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(r => r.json())
             .then(data => {
                 if (data.success) {
-                    el.textContent = data.is_active ? 'Active' : 'Inactive';
-                    el.className = 'btn btn-sm ' + (data.is_active ? 'btn-outline-success' : 'btn-outline-secondary') + ' btn-toggle-company-status';
+                    el.classList.toggle('is-active', data.is_active);
+                    el.classList.toggle('is-inactive', !data.is_active);
+                    const txt = el.querySelector('.gf-status-text');
+                    if (txt) txt.textContent = data.is_active ? 'Active' : 'Inactive';
                 }
             });
         });
