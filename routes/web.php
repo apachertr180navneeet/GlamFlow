@@ -38,6 +38,7 @@ use App\Http\Controllers\Admin\LaundryOrderController;
 use App\Http\Controllers\Admin\PosInvoiceController;
 use App\Http\Controllers\Admin\EnterpriseReportController;
 use App\Http\Controllers\Admin\ErpModuleController;
+use App\Http\Controllers\Admin\CompanyController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -85,9 +86,13 @@ Route::name('admin.')->prefix('admin')->group(function () {
         Route::resource('branches', BranchController::class);
         Route::post('branches/{id}/toggle-status', [BranchController::class, 'toggleStatus'])->name('branches.toggle-status');
 
+        // Companies CRUD
+        Route::resource('companies', CompanyController::class)->except(['create', 'edit']);
+        Route::post('companies/{company}/toggle-status', [CompanyController::class, 'toggleStatus'])->name('companies.toggle-status');
+
         // Enterprise ERP Module Views (Sidebar Hubs)
         Route::prefix('erp')->name('erp.')->group(function () {
-            Route::get('companies', [ErpModuleController::class, 'companies'])->name('companies.index');
+            Route::get('companies', [CompanyController::class, 'index'])->name('companies.index');
             Route::get('pos', [ErpModuleController::class, 'posInvoices'])->name('pos.index');
             Route::get('inventory', [ErpModuleController::class, 'inventory'])->name('inventory.index');
             Route::get('purchase', [ErpModuleController::class, 'purchase'])->name('purchase.index');
