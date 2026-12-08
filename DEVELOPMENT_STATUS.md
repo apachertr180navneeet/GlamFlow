@@ -13,7 +13,7 @@
 | **Phase 5** | Commission & Incentives, Staff HR & Payroll | `Completed` |
 | **Phase 6** | Membership, Packages, Loyalty, Wallet & Gift Cards | `Completed` |
 | **Phase 7** | Accounts, Finance (Double-Entry) & Expense Management | `Completed` |
-| **Phase 8** | Marketing, Notifications & Online Booking Portal | `Pending` |
+| **Phase 8** | Marketing, Notifications & Online Booking Portal | `Completed` |
 | **Phase 9** | Spa Management, Equipment/Assets & Feedback/Reviews | `Pending` |
 | **Phase 10** | Reports, Analytics & Integrations | `Pending` |
 | **Phase 11** | Security Testing, Functional Testing & Production Deployment | `Pending` |

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\Web\HomeController;
+use App\Http\Controllers\Web\OnlineBookingController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -38,6 +39,12 @@ use App\Http\Controllers\Admin\PosInvoiceController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
+
+// Public Online Booking Portal
+Route::prefix('book')->name('book.')->group(function () {
+    Route::get('catalog', [OnlineBookingController::class, 'catalog'])->name('catalog');
+    Route::post('appointment', [OnlineBookingController::class, 'store'])->name('appointment.store');
+});
 
 Route::name('admin.')->prefix('admin')->group(function () {
     Route::get('/', [AdminAuthController::class, 'index']);
