@@ -36,6 +36,7 @@ use App\Http\Controllers\Admin\EmployeeAdvanceController;
 use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\LaundryOrderController;
 use App\Http\Controllers\Admin\PosInvoiceController;
+use App\Http\Controllers\Admin\EnterpriseReportController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -82,6 +83,13 @@ Route::name('admin.')->prefix('admin')->group(function () {
         // Branches
         Route::resource('branches', BranchController::class);
         Route::post('branches/{id}/toggle-status', [BranchController::class, 'toggleStatus'])->name('branches.toggle-status');
+
+        // Enterprise Reports & Analytics
+        Route::prefix('erp-reports')->name('erp-reports.')->group(function () {
+            Route::get('sales-summary', [EnterpriseReportController::class, 'salesSummary'])->name('sales-summary');
+            Route::get('gstr3b', [EnterpriseReportController::class, 'gstr3b'])->name('gstr3b');
+            Route::get('fifo-valuation/export', [EnterpriseReportController::class, 'fifoValuationExport'])->name('fifo-valuation.export');
+        });
 
         // POS & Billing
         Route::prefix('pos')->name('pos.')->group(function () {
