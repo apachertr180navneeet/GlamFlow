@@ -34,6 +34,7 @@ use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\EmployeeAdvanceController;
 use App\Http\Controllers\Admin\ItemController;
 use App\Http\Controllers\Admin\LaundryOrderController;
+use App\Http\Controllers\Admin\PosInvoiceController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -74,6 +75,16 @@ Route::name('admin.')->prefix('admin')->group(function () {
         // Branches
         Route::resource('branches', BranchController::class);
         Route::post('branches/{id}/toggle-status', [BranchController::class, 'toggleStatus'])->name('branches.toggle-status');
+
+        // POS & Billing
+        Route::prefix('pos')->name('pos.')->group(function () {
+            Route::get('invoices', [PosInvoiceController::class, 'index'])->name('invoices.index');
+            Route::post('invoices', [PosInvoiceController::class, 'store'])->name('invoices.store');
+            Route::get('invoices/{invoice}', [PosInvoiceController::class, 'show'])->name('invoices.show');
+            Route::get('invoices/{invoice}/pdf', [PosInvoiceController::class, 'pdf'])->name('invoices.pdf');
+            Route::post('invoices/{invoice}/return', [PosInvoiceController::class, 'salesReturn'])->name('invoices.return');
+            Route::post('day-closing', [PosInvoiceController::class, 'dayClosing'])->name('day-closing');
+        });
 
         // Customers
         Route::get('customers/ajax-search', [CustomerController::class, 'ajaxSearch'])->name('customers.ajax-search');

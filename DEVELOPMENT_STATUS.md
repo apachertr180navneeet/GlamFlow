@@ -8,10 +8,10 @@
 | :--- | :--- | :--- |
 | **Phase 1** | Foundation, Multi-Company/Branch Isolation, Permissions & Enterprise Blue UI | `Completed` |
 | **Phase 2** | Dashboard, Customer CRM, Services, Staff & Appointments (Double-Booking Lock) | `Completed` |
-| **Phase 3** | POS & Billing, Payments, GST & Invoice Printing | `Pending` |
-| **Phase 4** | Inventory (FIFO), Purchase & Service Consumable Auto-Deduction | `Pending` |
-| **Phase 5** | Commission & Incentives, Staff HR & Payroll | `Pending` |
-| **Phase 6** | Membership, Packages, Loyalty, Wallet & Gift Cards | `Pending` |
+| **Phase 3** | POS & Billing, Payments, GST & Invoice Printing | `Completed` |
+| **Phase 4** | Inventory (FIFO), Purchase & Service Consumable Auto-Deduction | `Completed` |
+| **Phase 5** | Commission & Incentives, Staff HR & Payroll | `Completed` |
+| **Phase 6** | Membership, Packages, Loyalty, Wallet & Gift Cards | `Completed` |
 | **Phase 7** | Accounts, Finance (Double-Entry) & Expense Management | `Pending` |
 | **Phase 8** | Marketing, Notifications & Online Booking Portal | `Pending` |
 | **Phase 9** | Spa Management, Equipment/Assets & Feedback/Reviews | `Pending` |
