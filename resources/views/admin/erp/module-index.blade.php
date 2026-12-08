@@ -12,15 +12,21 @@
                 <h3 class="gf-dash-hero-title">{{ $title }}</h3>
                 <p class="gf-dash-hero-sub">{{ $subtitle }}</p>
             </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="badge bg-label-primary px-3 py-2">
+                    <i class="bx bx-list-ul me-1"></i> {{ $paginator->total() }} Records
+                </span>
+            </div>
         </div>
     </div>
 
-    <!-- Summary KPI Cards -->
+    <!-- Summary KPI Cards (Consistent 3-Column Layout) -->
     @if(!empty($stats))
     <div class="row g-3 mb-4">
         @foreach($stats as $idx => $stat)
         @php
-            $accent = $idx % 2 === 0 ? 'rose' : 'success';
+            $accents = ['rose', 'success', 'warning'];
+            $accent = $accents[$idx % 3];
             $bxMap = [
                 'bi-building' => 'bx-buildings',
                 'bi-check-circle' => 'bx-check-circle',
@@ -51,12 +57,13 @@
             ];
             $bxIcon = $bxMap[$stat['icon'] ?? ''] ?? 'bx-bar-chart-alt-2';
         @endphp
-        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="col-12 col-sm-4">
             <div class="card gf-kpi-card gf-kpi-accent-{{ $accent }} h-100">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <span class="gf-kpi-label">{{ $stat['label'] }}</span>
                         <h4 class="gf-kpi-value">{{ $stat['value'] }}</h4>
+                        <span class="gf-kpi-sub">{{ $stat['sub'] ?? 'Live database metric' }}</span>
                     </div>
                     <div class="gf-kpi-icon gf-kpi-icon-{{ $accent }}">
                         <i class="bx {{ $bxIcon }}"></i>
@@ -68,19 +75,29 @@
     </div>
     @endif
 
-    <!-- Data Table Card -->
+    <!-- Filter + Data Table Card -->
     <div class="card">
-        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom">
-            <h5 class="mb-0 fw-semibold">{{ $title }} List</h5>
-            <span class="badge bg-label-primary">{{ $paginator->total() }} Records</span>
+        <div class="card-header border-bottom">
+            <form method="GET" action="{{ url()->current() }}" class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Search {{ strtolower($title) }}...">
+                </div>
+                <div class="col-md-6 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bx bx-search me-1"></i> Filter
+                    </button>
+                    <a href="{{ url()->current() }}" class="btn btn-outline-secondary">Reset</a>
+                </div>
+            </form>
         </div>
+
         <div class="card-body p-0">
             @if($records->isEmpty())
                 <div class="text-center py-5 px-3">
                     <div class="mb-3 text-muted">
                         <i class="bx bx-folder-open" style="font-size: 3rem;"></i>
                     </div>
-                    <h6 class="fw-semibold mb-1">No {{ $title }} records yet</h6>
+                    <h6 class="fw-semibold mb-1">No {{ $title }} records found</h6>
                     <p class="text-muted small mb-0">Records created via POS, API, or operations will appear here automatically.</p>
                 </div>
             @else

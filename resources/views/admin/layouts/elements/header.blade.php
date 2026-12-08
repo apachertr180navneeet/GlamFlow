@@ -18,35 +18,6 @@
 		<!-- /Search / Date Pill -->
 
 		<ul class="navbar-nav flex-row align-items-center ms-auto">
-			<!-- Theme Toggle (Light / Dark) -->
-			<li class="nav-item me-2">
-				<button type="button" id="erpThemeToggle" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1" title="Toggle Light/Dark Theme">
-					<i class="bi bi-moon-stars" id="erpThemeIcon"></i>
-				</button>
-			</li>
-			<script>
-				(function () {
-					const saved = localStorage.getItem('erp_theme') || 'light';
-					document.documentElement.setAttribute('data-erp-theme', saved);
-					document.addEventListener('DOMContentLoaded', function () {
-						const btn = document.getElementById('erpThemeToggle');
-						const icon = document.getElementById('erpThemeIcon');
-						const syncIcon = (theme) => {
-							if (!icon) return;
-							icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
-						};
-						syncIcon(saved);
-						if (btn) {
-							btn.addEventListener('click', function () {
-								const next = document.documentElement.getAttribute('data-erp-theme') === 'dark' ? 'light' : 'dark';
-								document.documentElement.setAttribute('data-erp-theme', next);
-								localStorage.setItem('erp_theme', next);
-								syncIcon(next);
-							});
-						}
-					});
-				})();
-			</script>
 			<!-- User -->
 			<li class="nav-item navbar-dropdown dropdown-user dropdown">
 				<a class="nav-link dropdown-toggle hide-arrow" href="javascript:void(0);"
