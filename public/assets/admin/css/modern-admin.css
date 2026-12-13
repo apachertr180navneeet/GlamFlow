@@ -447,6 +447,14 @@ body.layout-menu-expanded .layout-overlay,
   color: #F8F3EF !important;
 }
 
+/* Remove Sneat's default purple vertical active indicator bar on the sidebar */
+.layout-wrapper:not(.layout-horizontal) .bg-menu-theme .menu-inner > .menu-item.active::before,
+.layout-wrapper:not(.layout-horizontal) .bg-menu-theme .menu-inner > .menu-item.active:before {
+  display: none !important;
+  content: none !important;
+  background: transparent !important;
+}
+
 /* Override Sneat's default blue radio dot in sidebar submenus */
 .layout-menu.bg-menu-theme .menu-sub > .menu-item > .menu-link::before {
   width: 5px !important;
