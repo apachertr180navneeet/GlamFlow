@@ -279,6 +279,7 @@ class PosInvoiceController extends Controller
     {
         $number = $invoice->invoice_number;
         DB::transaction(function () use ($invoice) {
+            DB::table('staff_commissions')->where('invoice_id', $invoice->id)->where('status', '!=', 'settled')->delete();
             $invoice->items()->delete();
             $invoice->payments()->delete();
             $invoice->delete();
@@ -290,6 +291,11 @@ class PosInvoiceController extends Controller
 
     private function formData(?Invoice $invoice): array
     {
+        $commissionRules = DB::table('commission_rules')
+            ->where('is_active', 1)
+            ->whereNull('deleted_at')
+            ->get(['id', 'name', 'rule_scope', 'product_id', 'service_id', 'staff_id', 'calculation_type', 'value', 'apply_on_discounted_amount']);
+
         return [
             'invoice' => $invoice,
             'branches' => Branch::where('status', 1)->orderBy('name')->get(),
@@ -300,6 +306,7 @@ class PosInvoiceController extends Controller
                 ->orderBy('name')
                 ->get(['id', 'category_id', 'name', 'sku', 'barcode', 'selling_price', 'tax_rate', 'hsn_code', 'reorder_level']),
             'staffs' => Staff::where('status', 1)->orderBy('first_name')->get(['id', 'first_name', 'last_name']),
+            'commissionRules' => $commissionRules,
         ];
     }
 
@@ -448,8 +455,51 @@ class PosInvoiceController extends Controller
 
     private function syncItemsAndPayments(Invoice $invoice, array $items, array $payments, int $userId): void
     {
+        // Rebuild unsettled commissions whenever invoice items are saved/updated
+        DB::table('staff_commissions')
+            ->where('invoice_id', $invoice->id)
+            ->where('status', '!=', 'settled')
+            ->delete();
+
+        $activeRules = DB::table('commission_rules')
+            ->where('is_active', 1)
+            ->whereNull('deleted_at')
+            ->where('company_id', $invoice->company_id)
+            ->get();
+
         foreach ($items as $item) {
-            $invoice->items()->create($item);
+            $createdItem = $invoice->items()->create($item);
+
+            if (!empty($item['staff_id'])) {
+                $rule = $this->resolveCommissionRule($activeRules, $item['item_type'], $item['item_id'] ?? null, (int) $item['staff_id']);
+                if ($rule) {
+                    $baseAmount = $rule->apply_on_discounted_amount
+                        ? (float) $item['taxable_amount']
+                        : round((float) $item['quantity'] * (float) $item['unit_price'], 2);
+
+                    $commAmount = $rule->calculation_type === 'flat'
+                        ? round((float) $rule->value * (float) $item['quantity'], 2)
+                        : round($baseAmount * ((float) $rule->value / 100), 2);
+
+                    if ($commAmount > 0) {
+                        DB::table('staff_commissions')->insert([
+                            'company_id' => $invoice->company_id,
+                            'branch_id' => $invoice->branch_id,
+                            'invoice_id' => $invoice->id,
+                            'invoice_item_id' => $createdItem->id,
+                            'staff_id' => (int) $item['staff_id'],
+                            'commission_rule_id' => $rule->id,
+                            'settlement_id' => null,
+                            'role_type' => 'primary',
+                            'base_amount' => $baseAmount,
+                            'commission_amount' => $commAmount,
+                            'status' => 'pending',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                    }
+                }
+            }
         }
         foreach ($payments as $pay) {
             $invoice->payments()->create([
@@ -465,5 +515,16 @@ class PosInvoiceController extends Controller
                 'received_by' => $userId,
             ]);
         }
+    }
+
+    private function resolveCommissionRule($rules, string $itemType, $itemId, int $staffId)
+    {
+        $scope = $itemType === 'service' ? 'service' : 'product';
+        $idCol = $scope === 'service' ? 'service_id' : 'product_id';
+
+        return $rules->first(fn ($r) => $r->rule_scope === $scope && $r->$idCol == $itemId && $r->staff_id == $staffId)
+            ?? $rules->first(fn ($r) => $r->rule_scope === $scope && $r->$idCol == $itemId && !$r->staff_id)
+            ?? $rules->first(fn ($r) => $r->rule_scope === $scope && !$r->$idCol && $r->staff_id == $staffId)
+            ?? $rules->first(fn ($r) => $r->rule_scope === $scope && !$r->$idCol && !$r->staff_id);
     }
 }

@@ -594,6 +594,10 @@
                             <span class="text-muted" id="taxRowLabel">Tax (CGST 9% + SGST 9%)</span>
                             <span class="fw-semibold" id="sumTax">₹0.00</span>
                         </div>
+                        <div class="d-flex justify-content-between mb-1 d-none" id="commSummaryRow">
+                            <span class="text-muted"><i class="bx bx-coin-stack text-warning me-1"></i>Staff Commission</span>
+                            <span class="fw-semibold text-primary" id="sumComm">₹0.00</span>
+                        </div>
                         <div class="d-flex justify-content-between align-items-center pt-1 mt-1 border-top">
                             <span class="fw-bold fs-6" style="color:#2E2529;">Grand Total</span>
                             <span class="fw-bold fs-4 text-primary" id="sumGrand">₹0.00</span>
@@ -656,8 +660,32 @@
 <script>
 const PRODUCTS = @json($products);
 const STAFFS = @json($staffs);
+const COMMISSION_RULES = @json($commissionRules);
 const INITIAL_CART = @json($initialCart);
 const IS_EDIT = @json($isEdit);
+
+function resolveCommRule(itemType, itemId, staffId) {
+    if (!staffId) return null;
+    const scope = itemType === 'service' ? 'service' : 'product';
+    const idCol = scope === 'service' ? 'service_id' : 'product_id';
+    return COMMISSION_RULES.find(r => r.rule_scope === scope && String(r[idCol]) === String(itemId) && String(r.staff_id) === String(staffId))
+        || COMMISSION_RULES.find(r => r.rule_scope === scope && String(r[idCol]) === String(itemId) && !r.staff_id)
+        || COMMISSION_RULES.find(r => r.rule_scope === scope && !r[idCol] && String(r.staff_id) === String(staffId))
+        || COMMISSION_RULES.find(r => r.rule_scope === scope && !r[idCol] && !r.staff_id)
+        || null;
+}
+
+function calcItemCommission(item) {
+    const rule = resolveCommRule(item.item_type, item.item_id, item.staff_id);
+    if (!rule) return { amount: 0, label: '' };
+    const gross = Number(item.quantity) * Number(item.unit_price);
+    const net = Math.max(0, gross - Number(item.discount_amount || 0));
+    const base = Number(rule.apply_on_discounted_amount) ? net : gross;
+    const val = Number(rule.value || 0);
+    const amount = rule.calculation_type === 'flat' ? val * Number(item.quantity) : base * (val / 100);
+    const label = rule.calculation_type === 'flat' ? `₹${val}/qty` : `${val}%`;
+    return { amount, label };
+}
 
 const ICON_COLORS = [
     { bg: 'rgba(183, 110, 121, 0.14)', fg: '#9F5964', icon: 'bx-droplet' },
@@ -800,6 +828,8 @@ function setStaff(key, val) {
     const item = cart.find(i => i.key === key);
     if (!item) return;
     item.staff_id = val;
+    renderCartMeta(key);
+    renderTotals();
     syncHiddenInputs();
 }
 
@@ -821,6 +851,17 @@ function renderCartMeta(key) {
     const net = Math.max(0, gross - item.discount_amount);
     const el = document.querySelector(`[data-cart-key="${key}"] .npos-ci-total`);
     if (el) el.textContent = '₹' + net.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    const commEl = document.querySelector(`[data-cart-key="${key}"] .npos-comm-pill`);
+    if (commEl) {
+        const c = calcItemCommission(item);
+        if (c.amount > 0) {
+            commEl.classList.remove('d-none');
+            commEl.textContent = `Comm: ₹${c.amount.toFixed(2)} (${c.label})`;
+        } else {
+            commEl.classList.add('d-none');
+            commEl.textContent = '';
+        }
+    }
 }
 
 function renderCart() {
@@ -863,11 +904,14 @@ function renderCart() {
                         <span class="npos-ci-total">₹${net.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</span>
                     </div>
                 </div>
-                <div class="mt-2">
-                    <select class="form-select form-select-sm no-select2 py-0" style="font-size:0.74rem;height:26px;" onchange="setStaff('${esc(item.key)}', this.value)">
-                        <option value="">Assign Staff (optional)</option>
+                <div class="mt-2 d-flex align-items-center gap-2">
+                    <select class="form-select form-select-sm no-select2 py-0 flex-grow-1" style="font-size:0.74rem;height:26px;" onchange="setStaff('${esc(item.key)}', this.value)">
+                        <option value="">Assign Staff for Commission</option>
                         ${staffOpts}
                     </select>
+                    <span class="badge bg-label-success npos-comm-pill ${calcItemCommission(item).amount > 0 ? '' : 'd-none'}" style="font-size:0.7rem;white-space:nowrap;">
+                        ${calcItemCommission(item).amount > 0 ? `Comm: ₹${calcItemCommission(item).amount.toFixed(2)} (${calcItemCommission(item).label})` : ''}
+                    </span>
                 </div>
             </div>
         `;
@@ -909,6 +953,10 @@ function renderTotals() {
     document.getElementById('sumDiscount').textContent = '-₹' + totalDisc.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     document.getElementById('sumTax').textContent = '₹' + taxSum.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
     document.getElementById('sumGrand').textContent = '₹' + grand.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+    const totalComm = cart.reduce((s, item) => s + calcItemCommission(item).amount, 0);
+    document.getElementById('commSummaryRow').classList.toggle('d-none', totalComm <= 0);
+    document.getElementById('sumComm').textContent = '₹' + totalComm.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
     if (payAutoMode) {
         document.getElementById('payAmount').value = grand > 0 ? grand.toFixed(2) : '';
