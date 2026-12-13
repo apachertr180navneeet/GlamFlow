@@ -291,11 +291,12 @@ class AppointmentController extends Controller
 
         $customers = Customer::all();
         $staffs = Staff::where('status', true)->get();
-        $services = Service::where('status', true)->get();
+        $services = Service::where('status', true)->orderBy('service_name')->get();
+        $serviceCategories = \App\Models\ServiceCategory::where('status', true)->orderBy('name')->get(['id', 'name']);
         $stores = Store::all();
         $branches = Branch::when($selectedStoreId, fn($q) => $q->where('store_id', $selectedStoreId))->get();
 
-        return view('admin.appointments.create', compact('customers', 'staffs', 'services', 'stores', 'branches', 'selectedStoreId', 'selectedBranchId', 'canViewAllStores', 'canViewAllBranches'));
+        return view('admin.appointments.create', compact('customers', 'staffs', 'services', 'serviceCategories', 'stores', 'branches', 'selectedStoreId', 'selectedBranchId', 'canViewAllStores', 'canViewAllBranches'));
     }
 
     public function store(Request $request)
@@ -499,11 +500,12 @@ class AppointmentController extends Controller
 
         $customers = Customer::all();
         $staffs = Staff::where('status', true)->get();
-        $services = Service::where('status', true)->get();
+        $services = Service::where('status', true)->orderBy('service_name')->get();
+        $serviceCategories = \App\Models\ServiceCategory::where('status', true)->orderBy('name')->get(['id', 'name']);
         $stores = Store::all();
         $branches = Branch::when($selectedStoreId, fn($q) => $q->where('store_id', $selectedStoreId))->get();
 
-        return view('admin.appointments.edit', compact('appointment', 'customers', 'staffs', 'services', 'stores', 'branches', 'selectedStoreId', 'selectedBranchId', 'canViewAllStores', 'canViewAllBranches'));
+        return view('admin.appointments.edit', compact('appointment', 'customers', 'staffs', 'services', 'serviceCategories', 'stores', 'branches', 'selectedStoreId', 'selectedBranchId', 'canViewAllStores', 'canViewAllBranches'));
     }
 
     public function update(Request $request, $id)
