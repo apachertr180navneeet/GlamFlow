@@ -33,11 +33,14 @@ class UserController extends Controller
 
     public function create()
     {
-        $roles = Role::all();
+        $roles = Role::with('permissions')->get();
         $companies = \App\Models\Company::where('is_active', true)->orderBy('name')->get(['id', 'name']);
         $stores = \App\Models\Store::where('status', true)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
         $branches = \App\Models\Branch::where('status', true)->orderBy('name')->get(['id', 'company_id', 'store_id', 'name']);
-        return view('admin.users.create', compact('roles', 'companies', 'stores', 'branches'));
+        $groupedPermissions = $this->groupedPermissions();
+        $rolePermissionsMap = $roles->mapWithKeys(fn($r) => [$r->name => $r->permissions->pluck('name')->values()->all()]);
+        $userDirectPermissions = [];
+        return view('admin.users.create', compact('roles', 'companies', 'stores', 'branches', 'groupedPermissions', 'rolePermissionsMap', 'userDirectPermissions'));
     }
 
     public function store(Request $request)
@@ -81,6 +84,9 @@ class UserController extends Controller
                 'status' => $request->status ?? 'active',
             ]);
             $user->assignRole($request->role);
+            if ($request->boolean('customize_permissions')) {
+                $user->syncPermissions($request->input('permissions', []));
+            }
             DB::commit();
 
             logActivity('Created', 'User', "Created user {$user->full_name}");
@@ -93,12 +99,15 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        $user = User::findOrFail($id);
-        $roles = Role::all();
+        $user = User::with(['roles', 'permissions'])->findOrFail($id);
+        $roles = Role::with('permissions')->get();
         $companies = \App\Models\Company::where('is_active', true)->orderBy('name')->get(['id', 'name']);
         $stores = \App\Models\Store::where('status', true)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
         $branches = \App\Models\Branch::where('status', true)->orderBy('name')->get(['id', 'company_id', 'store_id', 'name']);
-        return view('admin.users.edit', compact('user', 'roles', 'companies', 'stores', 'branches'));
+        $groupedPermissions = $this->groupedPermissions();
+        $rolePermissionsMap = $roles->mapWithKeys(fn($r) => [$r->name => $r->permissions->pluck('name')->values()->all()]);
+        $userDirectPermissions = $user->permissions->pluck('name')->values()->all();
+        return view('admin.users.edit', compact('user', 'roles', 'companies', 'stores', 'branches', 'groupedPermissions', 'rolePermissionsMap', 'userDirectPermissions'));
     }
 
     public function update(Request $request, $id)
@@ -144,6 +153,11 @@ class UserController extends Controller
             }
 
             $user->syncRoles([$request->role]);
+            if ($request->boolean('customize_permissions')) {
+                $user->syncPermissions($request->input('permissions', []));
+            } else {
+                $user->syncPermissions([]);
+            }
             DB::commit();
 
             logActivity('Updated', 'User', "Updated user {$user->full_name}");
@@ -164,5 +178,18 @@ class UserController extends Controller
         } catch (Exception $e) {
             return redirect()->back()->with('error', $e->getMessage());
         }
+    }
+
+    private function groupedPermissions()
+    {
+        return Permission::orderBy('name')->get()->groupBy(function ($perm) {
+            $name = strtolower($perm->name);
+            if (str_contains($name, 'report') || str_contains($name, 'ledger') || str_contains($name, 'package usage')) {
+                return 'Reports';
+            }
+            $parts = explode(' ', $perm->name);
+            $module = count($parts) > 1 ? implode(' ', array_slice($parts, 1)) : 'general';
+            return ucwords($module);
+        })->sortKeys();
     }
 }

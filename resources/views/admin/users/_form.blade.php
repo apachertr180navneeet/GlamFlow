@@ -158,6 +158,58 @@
                         </div>
                     </div>
                 </div>
+                <!-- 3. Custom Module Access (Optional Override) -->
+                <div class="uf-card mt-3 mb-0">
+                    <div class="uf-card-head justify-content-between">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bx bx-grid-alt"></i> Module Access Control
+                        </div>
+                        <div class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" id="customize_permissions" name="customize_permissions" value="1" {{ old('customize_permissions', !empty($userDirectPermissions) ? 1 : 0) ? 'checked' : '' }}>
+                            <label class="form-check-label small fw-semibold" for="customize_permissions">Custom Modules</label>
+                        </div>
+                    </div>
+                    <div class="uf-card-body">
+                        <div id="defaultRolePermsHint" class="small text-muted {{ !empty($userDirectPermissions) ? 'd-none' : '' }}">
+                            <i class="bx bx-info-circle me-1 text-primary"></i>
+                            Currently inheriting default modules from the selected <strong>Role</strong>. Toggle <strong>Custom Modules</strong> above to pick exact modules for this user.
+                        </div>
+                        <div id="customPermsPanel" class="{{ !empty($userDirectPermissions) ? '' : 'd-none' }}">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <small class="text-muted">Tick the modules &amp; permissions this user should have access to:</small>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnSelectAllPerms">Select All</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" id="btnClearAllPerms">Clear All</button>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                @foreach($groupedPermissions as $module => $perms)
+                                @php $modSlug = \Illuminate\Support\Str::slug($module); @endphp
+                                <div class="col-md-6 col-xl-4">
+                                    <div class="border rounded p-2 h-100" style="background:#FCFAF9;border-color:rgba(183,110,121,0.22)!important;">
+                                        <div class="form-check border-bottom pb-1 mb-2">
+                                            <input class="form-check-input module-master-cb" type="checkbox" id="mod_{{ $modSlug }}" data-module="{{ $modSlug }}">
+                                            <label class="form-check-label fw-bold small" for="mod_{{ $modSlug }}">{{ $module }}</label>
+                                        </div>
+                                        @foreach($perms as $perm)
+                                            <div class="form-check mb-1">
+                                                <input class="form-check-input perm-cb perm-mod-{{ $modSlug }}" type="checkbox"
+                                                    name="permissions[]" value="{{ $perm->name }}"
+                                                    id="perm_{{ $perm->id }}"
+                                                    data-module="{{ $modSlug }}"
+                                                    {{ in_array($perm->name, old('permissions', $userDirectPermissions), true) ? 'checked' : '' }}>
+                                                <label class="form-check-label" style="font-size:0.78rem;" for="perm_{{ $perm->id }}">
+                                                    {{ ucfirst($perm->name) }}
+                                                </label>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                </div>
+                                @endforeach
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Right Column: Security & Status -->
