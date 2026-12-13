@@ -24,6 +24,14 @@ class StaffMiddleware
             return redirect()->route('staff.login')->with('error', 'Your account is inactive.');
         }
 
+        // Strict portal isolation: only Staff role allowed in /staff/*
+        if (!$user->hasRole('Staff')) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('staff.login')->with('error', 'Access denied. Please sign in with a Staff account.');
+        }
+
         $staff = Staff::where('user_id', $user->id)->where('status', 1)->first();
         if (!$staff) {
             auth()->logout();

@@ -45,8 +45,16 @@ class AdminAuthController extends Controller
                     return back()->with('error', 'Your account is inactive or suspended.');
                 }
 
+                if (!$user->hasAnyRole(['Admin', 'Company Admin', 'Branch Manager'])) {
+                    $target = $user->hasRole('Customer')
+                        ? 'customer login (/customer/login)'
+                        : ($user->hasRole('Staff') ? 'staff login (/staff/login)' : 'your assigned portal');
+                    Auth::logout();
+                    return back()->with('error', "Access denied. Please use {$target}.");
+                }
+
                 // Mark attendance automatically for today for all relevant staff if applicable
-                if (($user->hasRole('Manager') || $user->hasRole('Store Manager')) && $user->store_id) {
+                if ($user->hasRole('Branch Manager') && $user->store_id) {
                     $staffQuery = \App\Models\Staff::where('status', 1)->where('store_id', $user->store_id);
                     if ($user->branch_id) {
                         $staffQuery->where('branch_id', $user->branch_id);

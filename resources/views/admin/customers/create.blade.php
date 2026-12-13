@@ -53,6 +53,22 @@
                                 @error('notes') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
+                        <hr class="my-3">
+                        <h6 class="fw-bold mb-2"><i class="bx bx-lock-open-alt me-1"></i> Customer Portal Login Access</h6>
+                        <p class="text-muted small mb-3">Allow this customer to sign in at <a href="{{ route('customer.login') }}" target="_blank">{{ route('customer.login') }}</a> using their <strong>Mobile Number</strong> and password.</p>
+                        <div class="row g-3 mb-3 align-items-center">
+                            <div class="col-md-5">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="enable_login" name="enable_login" value="1" {{ old('enable_login') ? 'checked' : '' }}>
+                                    <label class="form-check-label fw-semibold" for="enable_login">Enable Customer Portal Login</label>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">Login Password</label>
+                                <input type="password" class="form-control @error('login_password') is-invalid @enderror" name="login_password" placeholder="Min. 6 characters">
+                                @error('login_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                        </div>
                         <button type="submit" class="btn btn-primary">Save</button>
                         <a href="{{ route('admin.customers.index') }}" class="btn btn-secondary">Cancel</a>
                     </form>

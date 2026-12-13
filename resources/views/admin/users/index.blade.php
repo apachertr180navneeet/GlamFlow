@@ -50,10 +50,11 @@
                                     @forelse($user->roles as $role)
                                         @php
                                             $roleBadge = match(strtolower($role->name)) {
-                                                'super admin' => 'bg-label-danger',
-                                                'admin' => 'bg-label-primary',
-                                                'manager', 'store manager' => 'bg-label-warning',
+                                                'admin' => 'bg-label-danger',
+                                                'company admin' => 'bg-label-primary',
+                                                'branch manager' => 'bg-label-warning',
                                                 'staff' => 'bg-label-info',
+                                                'customer' => 'bg-label-success',
                                                 default => 'bg-label-secondary',
                                             };
                                         @endphp

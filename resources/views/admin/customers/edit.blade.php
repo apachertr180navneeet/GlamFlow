@@ -54,6 +54,31 @@
                                 @error('notes') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             </div>
                         </div>
+                        <hr class="my-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h6 class="fw-bold mb-0"><i class="bx bx-lock-open-alt me-1"></i> Customer Portal Login Access</h6>
+                            @if($customer->user && $customer->user->status === 'active')
+                                <span class="badge bg-label-success">Active Login</span>
+                            @elseif($customer->user)
+                                <span class="badge bg-label-warning">Disabled</span>
+                            @else
+                                <span class="badge bg-label-secondary">Not Created</span>
+                            @endif
+                        </div>
+                        <p class="text-muted small mb-3">Customer signs in at <a href="{{ route('customer.login') }}" target="_blank">{{ route('customer.login') }}</a> using their <strong>Mobile Number</strong> ({{ $customer->mobile }}).</p>
+                        <div class="row g-3 mb-3 align-items-center">
+                            <div class="col-md-5">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="enable_login" name="enable_login" value="1" {{ old('enable_login', ($customer->user && $customer->user->status === 'active') ? 1 : 0) ? 'checked' : '' }}>
+                                    <label class="form-check-label fw-semibold" for="enable_login">Enable Customer Portal Login</label>
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <label class="form-label">{{ $customer->user_id ? 'Reset Password (leave blank to keep)' : 'Set Login Password' }}</label>
+                                <input type="password" class="form-control @error('login_password') is-invalid @enderror" name="login_password" placeholder="{{ $customer->user_id ? 'Leave blank to keep existing' : 'Min. 6 characters' }}">
+                                @error('login_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            </div>
+                        </div>
                         <button type="submit" class="btn btn-primary">Update</button>
                         <a href="{{ route('admin.customers.index') }}" class="btn btn-secondary">Cancel</a>
                     </form>

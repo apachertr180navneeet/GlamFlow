@@ -19,7 +19,22 @@ class AdminMiddleware
         // Check if account status is inactive or suspended
         if (isset($user->status) && in_array($user->status, ['inactive', 'suspended'])) {
             auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
             return redirect()->route('admin.login')->with('error', 'Your account is inactive.');
+        }
+
+        // Strict portal isolation: only Admin, Company Admin, and Branch Manager may access /admin/*
+        if (!$user->hasAnyRole(['Admin', 'Company Admin', 'Branch Manager'])) {
+            $redirectRoute = $user->hasRole('Customer')
+                ? 'customer.login'
+                : ($user->hasRole('Staff') ? 'staff.login' : 'admin.login');
+
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route($redirectRoute)->with('error', 'You do not have permission to access the Admin portal.');
         }
 
         return $next($request);

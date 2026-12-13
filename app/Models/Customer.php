@@ -9,7 +9,7 @@ class Customer extends Model
 {
     use SoftDeletes;
     protected $fillable = [
-        'company_id', 'branch_id', 'name', 'mobile', 'email', 'gender', 'dob', 'anniversary_date',
+        'company_id', 'branch_id', 'user_id', 'name', 'mobile', 'email', 'gender', 'dob', 'anniversary_date',
         'address', 'notes', 'allergies', 'preferences', 'loyalty_points', 'is_vip', 'vip_tier', 'has_received_link'
     ];
 
@@ -19,6 +19,11 @@ class Customer extends Model
         'is_vip' => 'boolean',
         'has_received_link' => 'boolean',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 
     public function photos()
     {

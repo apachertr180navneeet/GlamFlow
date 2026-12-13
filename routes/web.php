@@ -41,6 +41,8 @@ use App\Http\Controllers\Admin\ErpModuleController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Staff\StaffAuthController;
 use App\Http\Controllers\Staff\StaffDashboardController;
+use App\Http\Controllers\Customer\CustomerAuthController;
+use App\Http\Controllers\Customer\CustomerDashboardController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -75,6 +77,30 @@ Route::prefix('staff')->name('staff.')->group(function () {
         Route::post('profile', [StaffDashboardController::class, 'updateProfile'])->name('profile.update');
         Route::post('password', [StaffDashboardController::class, 'updatePassword'])->name('password.update');
         Route::match(['get', 'post'], 'logout', [StaffAuthController::class, 'logout'])->name('logout');
+    });
+});
+
+// Customer Portal & Login System
+Route::prefix('customer')->name('customer.')->group(function () {
+    Route::get('/', function () {
+        return auth()->check()
+            ? redirect()->route('customer.dashboard')
+            : redirect()->route('customer.login');
+    });
+    Route::get('login', [CustomerAuthController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [CustomerAuthController::class, 'login'])->name('login.post');
+
+    Route::middleware(['customer'])->group(function () {
+        Route::get('dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
+        Route::get('appointments', [CustomerDashboardController::class, 'appointments'])->name('appointments');
+        Route::get('invoices', [CustomerDashboardController::class, 'invoices'])->name('invoices');
+        Route::get('invoices/{invoice}/pdf', [CustomerDashboardController::class, 'downloadInvoicePdf'])->name('invoices.pdf');
+        Route::get('memberships', [CustomerDashboardController::class, 'memberships'])->name('memberships');
+        Route::get('wallet', [CustomerDashboardController::class, 'wallet'])->name('wallet');
+        Route::get('profile', [CustomerDashboardController::class, 'profile'])->name('profile');
+        Route::post('profile', [CustomerDashboardController::class, 'updateProfile'])->name('profile.update');
+        Route::post('password', [CustomerDashboardController::class, 'updatePassword'])->name('password.update');
+        Route::match(['get', 'post'], 'logout', [CustomerAuthController::class, 'logout'])->name('logout');
     });
 });
 

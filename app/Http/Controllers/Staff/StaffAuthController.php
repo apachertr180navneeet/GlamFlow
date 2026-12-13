@@ -68,6 +68,13 @@ class StaffAuthController extends Controller
                 ->withErrors(['phone' => 'Your account is inactive or suspended. Please contact admin.']);
         }
 
+        if (!$user->hasRole('Staff')) {
+            $this->logAttempt($request, $user->id, $user->company_id, $user->branch_id, 'failed', $user->email);
+            return back()
+                ->withInput($request->only('phone'))
+                ->withErrors(['phone' => 'Access denied. Only Staff accounts can sign in here.']);
+        }
+
         $staff = $staff ?: Staff::where('user_id', $user->id)->where('status', 1)->first();
         if (!$staff) {
             $this->logAttempt($request, $user->id, $user->company_id, $user->branch_id, 'failed', $user->email);
