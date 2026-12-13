@@ -373,7 +373,7 @@
 		@endif
 
 		<!-- 10. ADMINISTRATION & SETTINGS -->
-		@if($isAdmin || auth()->user()->can('view users') || auth()->user()->can('view roles') || auth()->user()->can('view permissions') || auth()->user()->can('view settings') || auth()->user()->can('view activity logs'))
+		@if($isAdmin || auth()->user()->can('view users') || auth()->user()->can('view settings') || auth()->user()->can('view activity logs'))
 		<li class="menu-header small text-uppercase"><span class="menu-header-text">ADMINISTRATION</span></li>
 		<li class="menu-item {{ request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*') || request()->routeIs('admin.permissions.*') || request()->routeIs('admin.activity-logs.*') || request()->routeIs('admin.settings.*') ? 'active open' : '' }}">
 			<a href="javascript:void(0);" class="menu-link menu-toggle">
@@ -386,16 +386,14 @@
 					<a href="{{ route('admin.users.index') }}" class="menu-link"><div>Users</div></a>
 				</li>
 				@endcan
-				@can('view roles')
+				@if($isAdmin)
 				<li class="menu-item {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
 					<a href="{{ route('admin.roles.index') }}" class="menu-link"><div>Roles</div></a>
 				</li>
-				@endcan
-				@can('view permissions')
 				<li class="menu-item {{ request()->routeIs('admin.permissions.*') ? 'active' : '' }}">
 					<a href="{{ route('admin.permissions.index') }}" class="menu-link"><div>Permissions</div></a>
 				</li>
-				@endcan
+				@endif
 				@can('view activity logs')
 				<li class="menu-item {{ request()->routeIs('admin.activity-logs.*') ? 'active' : '' }}">
 					<a href="{{ route('admin.activity-logs.index') }}" class="menu-link"><div>Activity Logs</div></a>

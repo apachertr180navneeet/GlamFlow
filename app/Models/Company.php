@@ -50,32 +50,48 @@ class Company extends Model
     public static function availableModules(): array
     {
         return [
-            'appointments'    => ['label' => 'Appointments & Calendar', 'keywords' => ['appointments']],
-            'online_bookings' => ['label' => 'Online Bookings',         'keywords' => ['online bookings']],
-            'pos'             => ['label' => 'POS & Billing',           'keywords' => ['pos']],
-            'stores_branches' => ['label' => 'Stores & Branches',       'keywords' => ['stores', 'branches']],
-            'customers'       => ['label' => 'Customer CRM',            'keywords' => ['customers', 'birthday']],
-            'memberships'     => ['label' => 'Memberships',             'keywords' => ['memberships']],
-            'packages'        => ['label' => 'Packages',                'keywords' => ['packages']],
-            'coupons'         => ['label' => 'Coupons & Offers',        'keywords' => ['coupons']],
-            'loyalty_wallet'  => ['label' => 'Loyalty & Wallet',        'keywords' => ['loyalty wallet']],
-            'gift_cards'      => ['label' => 'Gift Cards',              'keywords' => ['gift cards']],
-            'feedbacks'       => ['label' => 'Feedback & Reviews',      'keywords' => ['feedbacks']],
-            'services'        => ['label' => 'Service Catalog',         'keywords' => ['services', 'service categories', 'service durations']],
-            'spa'             => ['label' => 'Spa Management',          'keywords' => ['spa']],
-            'inventory'       => ['label' => 'Inventory & Stock',       'keywords' => ['inventory', 'items']],
-            'purchase'        => ['label' => 'Purchase & Suppliers',    'keywords' => ['purchase']],
-            'equipments'      => ['label' => 'Equipments & Assets',     'keywords' => ['equipments']],
-            'complaints'      => ['label' => 'Complaints',              'keywords' => ['complaints']],
-            'hr_staff'        => ['label' => 'HR, Staff & Attendance',  'keywords' => ['staffs', 'attendances', 'leave requests', 'holidays', 'payrolls', 'advances']],
-            'commissions'     => ['label' => 'Commissions',             'keywords' => ['commissions']],
-            'laundry'         => ['label' => 'Laundry Orders',          'keywords' => ['laundry']],
-            'expenses'        => ['label' => 'Expenses',                'keywords' => ['expenses', 'expense categories']],
-            'accounts_gst'    => ['label' => 'Accounts, Finance & GST', 'keywords' => ['accounts', 'gst']],
-            'marketing'       => ['label' => 'Marketing & Campaigns',   'keywords' => ['marketing', 'crm', 'sms logs', 'whatsapp logs', 'email logs']],
-            'reports'         => ['label' => 'Reports & Analytics',     'keywords' => ['report', 'ledger', 'sales pdf', 'sales excel', 'package usage']],
-            'users'           => ['label' => 'Users & Access',          'keywords' => ['users']],
-            'settings'        => ['label' => 'Settings & Logs',         'keywords' => ['settings', 'activity logs']],
+            'appointments'       => ['label' => 'Appointments & Calendar', 'keywords' => ['appointments']],
+            'online_bookings'    => ['label' => 'Online Bookings',         'keywords' => ['online bookings']],
+            'pos'                => ['label' => 'POS & Billing',           'keywords' => ['pos']],
+            'stores'             => ['label' => 'Stores',                  'keywords' => ['stores']],
+            'branches'           => ['label' => 'Branches',                'keywords' => ['branches']],
+            'customers'          => ['label' => 'Customers',               'keywords' => ['customers']],
+            'birthday_crm'       => ['label' => 'Birthday Wishes & Logs',  'keywords' => ['birthday']],
+            'memberships'        => ['label' => 'Memberships',             'keywords' => ['memberships']],
+            'packages'           => ['label' => 'Packages',                'keywords' => ['packages']],
+            'coupons'            => ['label' => 'Coupons & Offers',        'keywords' => ['coupons']],
+            'loyalty_wallet'     => ['label' => 'Loyalty & Wallet',        'keywords' => ['loyalty wallet']],
+            'gift_cards'         => ['label' => 'Gift Cards',              'keywords' => ['gift cards']],
+            'feedbacks'          => ['label' => 'Feedback & Reviews',      'keywords' => ['feedbacks']],
+            'service_categories' => ['label' => 'Service Categories',      'keywords' => ['service categories']],
+            'service_durations'  => ['label' => 'Service Durations',       'keywords' => ['service durations']],
+            'services'           => ['label' => 'Services',                'keywords' => ['view services', 'create services', 'edit services', 'delete services']],
+            'spa'                => ['label' => 'Spa Management',          'keywords' => ['spa']],
+            'items'              => ['label' => 'Item Master',             'keywords' => ['items']],
+            'inventory'          => ['label' => 'Inventory & Stock',       'keywords' => ['inventory']],
+            'purchase'           => ['label' => 'Purchase & Suppliers',    'keywords' => ['purchase']],
+            'equipments'         => ['label' => 'Equipments & Assets',     'keywords' => ['equipments']],
+            'complaints'         => ['label' => 'Complaints',              'keywords' => ['complaints']],
+            'staffs'             => ['label' => 'Staff Master',            'keywords' => ['staffs']],
+            'attendances'        => ['label' => 'Attendance',              'keywords' => ['attendances']],
+            'leave_requests'     => ['label' => 'Leave Requests',          'keywords' => ['leave requests']],
+            'holidays'           => ['label' => 'Holidays',                'keywords' => ['holidays']],
+            'advances'           => ['label' => 'Employee Advances',       'keywords' => ['advances']],
+            'payrolls'           => ['label' => 'Payroll',                 'keywords' => ['payrolls']],
+            'commissions'        => ['label' => 'Commissions',             'keywords' => ['commissions']],
+            'laundry'            => ['label' => 'Laundry Orders',          'keywords' => ['laundry']],
+            'expense_categories' => ['label' => 'Expense Categories',      'keywords' => ['expense categories']],
+            'expenses'           => ['label' => 'Expenses',                'keywords' => ['view expenses', 'create expenses', 'edit expenses', 'delete expenses']],
+            'accounts'           => ['label' => 'Accounts & Finance',      'keywords' => ['accounts']],
+            'gst'                => ['label' => 'GST & Taxation',          'keywords' => ['gst']],
+            'marketing'          => ['label' => 'Marketing Campaigns',     'keywords' => ['marketing', 'crm']],
+            'sms_logs'           => ['label' => 'SMS Logs',                'keywords' => ['sms logs']],
+            'whatsapp_logs'      => ['label' => 'WhatsApp Logs',           'keywords' => ['whatsapp logs']],
+            'email_logs'         => ['label' => 'Email Logs',              'keywords' => ['email logs']],
+            'reports'            => ['label' => 'Reports & Analytics',     'keywords' => ['report', 'ledger', 'sales pdf', 'sales excel', 'package usage']],
+            'users'              => ['label' => 'Users',                   'keywords' => ['users']],
+            'activity_logs'      => ['label' => 'Activity Logs',           'keywords' => ['activity logs']],
+            'settings'           => ['label' => 'Company Settings',        'keywords' => ['settings']],
         ];
     }
 
@@ -91,6 +107,11 @@ class Company extends Model
 
         $enabled = is_array($this->enabled_modules) ? $this->enabled_modules : [];
         $perm = strtolower($permissionName);
+
+        // Global Roles & Permissions management is reserved for global Admin only
+        if (str_contains($perm, 'roles') || str_contains($perm, 'permissions')) {
+            return false;
+        }
 
         // Always allow basic dashboard & own self-service portal permissions
         if ($perm === 'view dashboard' || str_starts_with($perm, 'view own ') || str_starts_with($perm, 'mark own ') || str_starts_with($perm, 'apply own ') || str_starts_with($perm, 'download own ') || $perm === 'update own profile') {
