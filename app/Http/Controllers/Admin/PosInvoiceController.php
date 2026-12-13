@@ -294,9 +294,11 @@ class PosInvoiceController extends Controller
             'invoice' => $invoice,
             'branches' => Branch::where('status', 1)->orderBy('name')->get(),
             'customers' => Customer::orderBy('name')->get(['id', 'name', 'mobile']),
-            'services' => Service::where('status', 1)->orderBy('service_name')->get(['id', 'service_name', 'price', 'tax_rate']),
-            'products' => Product::where('is_active', 1)->orderBy('name')->get(['id', 'name', 'selling_price', 'tax_rate', 'hsn_code']),
-            'masterItems' => Item::where('status', 1)->orderBy('name')->get(['id', 'name']),
+            'productCategories' => DB::table('product_categories')->where('is_active', 1)->orderBy('name')->get(['id', 'name']),
+            'products' => Product::where('is_active', 1)
+                ->withSum('stockBatches as stock_qty', 'remaining_qty')
+                ->orderBy('name')
+                ->get(['id', 'category_id', 'name', 'sku', 'barcode', 'selling_price', 'tax_rate', 'hsn_code', 'reorder_level']),
             'staffs' => Staff::where('status', 1)->orderBy('first_name')->get(['id', 'first_name', 'last_name']),
         ];
     }
