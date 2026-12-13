@@ -12,7 +12,54 @@ class SubscriptionPlanController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('role:Admin');
+        $this->middleware('role:Admin')->except(['requestRenewal']);
+    }
+
+    public function requestRenewal(Request $request)
+    {
+        $user = $request->user();
+        if (!$user || !$user->company_id) {
+            return back()->with('error', 'No company linked to your account.');
+        }
+
+        $validated = $request->validate([
+            'subscription_plan_id' => 'required|exists:subscription_plans,id',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        $plan = SubscriptionPlan::findOrFail($validated['subscription_plan_id']);
+        $company = Company::findOrFail($user->company_id);
+
+        \Illuminate\Support\Facades\DB::table('subscription_payments')->insert([
+            'company_id' => $company->id,
+            'subscription_plan_id' => $plan->id,
+            'action_type' => 'renew',
+            'amount' => (float) $plan->price,
+            'payment_mode' => null,
+            'payment_status' => 'pending',
+            'reference_no' => null,
+            'period_start' => now()->toDateString(),
+            'period_end' => now()->addDays((int) $plan->duration_days)->toDateString(),
+            'notes' => $validated['notes'] ?? "Renewal requested by {$user->full_name}",
+            'recorded_by' => $user->id,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $company->update(['subscription_payment_status' => 'pending']);
+
+        \App\Models\ActivityLog::create([
+            'user_id' => $user->id,
+            'company_id' => $company->id,
+            'action' => 'renewal_requested',
+            'module' => 'Subscription',
+            'description' => "{$company->name} requested renewal for {$plan->name} (₹" . number_format((float) $plan->price, 0) . ")",
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        return redirect()->route('admin.dashboard')
+            ->with('success', "Renewal request for {$plan->name} has been sent to the Admin. Payment status is marked as Pending.");
     }
 
     public function index()

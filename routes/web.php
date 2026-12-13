@@ -150,6 +150,7 @@ Route::name('admin.')->prefix('admin')->group(function () {
 
         // Subscription Plans CRUD (Global Admin)
         Route::resource('subscriptions', SubscriptionPlanController::class)->except(['create', 'show', 'edit']);
+        Route::post('subscription/request-renewal', [SubscriptionPlanController::class, 'requestRenewal'])->name('subscription.request-renewal');
 
         // Enterprise ERP Module Views (Sidebar Hubs)
         Route::prefix('erp')->name('erp.')->group(function () {

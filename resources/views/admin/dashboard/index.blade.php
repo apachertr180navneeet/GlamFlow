@@ -11,8 +11,17 @@
     @if($dashCompany && $dashUser->hasRole('Company Admin'))
         @php
             $dDays = $dashCompany->daysRemaining();
+            $dTotal = $dashCompany->totalPeriodDays();
             $dPayStatus = $dashCompany->subscription_payment_status ?? 'trial';
             $dSubStatus = $dashCompany->subscription_status ?? 'active';
+            $isExpired = ($dDays !== null && $dDays < 0) || in_array($dSubStatus, ['expired', 'suspended'], true);
+            $isCritical = !$isExpired && $dDays !== null && $dDays <= 5;
+            $isWarning = !$isExpired && !$isCritical && $dDays !== null && $dDays <= 15;
+
+            $borderCol = $isExpired || $isCritical ? '#dc3545' : ($isWarning ? '#D69B43' : ($dSubStatus === 'trial' ? '#0dcaf0' : '#39866A'));
+            $bgCol = $isExpired || $isCritical ? '#fff5f5' : ($isWarning ? '#fffbf0' : '#fffdfc');
+            $badgeCol = $isExpired || $isCritical ? 'bg-danger' : ($isWarning ? 'bg-warning text-dark' : 'bg-success');
+
             $dPayBadge = match($dPayStatus) {
                 'paid' => ['bg-success', 'Paid'],
                 'pending' => ['bg-warning text-dark', 'Payment Pending'],
@@ -20,27 +29,35 @@
                 default => ['bg-info text-dark', 'Free Trial'],
             };
         @endphp
-        <div class="card border-0 shadow-sm mb-3" style="border-left:4px solid {{ $dSubStatus === 'trial' ? '#0dcaf0' : ($dPayStatus === 'paid' ? '#39866A' : '#D69B43') }} !important; background:#FFFDFC;">
+        <div class="card border-0 shadow-sm mb-3" style="border-left:5px solid {{ $borderCol }} !important; background:{{ $bgCol }};">
             <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div class="d-flex flex-wrap align-items-center gap-3">
-                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;background:rgba(183,110,121,0.14);color:#9F5964;">
-                        <i class="bx bx-crown fs-4"></i>
+                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:{{ $isExpired || $isCritical ? 'rgba(220,53,69,0.14)' : ($isWarning ? 'rgba(214,155,67,0.18)' : 'rgba(183,110,121,0.14)') }};color:{{ $borderCol }};">
+                        <i class="bx {{ $isExpired || $isCritical ? 'bx-error-circle' : ($isWarning ? 'bx-error' : 'bx-crown') }} fs-4"></i>
                     </span>
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="fw-bold">{{ $dashCompany->subscriptionPlan->name ?? 'Custom Plan' }}</span>
-                            <span class="badge {{ $dSubStatus === 'trial' ? 'bg-info text-dark' : 'bg-label-primary' }} text-uppercase">{{ $dSubStatus }}</span>
+                            <span class="badge {{ $dSubStatus === 'trial' ? 'bg-info text-dark' : 'bg-label-primary' }} text-uppercase">{{ $isExpired ? 'Expired' : $dSubStatus }}</span>
                             <span class="badge {{ $dPayBadge[0] }}">{{ $dPayBadge[1] }}</span>
+                            @if($isExpired)
+                                <span class="badge bg-danger text-uppercase">Renew Now (Read-Only)</span>
+                            @elseif($isCritical)
+                                <span class="badge bg-danger text-uppercase">Urgent &bull; Renew Now</span>
+                            @elseif($isWarning)
+                                <span class="badge bg-warning text-dark text-uppercase">Warning &bull; Renew Now</span>
+                            @endif
                         </div>
                         <small class="text-muted">
                             @if($dashCompany->subscription_ends_at)
-                                @php $dTotal = $dashCompany->totalPeriodDays(); @endphp
                                 @if($dashCompany->subscription_starts_at)
                                     Period: <strong>{{ $dashCompany->subscription_starts_at->format('d M Y') }}</strong> &rarr;
                                 @endif
                                 <strong>{{ $dashCompany->subscription_ends_at->format('d M Y') }}</strong>
                                 @if($dDays !== null)
-                                    &bull; <span class="{{ $dDays <= 5 ? 'text-danger fw-semibold' : 'text-success fw-semibold' }}">{{ $dDays < 0 ? 'Expired' : $dDays . ($dTotal ? ' / ' . $dTotal : '') . ' day(s) left' }}</span>
+                                    &bull; <span class="{{ $isExpired || $isCritical ? 'text-danger fw-semibold' : ($isWarning ? 'text-warning fw-semibold' : 'text-success fw-semibold') }}">
+                                        {{ $isExpired ? 'Subscription expired — contact Admin to renew' : $dDays . ($dTotal ? ' / ' . $dTotal : '') . ' day(s) left' }}
+                                    </span>
                                 @endif
                             @else
                                 Contact Admin to activate a renewal schedule.
@@ -48,16 +65,63 @@
                         </small>
                     </div>
                 </div>
-                <div class="text-end">
+                <div class="d-flex flex-wrap align-items-center gap-2">
                     @if($dDays !== null)
-                        <span class="badge px-3 py-2 fs-6 {{ $dDays <= 5 ? 'bg-danger' : 'bg-success' }}">
-                            <i class="bx bx-time-five me-1"></i>{{ $dDays < 0 ? 'Expired' : $dDays . ' ' . \Illuminate\Support\Str::plural('Day', $dDays) . ' Left' }}
+                        <span class="badge px-3 py-2 fs-6 {{ $badgeCol }}">
+                            <i class="bx bx-time-five me-1"></i>{{ $isExpired ? 'Expired' : $dDays . ' ' . \Illuminate\Support\Str::plural('Day', $dDays) . ' Left' }}
                         </span>
                     @endif
-                    <div class="small text-muted mt-1"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</div>
+                    @if($isExpired || $isCritical || $isWarning)
+                        <button type="button" class="btn btn-sm {{ $isExpired || $isCritical ? 'btn-danger' : 'btn-warning text-dark' }} fw-semibold px-3 py-2" data-bs-toggle="modal" data-bs-target="#requestRenewModal">
+                            <i class="bx bx-refresh me-1"></i> Renew Now
+                        </button>
+                    @else
+                        <div class="small text-muted"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</div>
+                    @endif
                 </div>
             </div>
         </div>
+
+        @if($isExpired || $isCritical || $isWarning)
+        @php $renewPlans = \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('price')->get(); @endphp
+        <div class="modal fade" id="requestRenewModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form action="{{ route('admin.subscription.request-renewal') }}" method="POST">
+                        @csrf
+                        <div class="modal-header gf-modal-header-luxury">
+                            <div>
+                                <h5 class="modal-title mb-0"><i class="bx bx-crown me-1"></i> Renew Subscription</h5>
+                                <small>{{ $dashCompany->name }}</small>
+                            </div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body p-4">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Select Plan *</label>
+                                <select name="subscription_plan_id" class="form-select no-select2" required>
+                                    @foreach($renewPlans as $rp)
+                                        <option value="{{ $rp->id }}" {{ (int)$dashCompany->subscription_plan_id === (int)$rp->id ? 'selected' : '' }}>
+                                            {{ $rp->name }} — ₹{{ number_format((float)$rp->price, 0) }} / {{ $rp->billing_cycle }} ({{ $rp->duration_days }} days)
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="mb-2">
+                                <label class="form-label fw-semibold">Message / Payment Reference (Optional)</label>
+                                <textarea name="notes" class="form-control" rows="2" placeholder="e.g. Payment sent via UPI ref #123456"></textarea>
+                            </div>
+                            <small class="text-muted"><i class="bx bx-info-circle me-1"></i>Your request will be sent to the Admin to verify payment and activate renewal.</small>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-primary fw-semibold"><i class="bx bx-send me-1"></i> Submit Renewal Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        @endif
     @endif
 
     <!-- Hero Welcome Banner -->

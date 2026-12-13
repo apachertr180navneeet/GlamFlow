@@ -37,15 +37,32 @@ class AdminMiddleware
             return redirect()->route($redirectRoute)->with('error', 'You do not have permission to access the Admin portal.');
         }
 
-        // Enforce active company subscription for non-global Admin users
+        // Enforce active company subscription for non-global Admin users:
+        // If expired, allow them to log in and view Dashboard (read-only alert),
+        // while blocking all other routes and write actions until renewed by Admin.
         if (!$user->hasRole('Admin') && $user->company_id) {
             $company = \App\Models\Company::find($user->company_id);
             if ($company && !$company->isSubscriptionActive()) {
-                $loginUrl = $company->login_url;
-                auth()->logout();
-                $request->session()->invalidate();
-                $request->session()->regenerateToken();
-                return redirect()->to($loginUrl)->with('error', 'Your company subscription has expired or is suspended. Please contact administrator to renew.');
+                $allowedRoutes = [
+                    'admin.dashboard',
+                    'admin.logout',
+                    'admin.profile',
+                    'admin.change.password',
+                    'admin.subscription.request-renewal',
+                ];
+                $currentRoute = $request->route()?->getName();
+                $isWrite = !$request->isMethod('GET') && !$request->isMethod('HEAD');
+
+                if (($isWrite && $currentRoute !== 'admin.subscription.request-renewal') || !in_array($currentRoute, $allowedRoutes, true)) {
+                    if ($request->expectsJson() || $request->ajax()) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Your company subscription has expired. Please contact Admin to renew.',
+                        ], 403);
+                    }
+                    return redirect()->route('admin.dashboard')
+                        ->with('error', 'Your company subscription has expired. You can view your dashboard only — please contact Admin to renew.');
+                }
             }
         }
 
