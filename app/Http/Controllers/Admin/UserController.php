@@ -21,8 +21,14 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::with(['roles', 'company', 'store', 'branch'])->latest()->paginate(10);
-        return view('admin.users.index', compact('users'));
+        $users = User::with(['roles', 'company', 'store', 'branch'])->latest()->paginate(15);
+        $stats = [
+            'total' => User::count(),
+            'active' => User::where('status', 'active')->count(),
+            'admins' => User::role(['Admin', 'Company Admin', 'Branch Manager'])->count(),
+            'portal' => User::role(['Staff', 'Customer'])->count(),
+        ];
+        return view('admin.users.index', compact('users', 'stats'));
     }
 
     public function create()
