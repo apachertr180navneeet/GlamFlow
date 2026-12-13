@@ -447,6 +447,30 @@ body.layout-menu-expanded .layout-overlay,
   color: #F8F3EF !important;
 }
 
+/* Override Sneat's default blue radio dot in sidebar submenus */
+.layout-menu.bg-menu-theme .menu-sub > .menu-item > .menu-link::before {
+  width: 5px !important;
+  height: 5px !important;
+  left: 1.5rem !important;
+  background-color: rgba(232, 199, 184, 0.45) !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease;
+}
+
+.layout-menu.bg-menu-theme .menu-sub > .menu-item > .menu-link:hover::before {
+  background-color: #E8C7B8 !important;
+}
+
+.layout-menu.bg-menu-theme .menu-sub > .menu-item.active > .menu-link:not(.menu-toggle)::before {
+  width: 6px !important;
+  height: 6px !important;
+  left: 1.45rem !important;
+  background-color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22) !important;
+}
+
 .layout-menu .menu-icon {
   font-size: 1.25rem !important;
   color: #E8C7B8;

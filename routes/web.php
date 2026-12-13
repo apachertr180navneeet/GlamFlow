@@ -39,6 +39,8 @@ use App\Http\Controllers\Admin\PosInvoiceController;
 use App\Http\Controllers\Admin\EnterpriseReportController;
 use App\Http\Controllers\Admin\ErpModuleController;
 use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Staff\StaffAuthController;
+use App\Http\Controllers\Staff\StaffDashboardController;
 
 Route::get('/', [HomeController::class, 'index'])->name('/');
 Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -47,6 +49,33 @@ Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::prefix('book')->name('book.')->group(function () {
     Route::get('catalog', [OnlineBookingController::class, 'catalog'])->name('catalog');
     Route::post('appointment', [OnlineBookingController::class, 'store'])->name('appointment.store');
+});
+
+// Staff Portal & Login System
+Route::prefix('staff')->name('staff.')->group(function () {
+    Route::get('/', function () {
+        return auth()->check()
+            ? redirect()->route('staff.dashboard')
+            : redirect()->route('staff.login');
+    });
+    Route::get('login', [StaffAuthController::class, 'showLoginForm'])->name('login');
+    Route::post('login', [StaffAuthController::class, 'login'])->name('login.post');
+
+    Route::middleware(['staff'])->group(function () {
+        Route::get('dashboard', [StaffDashboardController::class, 'index'])->name('dashboard');
+        Route::post('attendance/check-in', [StaffDashboardController::class, 'checkIn'])->name('attendance.check-in');
+        Route::post('attendance/check-out', [StaffDashboardController::class, 'checkOut'])->name('attendance.check-out');
+        Route::get('appointments', [StaffDashboardController::class, 'appointments'])->name('appointments');
+        Route::get('attendance', [StaffDashboardController::class, 'attendance'])->name('attendance');
+        Route::get('leaves', [StaffDashboardController::class, 'leaves'])->name('leaves');
+        Route::post('leaves', [StaffDashboardController::class, 'storeLeave'])->name('leaves.store');
+        Route::get('commissions', [StaffDashboardController::class, 'commissions'])->name('commissions');
+        Route::get('payrolls', [StaffDashboardController::class, 'payrolls'])->name('payrolls');
+        Route::get('profile', [StaffDashboardController::class, 'profile'])->name('profile');
+        Route::post('profile', [StaffDashboardController::class, 'updateProfile'])->name('profile.update');
+        Route::post('password', [StaffDashboardController::class, 'updatePassword'])->name('password.update');
+        Route::match(['get', 'post'], 'logout', [StaffAuthController::class, 'logout'])->name('logout');
+    });
 });
 
 Route::name('admin.')->prefix('admin')->group(function () {

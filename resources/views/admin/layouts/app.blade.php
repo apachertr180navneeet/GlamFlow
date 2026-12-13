@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="{{asset('assets/admin/vendor/css/theme-default.css')}}" class="template-customizer-theme-css" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/demo.css')}}" />
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-        <link rel="stylesheet" href="{{asset('assets/admin/css/modern-admin.css')}}" />
+        <link rel="stylesheet" href="{{asset('assets/admin/css/modern-admin.css')}}?v={{ filemtime(public_path('assets/admin/css/modern-admin.css')) }}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/admin-pages.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/enterprise-blue.css')}}" />
         <link rel="stylesheet" href="{{asset('assets/admin/css/bootstrapDataTable.css')}}" />
