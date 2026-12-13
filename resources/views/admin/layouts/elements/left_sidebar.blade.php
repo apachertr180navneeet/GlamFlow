@@ -387,6 +387,9 @@
 				</li>
 				@endcan
 				@if($isAdmin)
+				<li class="menu-item {{ request()->routeIs('admin.subscriptions.*') ? 'active' : '' }}">
+					<a href="{{ route('admin.subscriptions.index') }}" class="menu-link"><div>Subscription Plans</div></a>
+				</li>
 				<li class="menu-item {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
 					<a href="{{ route('admin.roles.index') }}" class="menu-link"><div>Roles</div></a>
 				</li>

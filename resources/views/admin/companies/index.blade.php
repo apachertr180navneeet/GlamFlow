@@ -148,6 +148,32 @@
                         <div class="col-12">
                             <div class="gf-store-detail-box d-flex align-items-center justify-content-between gap-2">
                                 <div class="text-truncate">
+                                    <span class="gf-store-detail-label"><i class="bx bx-crown"></i> Subscription Plan</span>
+                                    <div class="gf-store-detail-value">
+                                        {{ $company->subscriptionPlan->name ?? 'No Plan Assigned' }}
+                                        @if($company->subscription_ends_at)
+                                            @php $daysLeft = $company->daysRemaining(); @endphp
+                                            <small class="{{ $daysLeft < 0 ? 'text-danger' : ($daysLeft <= 7 ? 'text-warning' : 'text-success') }} ms-1">
+                                                ({{ $daysLeft < 0 ? 'Expired' : $daysLeft . ' days left' }})
+                                            </small>
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-column align-items-end gap-1">
+                                    <span class="badge {{ $company->isSubscriptionActive() ? 'bg-label-success' : 'bg-label-danger' }} text-uppercase">
+                                        {{ $company->subscription_status ?: 'active' }}
+                                    </span>
+                                    @php
+                                        $cps = $company->subscription_payment_status ?? 'trial';
+                                        $cpsBadge = match($cps) { 'paid' => 'bg-success', 'pending' => 'bg-warning text-dark', 'unpaid' => 'bg-danger', default => 'bg-info text-dark' };
+                                    @endphp
+                                    <span class="badge {{ $cpsBadge }}" style="font-size:0.65rem;">{{ strtoupper($cps) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="gf-store-detail-box d-flex align-items-center justify-content-between gap-2">
+                                <div class="text-truncate">
                                     <span class="gf-store-detail-label"><i class="bx bx-link"></i> Branded Login URL</span>
                                     <a href="{{ $company->login_url }}" target="_blank" class="gf-store-detail-value text-primary text-decoration-none d-block text-truncate">
                                         {{ $company->login_url }}
@@ -174,6 +200,13 @@
                         <i class="bx bx-grid-alt me-1 text-primary"></i>{{ $modCount }} / {{ count($availableModules) }} Modules
                     </small>
                     <div class="d-flex align-items-center gap-2">
+                        @if(auth()->user()->hasRole('Admin'))
+                        <button type="button" class="btn btn-sm btn-primary btn-manage-sub"
+                            data-company='@json($company)'
+                            data-url="{{ route('admin.companies.subscription', $company->id) }}">
+                            <i class="bx bx-crown me-1"></i> Renew
+                        </button>
+                        @endif
                         <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company"
                             data-company='@json($company)'
                             data-update-url="{{ route('admin.companies.update', $company->id) }}">
@@ -365,6 +398,41 @@
                             <textarea name="address" id="c_address" rows="2" class="form-control"></textarea>
                         </div>
                         <div class="col-12">
+                            <div class="border rounded p-3 mb-1" style="background:#FBF7F5;border-color:rgba(183,110,121,0.22)!important;">
+                                <label class="form-label fw-bold mb-2"><i class="bx bx-crown text-primary me-1"></i> Subscription Details</label>
+                                <div class="row g-2">
+                                    <div class="col-md-4">
+                                        <label class="form-label small mb-1">Plan</label>
+                                        <select name="subscription_plan_id" id="c_plan_id" class="form-select form-select-sm no-select2">
+                                            <option value="">-- Custom / No Plan --</option>
+                                            @foreach($subscriptionPlans as $plan)
+                                                <option value="{{ $plan->id }}" data-days="{{ $plan->duration_days }}" data-modules='@json($plan->modules ?? [])'>
+                                                    {{ $plan->name }} (₹{{ number_format((float)$plan->price, 0) }}/{{ $plan->billing_cycle }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small mb-1">Start Date</label>
+                                        <input type="date" name="subscription_starts_at" id="c_sub_start" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label small mb-1">Expiry Date</label>
+                                        <input type="date" name="subscription_ends_at" id="c_sub_end" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="form-label small mb-1">Status</label>
+                                        <select name="subscription_status" id="c_sub_status" class="form-select form-select-sm no-select2">
+                                            <option value="active">Active</option>
+                                            <option value="trial">Trial</option>
+                                            <option value="expired">Expired</option>
+                                            <option value="suspended">Suspended</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
                             <div class="border rounded p-3" style="background:#FCFAF9;border-color:rgba(183,110,121,0.22)!important;">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                                     <label class="form-label fw-bold mb-0"><i class="bx bx-grid-alt text-primary me-1"></i> Assigned Modules</label>
@@ -401,6 +469,92 @@
         </div>
     </div>
 </div>
+<!-- Admin-Only Start / Trial / Renew Subscription Modal -->
+@if(auth()->user()->hasRole('Admin'))
+<div class="modal fade" id="subModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="subForm" method="POST">
+                @csrf
+                <div class="modal-header gf-modal-header-luxury">
+                    <div>
+                        <h5 class="modal-title mb-0"><i class="bx bx-crown me-1"></i> Manage Subscription</h5>
+                        <small id="subCompanyName"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Action *</label>
+                            <select name="action_type" id="sub_action" class="form-select no-select2" required>
+                                <option value="renew">Renew Subscription</option>
+                                <option value="start">Start Paid Plan</option>
+                                <option value="trial">Start Free Trial</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Plan *</label>
+                            <select name="subscription_plan_id" id="sub_plan" class="form-select no-select2" required>
+                                @foreach($subscriptionPlans as $plan)
+                                    <option value="{{ $plan->id }}" data-price="{{ $plan->price }}" data-days="{{ $plan->duration_days }}">{{ $plan->name }} (₹{{ number_format((float)$plan->price, 0) }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Start Date *</label>
+                            <input type="date" name="subscription_starts_at" id="sub_start" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Expiry / Renew Date *</label>
+                            <input type="date" name="subscription_ends_at" id="sub_end" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Payment Status *</label>
+                            <select name="subscription_payment_status" id="sub_pay_status" class="form-select no-select2" required>
+                                <option value="paid">Paid (Payment Received)</option>
+                                <option value="pending">Pending</option>
+                                <option value="unpaid">Unpaid</option>
+                                <option value="trial">Free Trial</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Amount (₹)</label>
+                            <input type="number" step="0.01" min="0" name="amount" id="sub_amount" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Payment Mode</label>
+                            <select name="payment_mode" class="form-select no-select2">
+                                <option value="upi">UPI</option>
+                                <option value="bank_transfer">Bank Transfer</option>
+                                <option value="cash">Cash</option>
+                                <option value="card">Card</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ref / UTR No.</label>
+                            <input type="text" name="reference_no" class="form-control" placeholder="Optional">
+                        </div>
+                        <div class="col-12">
+                            <input type="text" name="notes" class="form-control" placeholder="Admin notes (optional)">
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" name="sync_modules" id="sub_sync_mods" value="1" checked>
+                                <label class="form-check-label small" for="sub_sync_mods">Auto-sync company modules to selected plan</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i> Save Subscription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@endif
 @endsection
 
 @section('script')
@@ -453,11 +607,28 @@ document.addEventListener('DOMContentLoaded', function () {
 
     searchInput.addEventListener('input', applyFilters);
 
-    document.getElementById('btnAllCompanyMods')?.addEventListener('click', () => {
+        document.getElementById('btnAllCompanyMods')?.addEventListener('click', () => {
         document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = true);
     });
     document.getElementById('btnNoneCompanyMods')?.addEventListener('click', () => {
         document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = false);
+    });
+
+    document.getElementById('c_plan_id')?.addEventListener('change', function() {
+        const opt = this.options[this.selectedIndex];
+        if (!opt || !opt.value) return;
+        const mods = JSON.parse(opt.dataset.modules || '[]');
+        document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = mods.includes(cb.value));
+
+        const days = parseInt(opt.dataset.days || '30', 10);
+        const startEl = document.getElementById('c_sub_start');
+        const endEl = document.getElementById('c_sub_end');
+        if (!startEl.value) {
+            startEl.value = new Date().toISOString().slice(0, 10);
+        }
+        const d = new Date(startEl.value);
+        d.setDate(d.getDate() + days);
+        endEl.value = d.toISOString().slice(0, 10);
     });
 
     function openAddModal() {
@@ -468,6 +639,10 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('c_currency').value = 'INR';
         document.getElementById('c_currency_symbol').value = '₹';
         document.getElementById('c_is_active').checked = true;
+        document.getElementById('c_plan_id').value = '';
+        document.getElementById('c_sub_start').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('c_sub_end').value = '';
+        document.getElementById('c_sub_status').value = 'active';
         document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = true);
         companyModal.show();
     }
@@ -497,6 +672,10 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('c_pincode').value = c.pincode || '';
             document.getElementById('c_address').value = c.address || '';
             document.getElementById('c_is_active').checked = !!c.is_active;
+            document.getElementById('c_plan_id').value = c.subscription_plan_id || '';
+            document.getElementById('c_sub_start').value = c.subscription_starts_at ? String(c.subscription_starts_at).slice(0, 10) : '';
+            document.getElementById('c_sub_end').value = c.subscription_ends_at ? String(c.subscription_ends_at).slice(0, 10) : '';
+            document.getElementById('c_sub_status').value = c.subscription_status || 'active';
             const mods = Array.isArray(c.enabled_modules) ? c.enabled_modules : null;
             document.querySelectorAll('.company-mod-cb').forEach(cb => {
                 cb.checked = mods === null ? true : mods.includes(cb.value);
@@ -526,6 +705,48 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
+    // Admin-Only Subscription Modal Logic
+    const subModalEl = document.getElementById('subModal');
+    if (subModalEl) {
+        const subModal = new bootstrap.Modal(subModalEl);
+        const subForm = document.getElementById('subForm');
+        const subPlan = document.getElementById('sub_plan');
+        const subAction = document.getElementById('sub_action');
+        const subStart = document.getElementById('sub_start');
+        const subEnd = document.getElementById('sub_end');
+        const subAmount = document.getElementById('sub_amount');
+        const subPayStatus = document.getElementById('sub_pay_status');
+
+        function recalcSubDates() {
+            const opt = subPlan.options[subPlan.selectedIndex];
+            const isTrial = subAction.value === 'trial';
+            const days = isTrial ? 7 : parseInt(opt?.dataset.days || '30', 10);
+            if (!subStart.value) subStart.value = new Date().toISOString().slice(0, 10);
+            const d = new Date(subStart.value);
+            d.setDate(d.getDate() + days);
+            subEnd.value = d.toISOString().slice(0, 10);
+            subAmount.value = isTrial ? 0 : (opt?.dataset.price || 0);
+            if (isTrial) subPayStatus.value = 'trial';
+        }
+
+        subPlan.addEventListener('change', recalcSubDates);
+        subAction.addEventListener('change', recalcSubDates);
+        subStart.addEventListener('change', recalcSubDates);
+
+        document.querySelectorAll('.btn-manage-sub').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const c = JSON.parse(this.dataset.company);
+                subForm.action = this.dataset.url;
+                document.getElementById('subCompanyName').textContent = c.name + ' (' + c.code + ')';
+                if (c.subscription_plan_id) subPlan.value = c.subscription_plan_id;
+                subStart.value = new Date().toISOString().slice(0, 10);
+                subAction.value = c.subscription_plan_id ? 'renew' : 'start';
+                subPayStatus.value = 'paid';
+                recalcSubDates();
+                subModal.show();
+            });
+        });
+    }
 });
 </script>
 @endsection

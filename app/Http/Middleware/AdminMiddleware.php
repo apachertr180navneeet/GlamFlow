@@ -37,6 +37,18 @@ class AdminMiddleware
             return redirect()->route($redirectRoute)->with('error', 'You do not have permission to access the Admin portal.');
         }
 
+        // Enforce active company subscription for non-global Admin users
+        if (!$user->hasRole('Admin') && $user->company_id) {
+            $company = \App\Models\Company::find($user->company_id);
+            if ($company && !$company->isSubscriptionActive()) {
+                $loginUrl = $company->login_url;
+                auth()->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                return redirect()->to($loginUrl)->with('error', 'Your company subscription has expired or is suspended. Please contact administrator to renew.');
+            }
+        }
+
         return $next($request);
     }
 }

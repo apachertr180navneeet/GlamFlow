@@ -2,6 +2,58 @@
 
 @section('content')
 <div class="container-fluid flex-grow-1 container-p-y">
+    @php
+        $dashUser = auth()->user();
+        $dashCompany = (!$dashUser->hasRole('Admin') && $dashUser->company_id)
+            ? \App\Models\Company::with('subscriptionPlan')->find($dashUser->company_id)
+            : null;
+    @endphp
+    @if($dashCompany && $dashUser->hasRole('Company Admin'))
+        @php
+            $dDays = $dashCompany->daysRemaining();
+            $dPayStatus = $dashCompany->subscription_payment_status ?? 'trial';
+            $dSubStatus = $dashCompany->subscription_status ?? 'active';
+            $dPayBadge = match($dPayStatus) {
+                'paid' => ['bg-success', 'Paid'],
+                'pending' => ['bg-warning text-dark', 'Payment Pending'],
+                'unpaid' => ['bg-danger', 'Unpaid'],
+                default => ['bg-info text-dark', 'Free Trial'],
+            };
+        @endphp
+        <div class="card border-0 shadow-sm mb-3" style="border-left:4px solid {{ $dSubStatus === 'trial' ? '#0dcaf0' : ($dPayStatus === 'paid' ? '#39866A' : '#D69B43') }} !important; background:#FFFDFC;">
+            <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:42px;height:42px;background:rgba(183,110,121,0.14);color:#9F5964;">
+                        <i class="bx bx-crown fs-4"></i>
+                    </span>
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="fw-bold">{{ $dashCompany->subscriptionPlan->name ?? 'Custom Plan' }}</span>
+                            <span class="badge {{ $dSubStatus === 'trial' ? 'bg-info text-dark' : 'bg-label-primary' }} text-uppercase">{{ $dSubStatus }}</span>
+                            <span class="badge {{ $dPayBadge[0] }}">{{ $dPayBadge[1] }}</span>
+                        </div>
+                        <small class="text-muted">
+                            @if($dashCompany->subscription_ends_at)
+                                Renew Date: <strong>{{ $dashCompany->subscription_ends_at->format('d M Y') }}</strong>
+                                @if($dDays !== null)
+                                    &bull; <span class="{{ $dDays <= 5 ? 'text-danger fw-semibold' : 'text-success fw-semibold' }}">{{ $dDays < 0 ? 'Expired' : $dDays . ' day(s) remaining' }}</span>
+                                @endif
+                            @else
+                                Contact Admin to activate a renewal schedule.
+                            @endif
+                        </small>
+                    </div>
+                </div>
+                <div class="text-end">
+                    @if($dashCompany->last_payment_amount !== null)
+                        <div class="small text-muted">Last Recorded: <strong class="text-dark">₹{{ number_format((float)$dashCompany->last_payment_amount, 0) }}</strong></div>
+                    @endif
+                    <small class="text-muted"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</small>
+                </div>
+            </div>
+        </div>
+    @endif
+
     <!-- Hero Welcome Banner -->
     <div class="card gf-dash-hero mb-4">
         <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">

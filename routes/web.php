@@ -40,6 +40,7 @@ use App\Http\Controllers\Admin\PosInvoiceController;
 use App\Http\Controllers\Admin\EnterpriseReportController;
 use App\Http\Controllers\Admin\ErpModuleController;
 use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Staff\StaffAuthController;
 use App\Http\Controllers\Staff\StaffDashboardController;
 use App\Http\Controllers\Customer\CustomerAuthController;
@@ -145,6 +146,10 @@ Route::name('admin.')->prefix('admin')->group(function () {
         // Companies CRUD
         Route::resource('companies', CompanyController::class)->except(['create', 'edit']);
         Route::post('companies/{company}/toggle-status', [CompanyController::class, 'toggleStatus'])->name('companies.toggle-status');
+        Route::post('companies/{company}/subscription', [CompanyController::class, 'manageSubscription'])->name('companies.subscription');
+
+        // Subscription Plans CRUD (Global Admin)
+        Route::resource('subscriptions', SubscriptionPlanController::class)->except(['create', 'show', 'edit']);
 
         // Enterprise ERP Module Views (Sidebar Hubs)
         Route::prefix('erp')->name('erp.')->group(function () {

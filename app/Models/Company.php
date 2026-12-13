@@ -32,6 +32,13 @@ class Company extends Model
         'date_format',
         'theme_mode',
         'enabled_modules',
+        'subscription_plan_id',
+        'subscription_starts_at',
+        'subscription_ends_at',
+        'subscription_status',
+        'subscription_payment_status',
+        'last_payment_amount',
+        'last_payment_date',
         'logo',
         'is_active',
         'created_by',
@@ -41,6 +48,10 @@ class Company extends Model
     protected $casts = [
         'is_active' => 'boolean',
         'enabled_modules' => 'array',
+        'subscription_starts_at' => 'date',
+        'subscription_ends_at' => 'date',
+        'last_payment_date' => 'date',
+        'last_payment_amount' => 'decimal:2',
     ];
 
     /**
@@ -147,6 +158,33 @@ class Company extends Model
     public function invoiceSeries()
     {
         return $this->hasMany(InvoiceNumberSeries::class);
+    }
+
+    public function subscriptionPlan()
+    {
+        return $this->belongsTo(SubscriptionPlan::class);
+    }
+
+    public function isSubscriptionActive(): bool
+    {
+        if (!$this->is_active) {
+            return false;
+        }
+        if (in_array($this->subscription_status, ['expired', 'suspended'], true)) {
+            return false;
+        }
+        if ($this->subscription_ends_at && $this->subscription_ends_at->isPast()) {
+            return false;
+        }
+        return true;
+    }
+
+    public function daysRemaining(): ?int
+    {
+        if (!$this->subscription_ends_at) {
+            return null;
+        }
+        return (int) now()->startOfDay()->diffInDays($this->subscription_ends_at->startOfDay(), false);
     }
 
     public function getLoginSlugAttribute(): string
