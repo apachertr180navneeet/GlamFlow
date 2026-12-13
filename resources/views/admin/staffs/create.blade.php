@@ -105,6 +105,23 @@
                     </div>
                 </div>
 
+                <hr class="my-4">
+                <h6 class="fw-bold mb-2"><i class="bx bx-lock-open-alt me-1"></i> Staff Portal Login Access</h6>
+                <p class="text-muted small mb-3">Allow this staff member to sign in at <a href="{{ route('staff.login') }}" target="_blank">{{ route('staff.login') }}</a> using their <strong>Phone Number</strong> and password.</p>
+                <div class="row mb-3 align-items-center">
+                    <div class="col-md-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="enable_login" name="enable_login" value="1" {{ old('enable_login', 1) ? 'checked' : '' }}>
+                            <label class="form-check-label fw-semibold" for="enable_login">Enable Staff Portal Login</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Login Password</label>
+                        <input type="password" class="form-control @error('login_password') is-invalid @enderror" name="login_password" placeholder="Min. 6 characters">
+                        @error('login_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                </div>
+
                 <div class="mt-4">
                     <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i> Save Staff</button>
                     <a href="{{ route('admin.staffs.index') }}" class="btn btn-outline-secondary ms-2">Cancel</a>

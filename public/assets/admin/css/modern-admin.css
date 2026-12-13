@@ -1568,3 +1568,147 @@ a:hover {
 .horizontal-nav-pills .dropdown-item.active i {
   color: #ffffff !important;
 }
+
+/* ============================================================================
+   Global Rose Gold Overrides (replace Sneat default #696cff everywhere)
+   ============================================================================ */
+:root {
+  --bs-primary: #B76E79;
+  --bs-primary-rgb: 183, 110, 121;
+  --bs-link-color: #9F5964;
+  --bs-link-hover-color: #7E434D;
+}
+
+/* Switches, Checkboxes & Radio Buttons */
+.form-check-input:checked,
+.form-check-input[type=checkbox]:indeterminate,
+.form-switch .form-check-input:checked {
+  background-color: #B76E79 !important;
+  border-color: #B76E79 !important;
+  box-shadow: 0 2px 6px rgba(183, 110, 121, 0.35) !important;
+}
+
+.form-check-input:focus,
+.form-switch .form-check-input:focus {
+  border-color: #B76E79 !important;
+  box-shadow: 0 0 0 0.2rem rgba(183, 110, 121, 0.22) !important;
+}
+
+.form-switch .form-check-input:focus:not(:checked) {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23B76E79'/%3e%3c/svg%3e") !important;
+}
+
+.form-switch .form-check-input:checked {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e") !important;
+}
+
+/* Inputs, Selects & Focus Rings */
+.form-control:focus,
+.form-select:focus,
+.input-group:focus-within .form-control,
+.input-group:focus-within .input-group-text {
+  border-color: #B76E79 !important;
+  box-shadow: 0 0 0 0.15rem rgba(183, 110, 121, 0.16) !important;
+}
+
+/* Primary Buttons */
+.btn-primary {
+  background-color: #B76E79 !important;
+  border-color: #B76E79 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(183, 110, 121, 0.28) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: #9F5964 !important;
+  border-color: #9F5964 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-outline-primary {
+  color: #9F5964 !important;
+  border-color: #B76E79 !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+  background-color: #B76E79 !important;
+  border-color: #B76E79 !important;
+  color: #FFFFFF !important;
+}
+
+/* Utilities: text, bg, border, label badges */
+.text-primary {
+  color: #9F5964 !important;
+}
+
+.bg-primary {
+  background-color: #B76E79 !important;
+}
+
+.bg-label-primary {
+  background-color: rgba(183, 110, 121, 0.14) !important;
+  color: #9F5964 !important;
+}
+
+.border-primary {
+  border-color: #B76E79 !important;
+}
+
+/* Pagination, Nav Pills, Nav Tabs, Dropdown & List Group Active */
+.page-item.active .page-link,
+.page-item.active .page-link:hover,
+.page-item.active .page-link:focus,
+.pagination li.active > a:not(.page-link) {
+  background-color: #B76E79 !important;
+  border-color: #B76E79 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(183, 110, 121, 0.32) !important;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .nav-link.active:hover,
+.nav-pills .nav-link.active:focus {
+  background-color: #B76E79 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(183, 110, 121, 0.3) !important;
+}
+
+.nav-tabs .nav-link.active {
+  color: #9F5964 !important;
+  border-bottom-color: #B76E79 !important;
+}
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: rgba(183, 110, 121, 0.15) !important;
+  color: #9F5964 !important;
+}
+
+.list-group-item.active {
+  background-color: #B76E79 !important;
+  border-color: #B76E79 !important;
+}
+
+.progress-bar {
+  background-color: #B76E79 !important;
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: #B76E79 !important;
+}
+
+.form-range::-moz-range-thumb {
+  background-color: #B76E79 !important;
+}
+
+a {
+  color: #9F5964;
+}
+
+a:hover {
+  color: #7E434D;
+}

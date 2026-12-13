@@ -114,6 +114,32 @@
                     </div>
                 </div>
 
+                <hr class="my-4">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <h6 class="fw-bold mb-0"><i class="bx bx-lock-open-alt me-1"></i> Staff Portal Login Access</h6>
+                    @if($staff->user && $staff->user->status === 'active' && $staff->status)
+                        <span class="badge bg-label-success">Active Login</span>
+                    @elseif($staff->user)
+                        <span class="badge bg-label-warning">Disabled</span>
+                    @else
+                        <span class="badge bg-label-secondary">Not Created</span>
+                    @endif
+                </div>
+                <p class="text-muted small mb-3">Staff signs in at <a href="{{ route('staff.login') }}" target="_blank">{{ route('staff.login') }}</a> using their <strong>Phone Number</strong> ({{ $staff->phone ?: 'add phone above' }}).</p>
+                <div class="row mb-3 align-items-center">
+                    <div class="col-md-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="enable_login" name="enable_login" value="1" {{ old('enable_login', ($staff->user && $staff->user->status === 'active') ? 1 : 0) ? 'checked' : '' }}>
+                            <label class="form-check-label fw-semibold" for="enable_login">Enable Staff Portal Login</label>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label">{{ $staff->user_id ? 'Reset Password (leave blank to keep current)' : 'Set Login Password' }}</label>
+                        <input type="password" class="form-control @error('login_password') is-invalid @enderror" name="login_password" placeholder="{{ $staff->user_id ? 'Leave blank to keep existing' : 'Min. 6 characters' }}">
+                        @error('login_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                </div>
+
                 <div class="mt-4">
                     <button type="submit" class="btn btn-primary"><i class="bx bx-save me-1"></i> Update Staff</button>
                     <a href="{{ route('admin.staffs.index') }}" class="btn btn-outline-secondary ms-2">Cancel</a>

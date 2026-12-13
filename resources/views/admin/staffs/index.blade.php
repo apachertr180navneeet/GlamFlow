@@ -7,11 +7,16 @@
             <h4 class="fw-bold mb-0">Staff Members</h4>
             <small class="text-muted">Manage all staff members</small>
         </div>
-        @can('create staffs')
-        <a href="{{ route('admin.staffs.create') }}" class="btn btn-primary">
-            <i class="bx bx-plus me-1"></i> Add Staff
-        </a>
-        @endcan
+        <div class="d-flex gap-2">
+            <a href="{{ route('staff.login') }}" target="_blank" class="btn btn-outline-primary">
+                <i class="bx bx-log-in-circle me-1"></i> Staff Login
+            </a>
+            @can('create staffs')
+            <a href="{{ route('admin.staffs.create') }}" class="btn btn-primary">
+                <i class="bx bx-plus me-1"></i> Add Staff
+            </a>
+            @endcan
+        </div>
     </div>
 
     <div class="card">
@@ -27,6 +32,7 @@
                             <th>Shift Time</th>
                             <th>Working Hours</th>
                             <th>Salary</th>
+                            <th>Portal Login</th>
                             <th>Status</th>
                             @if(auth()->user()->can('edit staffs') || auth()->user()->can('delete staffs'))
                             <th>Actions</th>
@@ -43,6 +49,17 @@
                             <td>{{ $staff->shift_time ?? 'N/A' }}</td>
                             <td>{{ $staff->working_hours ?? 'N/A' }}</td>
                             <td>{{ $staff->salary ? '₹' . number_format($staff->salary, 2) : 'N/A' }}</td>
+                            <td>
+                                @if($staff->user && $staff->user->status === 'active' && $staff->status)
+                                    <span class="badge bg-label-success" title="Login with Mobile: {{ $staff->phone }}">
+                                        <i class="bx bx-check-shield me-1"></i>Enabled
+                                    </span>
+                                @elseif($staff->user)
+                                    <span class="badge bg-label-warning">Disabled</span>
+                                @else
+                                    <span class="badge bg-label-secondary">Not Set</span>
+                                @endif
+                            </td>
                             <td>
                                 @can('edit staffs')
                                 <button class="btn btn-sm toggle-status {{ $staff->status ? 'btn-success' : 'btn-secondary' }}" data-url="{{ route('admin.staffs.toggle-status', $staff->id) }}" data-status="{{ $staff->status }}">
