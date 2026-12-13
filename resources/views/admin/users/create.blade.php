@@ -78,12 +78,22 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="store_id" class="form-label">Store <span class="text-danger">*</span></label>
-                                <select id="store_id" name="store_id" class="form-select @error('store_id') is-invalid @enderror" required>
-                                    <option value="">Select Store</option>
-                                    @foreach($stores as $store)
-                                        <option value="{{ $store->id }}" {{ old('store_id') == $store->id ? 'selected' : '' }}>{{ $store->store_name ?? $store->name }}</option>
+                                <label for="company_id" class="form-label">Company <span class="text-danger org-req-star">*</span> <small class="text-muted org-opt-note d-none">(Optional for Admin)</small></label>
+                                <select id="company_id" name="company_id" class="form-select @error('company_id') is-invalid @enderror">
+                                    <option value="">Select Company</option>
+                                    @foreach($companies as $company)
+                                        <option value="{{ $company->id }}" {{ old('company_id') == $company->id ? 'selected' : '' }}>{{ $company->name }}</option>
                                     @endforeach
+                                </select>
+                                @error('company_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="store_id" class="form-label">Store <span class="text-danger org-req-star">*</span> <small class="text-muted org-opt-note d-none">(Optional for Admin)</small></label>
+                                <select id="store_id" name="store_id" class="form-select @error('store_id') is-invalid @enderror">
+                                    <option value="">Select Company First</option>
                                 </select>
                                 @error('store_id')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -91,12 +101,9 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="branch_id" class="form-label">Branch <span class="text-danger">*</span></label>
-                                <select id="branch_id" name="branch_id" class="form-select @error('branch_id') is-invalid @enderror" required>
-                                    <option value="">Select Branch</option>
-                                    @foreach($branches as $branch)
-                                        <option value="{{ $branch->id }}" data-store="{{ $branch->store_id }}" {{ old('branch_id') == $branch->id ? 'selected' : '' }}>{{ $branch->name }}</option>
-                                    @endforeach
+                                <label for="branch_id" class="form-label">Branch <span class="text-danger org-req-star">*</span> <small class="text-muted org-opt-note d-none">(Optional for Admin)</small></label>
+                                <select id="branch_id" name="branch_id" class="form-select @error('branch_id') is-invalid @enderror">
+                                    <option value="">Select Store First</option>
                                 </select>
                                 @error('branch_id')
                                     <div class="invalid-feedback">{{ $message }}</div>
@@ -128,4 +135,8 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('script')
+    @include('admin.users._org_cascade_script')
 @endsection

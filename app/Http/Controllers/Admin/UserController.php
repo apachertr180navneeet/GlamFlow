@@ -21,24 +21,29 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::with(['roles', 'store', 'branch'])->latest()->paginate(10);
+        $users = User::with(['roles', 'company', 'store', 'branch'])->latest()->paginate(10);
         return view('admin.users.index', compact('users'));
     }
 
     public function create()
     {
         $roles = Role::all();
-        $stores = \App\Models\Store::where('status', true)->get();
-        $branches = \App\Models\Branch::where('status', true)->get();
-        return view('admin.users.create', compact('roles', 'stores', 'branches'));
+        $companies = \App\Models\Company::where('is_active', true)->orderBy('name')->get(['id', 'name']);
+        $stores = \App\Models\Store::where('status', true)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        $branches = \App\Models\Branch::where('status', true)->orderBy('name')->get(['id', 'company_id', 'store_id', 'name']);
+        return view('admin.users.create', compact('roles', 'companies', 'stores', 'branches'));
     }
 
     public function store(Request $request)
     {
         try {
+            $isAdminRole = strtolower(trim((string) $request->role)) === 'admin';
+            $orgRule = $isAdminRole ? 'nullable' : 'required';
+
             $validator = Validator::make($request->all(), [
-                'store_id' => 'required|exists:stores,id',
-                'branch_id' => 'required|exists:branches,id',
+                'company_id' => $orgRule . '|exists:companies,id',
+                'store_id' => $orgRule . '|exists:stores,id',
+                'branch_id' => $orgRule . '|exists:branches,id',
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'email' => 'required|email|unique:users,email',
@@ -53,8 +58,9 @@ class UserController extends Controller
 
             DB::beginTransaction();
             $user = User::create([
-                'store_id' => $request->store_id,
-                'branch_id' => $request->branch_id,
+                'company_id' => $request->company_id ?: null,
+                'store_id' => $request->store_id ?: null,
+                'branch_id' => $request->branch_id ?: null,
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
                 'full_name' => $request->first_name . ' ' . $request->last_name,
@@ -63,7 +69,7 @@ class UserController extends Controller
                 'phone' => $request->phone,
                 'country' => $request->country ?? '',
                 'password' => Hash::make($request->password),
-                'status' => 'active',
+                'status' => $request->status ?? 'active',
             ]);
             $user->assignRole($request->role);
             DB::commit();
@@ -80,18 +86,23 @@ class UserController extends Controller
     {
         $user = User::findOrFail($id);
         $roles = Role::all();
-        $stores = \App\Models\Store::where('status', true)->get();
-        $branches = \App\Models\Branch::where('status', true)->get();
-        return view('admin.users.edit', compact('user', 'roles', 'stores', 'branches'));
+        $companies = \App\Models\Company::where('is_active', true)->orderBy('name')->get(['id', 'name']);
+        $stores = \App\Models\Store::where('status', true)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        $branches = \App\Models\Branch::where('status', true)->orderBy('name')->get(['id', 'company_id', 'store_id', 'name']);
+        return view('admin.users.edit', compact('user', 'roles', 'companies', 'stores', 'branches'));
     }
 
     public function update(Request $request, $id)
     {
         try {
             $user = User::findOrFail($id);
+            $isAdminRole = strtolower(trim((string) $request->role)) === 'admin';
+            $orgRule = $isAdminRole ? 'nullable' : 'required';
+
             $validator = Validator::make($request->all(), [
-                'store_id' => 'required|exists:stores,id',
-                'branch_id' => 'required|exists:branches,id',
+                'company_id' => $orgRule . '|exists:companies,id',
+                'store_id' => $orgRule . '|exists:stores,id',
+                'branch_id' => $orgRule . '|exists:branches,id',
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'email' => 'required|email|unique:users,email,' . $id,
@@ -105,8 +116,9 @@ class UserController extends Controller
 
             DB::beginTransaction();
             $user->update([
-                'store_id' => $request->store_id,
-                'branch_id' => $request->branch_id,
+                'company_id' => $request->company_id ?: null,
+                'store_id' => $request->store_id ?: null,
+                'branch_id' => $request->branch_id ?: null,
                 'first_name' => $request->first_name,
                 'last_name' => $request->last_name,
                 'full_name' => $request->first_name . ' ' . $request->last_name,
