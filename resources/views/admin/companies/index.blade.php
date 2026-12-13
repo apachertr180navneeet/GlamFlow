@@ -198,32 +198,71 @@
                     </div>
                 </div>
 
-                <div class="gf-store-card-footer mt-auto">
+                <div class="gf-store-card-footer mt-auto d-block p-3" style="background:#FCFAF9;border-top:1px solid rgba(183,110,121,0.16);">
                     @php
                         $modCount = is_array($company->enabled_modules) ? count($company->enabled_modules) : count($availableModules);
+                        $cReqs = auth()->user()->hasRole('Admin') ? $companyRequests->get($company->id, collect()) : collect();
+                        $cPending = $cReqs->where('payment_status', 'pending')->count();
                     @endphp
-                    <small class="text-muted">
-                        <i class="bx bx-grid-alt me-1 text-primary"></i>{{ $modCount }} / {{ count($availableModules) }} Modules
-                    </small>
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2 pb-1">
+                        <span class="d-inline-flex align-items-center gap-1 fw-semibold text-nowrap" style="font-size:12px;color:#5C4950;background:#F3ECEA;padding:4px 10px;border-radius:999px;">
+                            <i class="bx bx-grid-alt" style="color:#9F5964;"></i>
+                            <span>{{ $modCount }} / {{ count($availableModules) }} Modules</span>
+                        </span>
+                        @if(auth()->user()->hasRole('Admin'))
+                            @if($cPending > 0)
+                                <button type="button" class="btn btn-sm p-0 border-0 bg-transparent text-nowrap fw-bold d-inline-flex align-items-center gap-1 btn-view-requests"
+                                    style="font-size:11.5px;color:#B47412;"
+                                    data-company-name="{{ $company->name }}"
+                                    data-requests='@json($cReqs->values())'
+                                    title="View Pending Renewal Requests">
+                                    <span class="d-inline-block rounded-circle" style="width:7px;height:7px;background:#E09F3E;"></span>
+                                    {{ $cPending }} Pending {{ \Illuminate\Support\Str::plural('Request', $cPending) }}
+                                </button>
+                            @else
+                                <span class="text-muted text-nowrap" style="font-size:11.5px;">
+                                    <i class="bx bx-check-shield me-1" style="color:#39866A;"></i>{{ $cReqs->count() }} {{ \Illuminate\Support\Str::plural('Record', $cReqs->count()) }}
+                                </span>
+                            @endif
+                        @endif
+                    </div>
+
                     <div class="d-flex align-items-center gap-2">
                         @if(auth()->user()->hasRole('Admin'))
-                        <button type="button" class="btn btn-sm btn-primary btn-manage-sub"
+                        <button type="button" class="btn btn-sm btn-primary btn-manage-sub flex-grow-1 d-inline-flex align-items-center justify-content-center gap-1 text-nowrap"
+                            style="height:36px;border-radius:10px;font-weight:600;"
                             data-company='@json($company)'
                             data-url="{{ route('admin.companies.subscription', $company->id) }}">
-                            <i class="bx bx-crown me-1"></i> Renew
+                            <i class="bx bx-crown"></i>
+                            <span>Renew</span>
+                        </button>
+                        <button type="button" class="btn btn-sm bg-white position-relative btn-view-requests d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                            style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(183,110,121,0.32);color:#5C4950;"
+                            data-company-name="{{ $company->name }}"
+                            data-requests='@json($cReqs->values())'
+                            title="Renewal Requests & History">
+                            <i class="bx bx-history fs-5"></i>
+                            @if($cPending > 0)
+                                <span class="position-absolute badge rounded-pill bg-danger" style="top:-6px;right:-6px;font-size:0.62rem;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #FCFAF9;z-index:2;">{{ $cPending }}</span>
+                            @endif
                         </button>
                         @endif
-                        <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company"
+                        <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company d-inline-flex align-items-center justify-content-center gap-1 text-nowrap flex-shrink-0 {{ auth()->user()->hasRole('Admin') ? '' : 'flex-grow-1' }}"
+                            style="height:36px;padding:0 13px;border-radius:10px;font-weight:600;"
                             data-company='@json($company)'
-                            data-update-url="{{ route('admin.companies.update', $company->id) }}">
-                            <i class="bx bx-edit-alt me-1"></i> Edit
+                            data-update-url="{{ route('admin.companies.update', $company->id) }}"
+                            title="Edit Company">
+                            <i class="bx bx-edit-alt"></i>
+                            <span>Edit</span>
                         </button>
-                        <form method="POST" action="{{ route('admin.companies.destroy', $company->id) }}" class="d-inline"
+                        <form method="POST" action="{{ route('admin.companies.destroy', $company->id) }}" class="m-0 flex-shrink-0"
                             onsubmit="return confirm('Delete this company?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="btn btn-sm gf-btn-soft-danger">
-                                <i class="bx bx-trash me-1"></i> Delete
+                            <button type="submit" class="btn btn-sm gf-btn-soft-danger d-inline-flex align-items-center justify-content-center"
+                                style="width:36px;height:36px;border-radius:10px;"
+                                title="Delete Company">
+                                <i class="bx bx-trash fs-6"></i>
                             </button>
                         </form>
                     </div>
@@ -475,6 +514,193 @@
         </div>
     </div>
 </div>
+<!-- Company Renewal Requests & History Modal -->
+@if(auth()->user()->hasRole('Admin'))
+<style>
+    #companyRequestsModal .req-modal-body {
+        background: #FBF8F6;
+    }
+    #companyRequestsModal .req-summary-card {
+        background: #fff;
+        border: 1px solid rgba(183, 110, 121, 0.18);
+        border-radius: 12px;
+        padding: 12px 14px;
+    }
+    #companyRequestsModal .req-summary-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #8C767E;
+    }
+    #companyRequestsModal .req-summary-value {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #44343A;
+        line-height: 1.2;
+        margin-top: 2px;
+    }
+    #companyRequestsModal .req-item-card {
+        background: #fff;
+        border: 1px solid rgba(68, 52, 58, 0.10);
+        border-left: 4px solid #B76E79;
+        border-radius: 14px;
+        padding: 16px 18px;
+        box-shadow: 0 2px 10px rgba(68, 52, 58, 0.04);
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    #companyRequestsModal .req-item-card:hover {
+        box-shadow: 0 6px 18px rgba(68, 52, 58, 0.08);
+        transform: translateY(-1px);
+    }
+    #companyRequestsModal .req-item-card.is-pending { border-left-color: #E09F3E; }
+    #companyRequestsModal .req-item-card.is-paid { border-left-color: #39866A; }
+    #companyRequestsModal .req-item-card.is-trial { border-left-color: #2B9EB3; }
+    #companyRequestsModal .req-item-card.is-unpaid { border-left-color: #C84B4B; }
+    #companyRequestsModal .req-plan-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: rgba(183, 110, 121, 0.12);
+        color: #9F5964;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+    #companyRequestsModal .req-note-box {
+        background: #F8F3EF;
+        border: 1px solid rgba(183, 110, 121, 0.18);
+        border-radius: 10px;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        color: #5C4950;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+    #companyRequestsModal .req-action-pill {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .04em;
+        padding: 3px 9px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        background: rgba(183, 110, 121, 0.14);
+        color: #9F5964;
+    }
+    #companyRequestsModal .req-status-pill {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .03em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+    #companyRequestsModal .req-status-pending { background: #FFF4E1; color: #B47412; border: 1px solid #F4D396; }
+    #companyRequestsModal .req-status-paid { background: #E9F6F0; color: #2D6F57; border: 1px solid #B7DEC9; }
+    #companyRequestsModal .req-status-trial { background: #E7F6F9; color: #1C7283; border: 1px solid #B1DFE8; }
+    #companyRequestsModal .req-status-unpaid { background: #FCEEEE; color: #B43C3C; border: 1px solid #ECC0C0; }
+    #companyRequestsModal .btn-req-approve {
+        background: #39866A;
+        border-color: #39866A;
+        color: #fff;
+        font-weight: 600;
+        border-radius: 9px;
+        padding: 6px 14px;
+        white-space: nowrap;
+    }
+    #companyRequestsModal .btn-req-approve:hover {
+        background: #2F7159;
+        border-color: #2F7159;
+        color: #fff;
+    }
+    #companyRequestsModal .btn-req-reject {
+        background: #FFF7F7;
+        border: 1px solid rgba(200, 75, 75, 0.35);
+        color: #B43C3C;
+        font-weight: 600;
+        border-radius: 9px;
+        padding: 6px 12px;
+        white-space: nowrap;
+    }
+    #companyRequestsModal .btn-req-reject:hover {
+        background: #FCE8E8;
+        border-color: #C84B4B;
+        color: #962E2E;
+    }
+    #companyRequestsModal .req-meta-chip {
+        font-size: 12px;
+        color: #6B575E;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+    #companyRequestsModal .req-empty-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(183, 110, 121, 0.12);
+        color: #9F5964;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.75rem;
+        margin-bottom: 12px;
+    }
+</style>
+<div class="modal fade" id="companyRequestsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg overflow-hidden" style="border-radius:16px;">
+            <div class="modal-header gf-modal-header-luxury py-3 px-4">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-3" style="width:42px;height:42px;background:rgba(255,255,255,0.14);color:#fff;font-size:1.3rem;">
+                        <i class="bx bx-history"></i>
+                    </span>
+                    <div>
+                        <h5 class="modal-title mb-0 text-white fw-bold">Renewal Requests &amp; History</h5>
+                        <small id="reqModalCompanyName" style="color:rgba(255,255,255,0.78);"></small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body req-modal-body p-4">
+                <!-- Live Summary Strip -->
+                <div class="row g-2 mb-3" id="reqModalSummary">
+                    <div class="col-4">
+                        <div class="req-summary-card">
+                            <div class="req-summary-label">Total Entries</div>
+                            <div class="req-summary-value" id="reqSumTotal">0</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="req-summary-card">
+                            <div class="req-summary-label">Pending</div>
+                            <div class="req-summary-value" style="color:#B47412;" id="reqSumPending">0</div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="req-summary-card">
+                            <div class="req-summary-label">Total Paid</div>
+                            <div class="req-summary-value" style="color:#2D6F57;" id="reqSumPaid">₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Request Cards List -->
+                <div id="reqModalBody" class="d-flex flex-column gap-3"></div>
+            </div>
+            <div class="modal-footer bg-white border-top px-4 py-3">
+                <span class="text-muted small me-auto"><i class="bx bx-shield-quarter me-1"></i>Admin approval activates the renewal immediately</span>
+                <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+@endif
 <!-- Admin-Only Start / Trial / Renew Subscription Modal -->
 @if(auth()->user()->hasRole('Admin'))
 <div class="modal fade" id="subModal" tabindex="-1" aria-hidden="true">
@@ -715,6 +941,124 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     });
+    // Company Requests History Modal
+    const reqModalEl = document.getElementById('companyRequestsModal');
+    if (reqModalEl) {
+        const reqModal = new bootstrap.Modal(reqModalEl);
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+        const approveBase = "{{ url('/admin/subscriptions/requests') }}";
+
+        const esc = (v) => String(v ?? '').replace(/[&<>"']/g, ch => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+
+        const fmtDate = (iso) => {
+            if (!iso) return '-';
+            const d = new Date(String(iso).slice(0, 10) + 'T00:00:00');
+            if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+        };
+
+        document.querySelectorAll('.btn-view-requests').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const name = this.dataset.companyName;
+                const rows = JSON.parse(this.dataset.requests || '[]');
+                document.getElementById('reqModalCompanyName').textContent = name;
+
+                const pendingCount = rows.filter(r => r.payment_status === 'pending').length;
+                const totalPaid = rows
+                    .filter(r => r.payment_status === 'paid')
+                    .reduce((sum, r) => sum + Number(r.amount || 0), 0);
+
+                document.getElementById('reqSumTotal').textContent = rows.length;
+                document.getElementById('reqSumPending').textContent = pendingCount;
+                document.getElementById('reqSumPaid').textContent = '₹' + totalPaid.toLocaleString('en-IN');
+
+                const container = document.getElementById('reqModalBody');
+
+                if (!rows.length) {
+                    container.innerHTML = `
+                        <div class="text-center py-5 bg-white rounded-4 border" style="border-color:rgba(183,110,121,0.18)!important;">
+                            <div class="req-empty-icon"><i class="bx bx-receipt"></i></div>
+                            <h6 class="fw-bold mb-1" style="color:#44343A;">No Requests or History Yet</h6>
+                            <p class="text-muted small mb-0">Renewal requests and payment records for this company will appear here.</p>
+                        </div>`;
+                } else {
+                    container.innerHTML = rows.map(r => {
+                        const status = String(r.payment_status || 'unpaid').toLowerCase();
+                        const statusMap = {
+                            paid: { cls: 'req-status-paid', card: 'is-paid', icon: 'bx-check-circle', label: 'Paid' },
+                            pending: { cls: 'req-status-pending', card: 'is-pending', icon: 'bx-time-five', label: 'Pending' },
+                            trial: { cls: 'req-status-trial', card: 'is-trial', icon: 'bx-gift', label: 'Trial' },
+                            unpaid: { cls: 'req-status-unpaid', card: 'is-unpaid', icon: 'bx-x-circle', label: 'Unpaid' },
+                            rejected: { cls: 'req-status-unpaid', card: 'is-unpaid', icon: 'bx-x-circle', label: 'Rejected' }
+                        };
+                        const st = statusMap[status] || statusMap.unpaid;
+
+                        const period = (r.period_start && r.period_end)
+                            ? `${fmtDate(r.period_start)} &rarr; ${fmtDate(r.period_end)}`
+                            : 'Period not specified';
+
+                        const noteParts = [];
+                        if (r.notes) noteParts.push(esc(r.notes));
+                        if (r.reference_no && r.reference_no !== r.notes) noteParts.push(`<span class="fw-semibold">Ref:</span> ${esc(r.reference_no)}`);
+                        const noteHtml = noteParts.length
+                            ? `<div class="req-note-box flex-grow-1"><i class="bx bx-note me-1 text-muted"></i>${noteParts.join(' &nbsp;&bull;&nbsp; ')}</div>`
+                            : `<div class="text-muted small fst-italic">No note or reference provided.</div>`;
+
+                        const stamp = r.updated_at || r.created_at;
+                        const actionsHtml = status === 'pending'
+                            ? `<div class="d-inline-flex align-items-center gap-2 flex-nowrap flex-shrink-0">
+                                    <form method="POST" action="${approveBase}/${Number(r.id)}/approve" class="m-0">
+                                        <input type="hidden" name="_token" value="${csrfToken}">
+                                        <button type="submit" class="btn btn-sm btn-req-approve d-inline-flex align-items-center gap-1">
+                                            <i class="bx bx-check fs-6"></i> Approve
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="${approveBase}/${Number(r.id)}/reject" class="m-0">
+                                        <input type="hidden" name="_token" value="${csrfToken}">
+                                        <button type="submit" class="btn btn-sm btn-req-reject d-inline-flex align-items-center gap-1" title="Reject Request">
+                                            <i class="bx bx-x fs-6"></i> Reject
+                                        </button>
+                                    </form>
+                               </div>`
+                            : `<span class="req-meta-chip flex-shrink-0"><i class="bx bx-calendar-check"></i> ${fmtDate(stamp)}</span>`;
+
+                        return `
+                            <div class="req-item-card ${st.card}">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="req-plan-icon"><i class="bx bx-crown"></i></span>
+                                        <div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <span class="fw-bold" style="font-size:15px;color:#44343A;">${esc(r.plan_name || 'Custom Plan')}</span>
+                                                <span class="req-action-pill">${esc(r.action_type || 'renew')}</span>
+                                            </div>
+                                            <div class="req-meta-chip mt-1">
+                                                <i class="bx bx-calendar"></i>
+                                                <span>${period}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold" style="font-size:16px;color:#44343A;">₹${Number(r.amount || 0).toLocaleString('en-IN')}</div>
+                                        <span class="req-status-pill ${st.cls} mt-1">
+                                            <i class="bx ${st.icon}"></i> ${esc(st.label)}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2 mt-2 border-top" style="border-color:rgba(68,52,58,0.08)!important;">
+                                    ${noteHtml}
+                                    ${actionsHtml}
+                                </div>
+                            </div>`;
+                    }).join('');
+                }
+                reqModal.show();
+            });
+        });
+    }
+
     // Admin-Only Subscription Modal Logic
     const subModalEl = document.getElementById('subModal');
     if (subModalEl) {

@@ -126,6 +126,11 @@
                 <p class="gf-dash-hero-sub mb-0">Design yearly or monthly SaaS tiers, set branch &amp; staff limits, and assign exact modules per plan.</p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
+                @if($pendingRequestsCount > 0)
+                    <a href="#renewalRequestsSection" class="btn btn-warning text-dark fw-semibold btn-sm px-3 py-2">
+                        <i class="bx bx-bell me-1"></i> {{ $pendingRequestsCount }} Pending Renewal{{ $pendingRequestsCount === 1 ? '' : 's' }}
+                    </a>
+                @endif
                 <span class="badge px-3 py-2 text-white" style="background:rgba(255,255,255,0.14);border:1px solid rgba(232,199,184,0.4);font-size:0.8rem;">
                     <i class="bx bx-layer me-1"></i> {{ $activePlans }} Active Plans
                 </span>
@@ -306,6 +311,91 @@
             </div>
         </div>
         @endforelse
+    </div>
+
+    <!-- Renewal Requests & Payment History from Companies -->
+    <div class="card mt-4" id="renewalRequestsSection">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <h5 class="card-title mb-0 fw-bold">
+                    <i class="bx bx-bell text-primary me-1"></i> Company Renewal Requests &amp; Payment History
+                    @if($pendingRequestsCount > 0)
+                        <span class="badge bg-warning text-dark ms-1">{{ $pendingRequestsCount }} Pending</span>
+                    @endif
+                </h5>
+                <small class="text-muted">Review company renewal requests, verify payment, and activate subscriptions in one click.</small>
+            </div>
+        </div>
+        <div class="table-responsive text-nowrap">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Plan</th>
+                        <th>Action</th>
+                        <th>Amount</th>
+                        <th>Period</th>
+                        <th>Note / Ref</th>
+                        <th>Payment</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    @forelse($renewalRequests as $rr)
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">{{ $rr->company_name ?? ('Company #' . $rr->company_id) }}</div>
+                            <small class="text-muted">{{ $rr->requested_by_name ?? '' }}</small>
+                        </td>
+                        <td class="fw-semibold">{{ $rr->plan_name ?? '-' }}</td>
+                        <td><span class="badge bg-label-primary text-uppercase">{{ $rr->action_type }}</span></td>
+                        <td class="fw-bold">₹{{ number_format((float)$rr->amount, 0) }}</td>
+                        <td>
+                            @if($rr->period_start && $rr->period_end)
+                                {{ \Carbon\Carbon::parse($rr->period_start)->format('d M Y') }} &rarr; {{ \Carbon\Carbon::parse($rr->period_end)->format('d M Y') }}
+                            @else
+                                -
+                            @endif
+                        </td>
+                        <td class="text-muted" style="max-width:200px;white-space:normal;">{{ $rr->notes ?: ($rr->reference_no ?: '-') }}</td>
+                        <td>
+                            @php
+                                $rrBadge = match($rr->payment_status) {
+                                    'paid' => 'bg-label-success',
+                                    'pending' => 'bg-label-warning',
+                                    'trial' => 'bg-label-info',
+                                    default => 'bg-label-danger',
+                                };
+                            @endphp
+                            <span class="badge {{ $rrBadge }} text-uppercase">{{ $rr->payment_status }}</span>
+                        </td>
+                        <td class="text-end">
+                            @if($rr->payment_status === 'pending')
+                                <form action="{{ route('admin.subscriptions.requests.approve', $rr->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-success fw-semibold me-1" onclick="return confirm('Approve & activate {{ $rr->plan_name }} for {{ $rr->company_name }}?');">
+                                        <i class="bx bx-check me-1"></i> Approve &amp; Renew
+                                    </button>
+                                </form>
+                                <form action="{{ route('admin.subscriptions.requests.reject', $rr->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Reject this renewal request?');">
+                                        <i class="bx bx-x"></i>
+                                    </button>
+                                </form>
+                            @else
+                                <span class="text-muted">{{ \Carbon\Carbon::parse($rr->updated_at)->format('d M Y') }}</span>
+                            @endif
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">No renewal requests or payment records yet.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 

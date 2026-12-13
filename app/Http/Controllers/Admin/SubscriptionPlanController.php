@@ -66,7 +66,93 @@ class SubscriptionPlanController extends Controller
     {
         $plans = SubscriptionPlan::withCount('companies')->orderBy('price')->get();
         $availableModules = Company::availableModules();
-        return view('admin.subscriptions.index', compact('plans', 'availableModules'));
+
+        $renewalRequests = \Illuminate\Support\Facades\DB::table('subscription_payments')
+            ->leftJoin('companies', 'companies.id', '=', 'subscription_payments.company_id')
+            ->leftJoin('subscription_plans', 'subscription_plans.id', '=', 'subscription_payments.subscription_plan_id')
+            ->leftJoin('users', 'users.id', '=', 'subscription_payments.recorded_by')
+            ->select(
+                'subscription_payments.*',
+                'companies.name as company_name',
+                'companies.code as company_code',
+                'subscription_plans.name as plan_name',
+                'subscription_plans.duration_days as plan_days',
+                'users.full_name as requested_by_name'
+            )
+            ->orderByRaw("CASE WHEN subscription_payments.payment_status = 'pending' THEN 0 ELSE 1 END")
+            ->orderByDesc('subscription_payments.id')
+            ->limit(30)
+            ->get();
+
+        $pendingRequestsCount = $renewalRequests->where('payment_status', 'pending')->count();
+
+        return view('admin.subscriptions.index', compact('plans', 'availableModules', 'renewalRequests', 'pendingRequestsCount'));
+    }
+
+    public function approveRenewal(Request $request, int $id)
+    {
+        $req = \Illuminate\Support\Facades\DB::table('subscription_payments')->where('id', $id)->first();
+        if (!$req) {
+            return back()->with('error', 'Renewal request not found.');
+        }
+
+        $company = Company::findOrFail($req->company_id);
+        $plan = SubscriptionPlan::findOrFail($req->subscription_plan_id);
+        $start = now()->toDateString();
+        $end = now()->addDays((int) $plan->duration_days)->toDateString();
+
+        \Illuminate\Support\Facades\DB::table('subscription_payments')->where('id', $id)->update([
+            'payment_status' => 'paid',
+            'period_start' => $start,
+            'period_end' => $end,
+            'updated_at' => now(),
+        ]);
+
+        $company->update([
+            'subscription_plan_id' => $plan->id,
+            'subscription_starts_at' => $start,
+            'subscription_ends_at' => $end,
+            'subscription_status' => 'active',
+            'subscription_payment_status' => 'paid',
+            'last_payment_amount' => (float) $req->amount,
+            'last_payment_date' => $start,
+            'enabled_modules' => is_array($plan->modules) ? $plan->modules : $company->enabled_modules,
+            'updated_by' => $request->user()?->id,
+        ]);
+
+        \App\Models\ActivityLog::create([
+            'user_id' => $request->user()?->id,
+            'company_id' => $company->id,
+            'action' => 'renewal_approved',
+            'module' => 'Subscription',
+            'description' => "Approved {$plan->name} renewal for {$company->name} until {$end}",
+            'ip_address' => $request->ip(),
+            'user_agent' => $request->userAgent(),
+        ]);
+
+        return redirect()->route('admin.subscriptions.index')
+            ->with('success', "Approved & activated {$plan->name} for {$company->name} until " . \Carbon\Carbon::parse($end)->format('d M Y') . '.');
+    }
+
+    public function rejectRenewal(Request $request, int $id)
+    {
+        $req = \Illuminate\Support\Facades\DB::table('subscription_payments')->where('id', $id)->first();
+        if (!$req) {
+            return back()->with('error', 'Renewal request not found.');
+        }
+
+        \Illuminate\Support\Facades\DB::table('subscription_payments')->where('id', $id)->update([
+            'payment_status' => 'unpaid',
+            'updated_at' => now(),
+        ]);
+
+        $company = Company::find($req->company_id);
+        if ($company) {
+            $company->update(['subscription_payment_status' => 'unpaid']);
+        }
+
+        return redirect()->route('admin.subscriptions.index')
+            ->with('success', 'Renewal request marked as rejected / unpaid.');
     }
 
     public function store(Request $request)

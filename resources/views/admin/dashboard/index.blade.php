@@ -18,66 +18,100 @@
             $isCritical = !$isExpired && $dDays !== null && $dDays <= 5;
             $isWarning = !$isExpired && !$isCritical && $dDays !== null && $dDays <= 15;
 
-            $borderCol = $isExpired || $isCritical ? '#dc3545' : ($isWarning ? '#D69B43' : ($dSubStatus === 'trial' ? '#0dcaf0' : '#39866A'));
-            $bgCol = $isExpired || $isCritical ? '#fff5f5' : ($isWarning ? '#fffbf0' : '#fffdfc');
-            $badgeCol = $isExpired || $isCritical ? 'bg-danger' : ($isWarning ? 'bg-warning text-dark' : 'bg-success');
+            if ($isExpired) {
+                $accent = '#C93B4B';
+                $bgGrad = 'linear-gradient(135deg, #FFF3F4 0%, #FFE6E9 100%)';
+                $iconBg = 'rgba(201, 59, 75, 0.14)';
+                $iconCls = 'bx-error-circle';
+                $headline = 'Your ' . ($dashCompany->subscriptionPlan->name ?? 'Subscription') . ' plan has expired';
+                $subline = 'Your account is in read-only mode. Renew now to resume adding and editing records.';
+                $btnClass = 'btn-danger';
+                $progressPct = 100;
+                $progressCol = '#C93B4B';
+            } elseif ($isCritical) {
+                $accent = '#D64550';
+                $bgGrad = 'linear-gradient(135deg, #FFF5F5 0%, #FFECEE 100%)';
+                $iconBg = 'rgba(214, 69, 80, 0.14)';
+                $iconCls = 'bx-alarm-exclamation';
+                $headline = 'Urgent: Only ' . $dDays . ' ' . \Illuminate\Support\Str::plural('day', $dDays) . ' left on ' . ($dashCompany->subscriptionPlan->name ?? 'your plan');
+                $subline = 'Renew today to avoid interruption to your salon operations.';
+                $btnClass = 'btn-danger';
+                $progressPct = $dTotal > 0 ? max(5, min(100, round((($dTotal - $dDays) / $dTotal) * 100))) : 90;
+                $progressCol = '#D64550';
+            } elseif ($isWarning) {
+                $accent = '#C88A2B';
+                $bgGrad = 'linear-gradient(135deg, #FFFBF2 0%, #FFF4DC 100%)';
+                $iconBg = 'rgba(200, 138, 43, 0.16)';
+                $iconCls = 'bx-bell';
+                $headline = 'Expiring soon: ' . $dDays . ' ' . \Illuminate\Support\Str::plural('day', $dDays) . ' left on ' . ($dashCompany->subscriptionPlan->name ?? 'your plan');
+                $subline = 'Renew early to keep all your modules running seamlessly.';
+                $btnClass = 'btn-warning text-dark';
+                $progressPct = $dTotal > 0 ? max(5, min(100, round((($dTotal - $dDays) / $dTotal) * 100))) : 75;
+                $progressCol = '#D69B43';
+            } else {
+                $accent = $dSubStatus === 'trial' ? '#0EA5E9' : '#39866A';
+                $bgGrad = $dSubStatus === 'trial'
+                    ? 'linear-gradient(135deg, #F0F9FF 0%, #E6F4FE 100%)'
+                    : 'linear-gradient(135deg, #F7FBF9 0%, #ECF7F2 100%)';
+                $iconBg = $dSubStatus === 'trial' ? 'rgba(14,165,233,0.14)' : 'rgba(57,134,106,0.14)';
+                $iconCls = 'bx-crown';
+                $headline = ($dashCompany->subscriptionPlan->name ?? 'Custom Plan') . ' — ' . ($dSubStatus === 'trial' ? 'Free Trial Active' : 'Subscription Active');
+                $subline = $dDays !== null ? ($dDays . ($dTotal ? ' of ' . $dTotal : '') . ' days remaining') : 'Managed by Admin';
+                $btnClass = 'btn-outline-primary';
+                $progressPct = $dTotal > 0 && $dDays !== null ? max(5, min(100, round((($dTotal - $dDays) / $dTotal) * 100))) : 25;
+                $progressCol = $accent;
+            }
 
             $dPayBadge = match($dPayStatus) {
-                'paid' => ['bg-success', 'Paid'],
-                'pending' => ['bg-warning text-dark', 'Payment Pending'],
-                'unpaid' => ['bg-danger', 'Unpaid'],
-                default => ['bg-info text-dark', 'Free Trial'],
+                'paid' => ['bg-success-subtle text-success', 'bx-check-circle', 'Paid'],
+                'pending' => ['bg-warning-subtle text-dark', 'bx-time-five', 'Pending'],
+                'unpaid' => ['bg-danger-subtle text-danger', 'bx-x-circle', 'Unpaid'],
+                default => ['bg-info-subtle text-info', 'bx-gift', 'Trial'],
             };
         @endphp
-        <div class="card border-0 shadow-sm mb-3" style="border-left:5px solid {{ $borderCol }} !important; background:{{ $bgCol }};">
-            <div class="card-body py-3 px-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <span class="rounded-3 d-inline-flex align-items-center justify-content-center" style="width:44px;height:44px;background:{{ $isExpired || $isCritical ? 'rgba(220,53,69,0.14)' : ($isWarning ? 'rgba(214,155,67,0.18)' : 'rgba(183,110,121,0.14)') }};color:{{ $borderCol }};">
-                        <i class="bx {{ $isExpired || $isCritical ? 'bx-error-circle' : ($isWarning ? 'bx-error' : 'bx-crown') }} fs-4"></i>
-                    </span>
-                    <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <span class="fw-bold">{{ $dashCompany->subscriptionPlan->name ?? 'Custom Plan' }}</span>
-                            <span class="badge {{ $dSubStatus === 'trial' ? 'bg-info text-dark' : 'bg-label-primary' }} text-uppercase">{{ $isExpired ? 'Expired' : $dSubStatus }}</span>
-                            <span class="badge {{ $dPayBadge[0] }}">{{ $dPayBadge[1] }}</span>
-                            @if($isExpired)
-                                <span class="badge bg-danger text-uppercase">Renew Now (Read-Only)</span>
-                            @elseif($isCritical)
-                                <span class="badge bg-danger text-uppercase">Urgent &bull; Renew Now</span>
-                            @elseif($isWarning)
-                                <span class="badge bg-warning text-dark text-uppercase">Warning &bull; Renew Now</span>
+
+        <div class="card border-0 mb-3 overflow-hidden" style="background:{{ $bgGrad }}; border:1px solid {{ $accent }}33 !important; border-radius:16px; box-shadow:0 6px 22px rgba(68,52,58,0.06);">
+            <div class="card-body py-3 px-4">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <!-- Left: Icon + Clear Headline -->
+                    <div class="d-flex align-items-center gap-3 flex-grow-1" style="min-width:260px;">
+                        <span class="rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width:48px;height:48px;background:{{ $iconBg }};color:{{ $accent }};border:1px solid {{ $accent }}28;">
+                            <i class="bx {{ $iconCls }} fs-3"></i>
+                        </span>
+                        <div class="flex-grow-1">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="fw-bold" style="color:#2E2529;font-size:0.98rem;">{{ $headline }}</span>
+                                <span class="badge rounded-pill {{ $dPayBadge[0] }}" style="font-size:0.7rem;font-weight:600;">
+                                    <i class="bx {{ $dPayBadge[1] }} me-1"></i>{{ $dPayBadge[2] }}
+                                </span>
+                            </div>
+                            <div class="small" style="color:#635459;">{{ $subline }}</div>
+                            @if($dashCompany->subscription_ends_at)
+                                <div class="d-flex flex-wrap align-items-center gap-3 mt-2">
+                                    <div class="progress flex-grow-1" style="height:6px;max-width:260px;background:rgba(68,52,58,0.1);border-radius:99px;">
+                                        <div class="progress-bar" style="width:{{ $progressPct }}%;background:{{ $progressCol }} !important;border-radius:99px;"></div>
+                                    </div>
+                                    <small class="text-muted fw-medium" style="font-size:0.74rem;">
+                                        <i class="bx bx-calendar me-1"></i>{{ $dashCompany->subscription_starts_at ? $dashCompany->subscription_starts_at->format('d M Y') . ' → ' : '' }}{{ $dashCompany->subscription_ends_at->format('d M Y') }}
+                                    </small>
+                                </div>
                             @endif
                         </div>
-                        <small class="text-muted">
-                            @if($dashCompany->subscription_ends_at)
-                                @if($dashCompany->subscription_starts_at)
-                                    Period: <strong>{{ $dashCompany->subscription_starts_at->format('d M Y') }}</strong> &rarr;
-                                @endif
-                                <strong>{{ $dashCompany->subscription_ends_at->format('d M Y') }}</strong>
-                                @if($dDays !== null)
-                                    &bull; <span class="{{ $isExpired || $isCritical ? 'text-danger fw-semibold' : ($isWarning ? 'text-warning fw-semibold' : 'text-success fw-semibold') }}">
-                                        {{ $isExpired ? 'Subscription expired — contact Admin to renew' : $dDays . ($dTotal ? ' / ' . $dTotal : '') . ' day(s) left' }}
-                                    </span>
-                                @endif
-                            @else
-                                Contact Admin to activate a renewal schedule.
-                            @endif
-                        </small>
                     </div>
-                </div>
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    @if($dDays !== null)
-                        <span class="badge px-3 py-2 fs-6 {{ $badgeCol }}">
-                            <i class="bx bx-time-five me-1"></i>{{ $isExpired ? 'Expired' : $dDays . ' ' . \Illuminate\Support\Str::plural('Day', $dDays) . ' Left' }}
-                        </span>
-                    @endif
-                    @if($isExpired || $isCritical || $isWarning)
-                        <button type="button" class="btn btn-sm {{ $isExpired || $isCritical ? 'btn-danger' : 'btn-warning text-dark' }} fw-semibold px-3 py-2" data-bs-toggle="modal" data-bs-target="#requestRenewModal">
-                            <i class="bx bx-refresh me-1"></i> Renew Now
-                        </button>
-                    @else
-                        <div class="small text-muted"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</div>
-                    @endif
+
+                    <!-- Right: Single Prominent CTA -->
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        @if($isExpired || $isCritical || $isWarning)
+                            <button type="button" class="btn {{ $btnClass }} fw-semibold px-4 py-2 rounded-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#requestRenewModal">
+                                <i class="bx bx-refresh me-1 fs-5 align-middle"></i> Renew Now
+                            </button>
+                        @else
+                            <div class="text-end px-3 py-2 rounded-3" style="background:rgba(255,255,255,0.7);border:1px solid rgba(57,134,106,0.18);">
+                                <div class="fw-bold fs-5 lh-1" style="color:{{ $accent }};">{{ $dDays !== null ? $dDays : '∞' }}</div>
+                                <div class="text-muted text-uppercase fw-semibold" style="font-size:0.65rem;letter-spacing:0.04em;">Days Left</div>
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>

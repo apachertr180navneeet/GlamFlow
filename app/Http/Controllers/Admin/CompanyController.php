@@ -48,6 +48,17 @@ class CompanyController extends Controller
 
         $availableModules = Company::availableModules();
         $subscriptionPlans = \App\Models\SubscriptionPlan::where('is_active', true)->orderBy('price')->get();
+        $companyRequests = \Illuminate\Support\Facades\DB::table('subscription_payments')
+            ->leftJoin('subscription_plans', 'subscription_plans.id', '=', 'subscription_payments.subscription_plan_id')
+            ->leftJoin('users', 'users.id', '=', 'subscription_payments.recorded_by')
+            ->select(
+                'subscription_payments.*',
+                'subscription_plans.name as plan_name',
+                'users.full_name as requested_by_name'
+            )
+            ->orderByDesc('subscription_payments.id')
+            ->get()
+            ->groupBy('company_id');
 
         return view('admin.companies.index', compact(
             'companies',
@@ -57,7 +68,8 @@ class CompanyController extends Controller
             'activeCount',
             'inactiveCount',
             'availableModules',
-            'subscriptionPlans'
+            'subscriptionPlans',
+            'companyRequests'
         ));
     }
 
