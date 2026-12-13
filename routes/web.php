@@ -122,7 +122,12 @@ Route::name('admin.')->prefix('admin')->group(function () {
         // Enterprise ERP Module Views (Sidebar Hubs)
         Route::prefix('erp')->name('erp.')->group(function () {
             Route::get('companies', [CompanyController::class, 'index'])->name('companies.index');
-            Route::get('pos', [ErpModuleController::class, 'posInvoices'])->name('pos.index');
+            Route::get('pos', [PosInvoiceController::class, 'webIndex'])->name('pos.index');
+            Route::get('pos/create', [PosInvoiceController::class, 'create'])->name('pos.create');
+            Route::post('pos', [PosInvoiceController::class, 'webStore'])->name('pos.store');
+            Route::get('pos/{invoice}/edit', [PosInvoiceController::class, 'edit'])->name('pos.edit');
+            Route::put('pos/{invoice}', [PosInvoiceController::class, 'webUpdate'])->name('pos.update');
+            Route::delete('pos/{invoice}', [PosInvoiceController::class, 'destroy'])->name('pos.destroy');
             Route::get('inventory', [ErpModuleController::class, 'inventory'])->name('inventory.index');
             Route::get('purchase', [ErpModuleController::class, 'purchase'])->name('purchase.index');
             Route::get('commissions', [ErpModuleController::class, 'commissions'])->name('commissions.index');

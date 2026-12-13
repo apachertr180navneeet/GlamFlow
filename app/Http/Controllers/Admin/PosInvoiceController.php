@@ -3,13 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
+use App\Models\Company;
+use App\Models\Customer;
 use App\Models\Invoice;
+use App\Models\Product;
+use App\Models\Service;
+use App\Models\Staff;
 use App\Services\BranchAccessService;
 use App\Services\CompanyScopeService;
 use App\Services\DayClosingService;
 use App\Services\PosBillingService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PosInvoiceController extends Controller
 {
@@ -127,5 +134,332 @@ class PosInvoiceController extends Controller
         );
 
         return response()->json($closing, 201);
+    }
+
+    // -------------------------------------------------------------------------
+    // Web UI: /admin/erp/pos (List, Create, Store, Edit, Update, Delete)
+    // -------------------------------------------------------------------------
+
+    public function webIndex(Request $request)
+    {
+        $search = trim((string) $request->input('search'));
+        $status = $request->input('payment_status');
+
+        $query = Invoice::with(['customer', 'branch'])->latest('id');
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('invoice_number', 'like', "%{$search}%")
+                    ->orWhereHas('customer', fn ($c) => $c->where('name', 'like', "%{$search}%")->orWhere('mobile', 'like', "%{$search}%"));
+            });
+        }
+        if ($status) {
+            $query->where('payment_status', $status);
+        }
+
+        $invoices = $query->paginate(20)->withQueryString();
+
+        $stats = [
+            'count' => Invoice::count(),
+            'billed' => (float) Invoice::sum('grand_total'),
+            'paid' => (float) Invoice::sum('paid_amount'),
+            'due' => (float) Invoice::sum('due_amount'),
+        ];
+
+        return view('admin.pos.index', compact('invoices', 'stats', 'search', 'status'));
+    }
+
+    public function create()
+    {
+        $invoice = null;
+        return view('admin.pos.form', $this->formData($invoice));
+    }
+
+    public function webStore(Request $request)
+    {
+        $validated = $this->validateWebInvoice($request);
+
+        $invoice = DB::transaction(function () use ($validated, $request) {
+            $companyId = Company::value('id') ?? 1;
+            $branch = Branch::findOrFail($validated['branch_id']);
+            $companyId = $branch->company_id ?: $companyId;
+
+            $calc = $this->calculateTotals($validated);
+
+            $nextSeq = (Invoice::max('id') ?? 0) + 1;
+            $invoiceNumber = 'INV-' . date('Y') . '-' . str_pad((string) $nextSeq, 4, '0', STR_PAD_LEFT);
+
+            $invoice = Invoice::create([
+                'company_id' => $companyId,
+                'branch_id' => $branch->id,
+                'customer_id' => $validated['customer_id'] ?? null,
+                'invoice_number' => $invoiceNumber,
+                'billing_type' => $validated['billing_type'] ?? 'service',
+                'invoice_date' => $validated['invoice_date'],
+                'is_interstate' => $calc['is_interstate'] ? 1 : 0,
+                'tax_inclusive' => $calc['tax_inclusive'] ? 1 : 0,
+                'subtotal' => $calc['subtotal'],
+                'discount_amount' => $calc['discount_amount'],
+                'coupon_discount' => 0,
+                'taxable_amount' => $calc['taxable_amount'],
+                'cgst_amount' => $calc['cgst_amount'],
+                'sgst_amount' => $calc['sgst_amount'],
+                'igst_amount' => $calc['igst_amount'],
+                'total_tax' => $calc['total_tax'],
+                'round_off' => $calc['round_off'],
+                'grand_total' => $calc['grand_total'],
+                'paid_amount' => $calc['paid_amount'],
+                'due_amount' => $calc['due_amount'],
+                'payment_status' => $calc['payment_status'],
+                'status' => 'finalized',
+                'notes' => $validated['notes'] ?? null,
+                'finalized_at' => now(),
+                'created_by' => $request->user()->id,
+                'updated_by' => $request->user()->id,
+            ]);
+
+            $this->syncItemsAndPayments($invoice, $calc['items'], $calc['payments'], $request->user()->id);
+
+            return $invoice;
+        });
+
+        return redirect()->route('admin.erp.pos.index')
+            ->with('success', "POS Bill {$invoice->invoice_number} created successfully.");
+    }
+
+    public function edit(Invoice $invoice)
+    {
+        $invoice->load(['items', 'payments']);
+        return view('admin.pos.form', $this->formData($invoice));
+    }
+
+    public function webUpdate(Request $request, Invoice $invoice)
+    {
+        $validated = $this->validateWebInvoice($request);
+
+        DB::transaction(function () use ($invoice, $validated, $request) {
+            $branch = Branch::findOrFail($validated['branch_id']);
+            $calc = $this->calculateTotals($validated);
+
+            $invoice->update([
+                'company_id' => $branch->company_id ?: $invoice->company_id,
+                'branch_id' => $branch->id,
+                'customer_id' => $validated['customer_id'] ?? null,
+                'billing_type' => $validated['billing_type'] ?? 'service',
+                'invoice_date' => $validated['invoice_date'],
+                'is_interstate' => $calc['is_interstate'] ? 1 : 0,
+                'tax_inclusive' => $calc['tax_inclusive'] ? 1 : 0,
+                'subtotal' => $calc['subtotal'],
+                'discount_amount' => $calc['discount_amount'],
+                'taxable_amount' => $calc['taxable_amount'],
+                'cgst_amount' => $calc['cgst_amount'],
+                'sgst_amount' => $calc['sgst_amount'],
+                'igst_amount' => $calc['igst_amount'],
+                'total_tax' => $calc['total_tax'],
+                'round_off' => $calc['round_off'],
+                'grand_total' => $calc['grand_total'],
+                'paid_amount' => $calc['paid_amount'],
+                'due_amount' => $calc['due_amount'],
+                'payment_status' => $calc['payment_status'],
+                'notes' => $validated['notes'] ?? null,
+                'updated_by' => $request->user()->id,
+            ]);
+
+            $invoice->items()->delete();
+            $invoice->payments()->delete();
+            $this->syncItemsAndPayments($invoice, $calc['items'], $calc['payments'], $request->user()->id);
+        });
+
+        return redirect()->route('admin.erp.pos.index')
+            ->with('success', "POS Bill {$invoice->invoice_number} updated successfully.");
+    }
+
+    public function destroy(Invoice $invoice)
+    {
+        $number = $invoice->invoice_number;
+        DB::transaction(function () use ($invoice) {
+            $invoice->items()->delete();
+            $invoice->payments()->delete();
+            $invoice->delete();
+        });
+
+        return redirect()->route('admin.erp.pos.index')
+            ->with('success', "POS Bill {$number} deleted successfully.");
+    }
+
+    private function formData(?Invoice $invoice): array
+    {
+        return [
+            'invoice' => $invoice,
+            'branches' => Branch::where('status', 1)->orderBy('name')->get(),
+            'customers' => Customer::orderBy('name')->get(['id', 'name', 'mobile']),
+            'services' => Service::where('status', 1)->orderBy('service_name')->get(['id', 'service_name', 'price', 'tax_rate']),
+            'products' => Product::where('is_active', 1)->orderBy('name')->get(['id', 'name', 'selling_price', 'tax_rate', 'hsn_code']),
+            'staffs' => Staff::where('status', 1)->orderBy('first_name')->get(['id', 'first_name', 'last_name']),
+        ];
+    }
+
+    private function validateWebInvoice(Request $request): array
+    {
+        return $request->validate([
+            'branch_id' => 'required|integer|exists:branches,id',
+            'customer_id' => 'nullable|integer|exists:customers,id',
+            'invoice_date' => 'required|date',
+            'billing_type' => 'nullable|in:service,product,mixed',
+            'is_interstate' => 'nullable|boolean',
+            'tax_inclusive' => 'nullable|boolean',
+            'notes' => 'nullable|string|max:1000',
+            'items' => 'required|array|min:1',
+            'items.*.item_type' => 'required|in:service,product,package,gift_card',
+            'items.*.item_id' => 'nullable|integer',
+            'items.*.item_name' => 'required|string|max:255',
+            'items.*.hsn_sac_code' => 'nullable|string|max:20',
+            'items.*.staff_id' => 'nullable|integer|exists:staffs,id',
+            'items.*.quantity' => 'required|numeric|min:0.01',
+            'items.*.unit_price' => 'required|numeric|min:0',
+            'items.*.discount_amount' => 'nullable|numeric|min:0',
+            'items.*.tax_rate' => 'nullable|numeric|min:0|max:100',
+            'payments' => 'nullable|array',
+            'payments.*.payment_mode' => 'nullable|in:cash,upi,card,bank_transfer,wallet,advance',
+            'payments.*.amount' => 'nullable|numeric|min:0',
+            'payments.*.reference_no' => 'nullable|string|max:100',
+        ]);
+    }
+
+    private function calculateTotals(array $validated): array
+    {
+        $isInterstate = !empty($validated['is_interstate']);
+        $taxInclusive = !empty($validated['tax_inclusive']);
+
+        $subtotal = 0;
+        $totalDiscount = 0;
+        $taxableSum = 0;
+        $cgstSum = 0;
+        $sgstSum = 0;
+        $igstSum = 0;
+        $processedItems = [];
+
+        foreach ($validated['items'] as $row) {
+            $qty = (float) $row['quantity'];
+            $price = (float) $row['unit_price'];
+            $disc = (float) ($row['discount_amount'] ?? 0);
+            $rate = (float) ($row['tax_rate'] ?? 18);
+
+            $gross = round($qty * $price, 2);
+            $net = max(0, $gross - $disc);
+
+            if ($taxInclusive && $rate > 0) {
+                $taxable = round($net / (1 + ($rate / 100)), 2);
+                $taxAmt = round($net - $taxable, 2);
+                $lineTotal = $net;
+            } else {
+                $taxable = $net;
+                $taxAmt = round($taxable * ($rate / 100), 2);
+                $lineTotal = round($taxable + $taxAmt, 2);
+            }
+
+            if ($isInterstate) {
+                $cgst = 0;
+                $sgst = 0;
+                $igst = $taxAmt;
+            } else {
+                $cgst = round($taxAmt / 2, 2);
+                $sgst = round($taxAmt - $cgst, 2);
+                $igst = 0;
+            }
+
+            $subtotal += $gross;
+            $totalDiscount += $disc;
+            $taxableSum += $taxable;
+            $cgstSum += $cgst;
+            $sgstSum += $sgst;
+            $igstSum += $igst;
+
+            $processedItems[] = [
+                'item_type' => $row['item_type'],
+                'item_id' => $row['item_id'] ?: null,
+                'item_name' => $row['item_name'],
+                'hsn_sac_code' => $row['hsn_sac_code'] ?: ($row['item_type'] === 'service' ? '999721' : '3305'),
+                'staff_id' => $row['staff_id'] ?: null,
+                'quantity' => $qty,
+                'unit_price' => $price,
+                'discount_amount' => $disc,
+                'taxable_amount' => $taxable,
+                'tax_rate' => $rate,
+                'cgst_amount' => $cgst,
+                'sgst_amount' => $sgst,
+                'igst_amount' => $igst,
+                'line_total' => $lineTotal,
+            ];
+        }
+
+        $totalTax = round($cgstSum + $sgstSum + $igstSum, 2);
+        $rawGrand = round($taxableSum + $totalTax, 2);
+        $grandTotal = round($rawGrand);
+        $roundOff = round($grandTotal - $rawGrand, 2);
+
+        $payments = [];
+        $paidAmount = 0;
+        foreach (($validated['payments'] ?? []) as $pay) {
+            $amt = (float) ($pay['amount'] ?? 0);
+            if ($amt <= 0 || empty($pay['payment_mode'])) {
+                continue;
+            }
+            $payments[] = [
+                'payment_mode' => $pay['payment_mode'],
+                'amount' => $amt,
+                'reference_no' => $pay['reference_no'] ?? null,
+            ];
+            $paidAmount += $amt;
+        }
+        $paidAmount = round($paidAmount, 2);
+        $dueAmount = max(0, round($grandTotal - $paidAmount, 2));
+
+        $paymentStatus = 'unpaid';
+        if ($paidAmount >= $grandTotal && $grandTotal > 0) {
+            $paymentStatus = 'paid';
+        } elseif ($paidAmount > 0) {
+            $paymentStatus = 'partial';
+        }
+
+        return [
+            'is_interstate' => $isInterstate,
+            'tax_inclusive' => $taxInclusive,
+            'subtotal' => round($subtotal, 2),
+            'discount_amount' => round($totalDiscount, 2),
+            'taxable_amount' => round($taxableSum, 2),
+            'cgst_amount' => round($cgstSum, 2),
+            'sgst_amount' => round($sgstSum, 2),
+            'igst_amount' => round($igstSum, 2),
+            'total_tax' => $totalTax,
+            'round_off' => $roundOff,
+            'grand_total' => $grandTotal,
+            'paid_amount' => $paidAmount,
+            'due_amount' => $dueAmount,
+            'payment_status' => $paymentStatus,
+            'items' => $processedItems,
+            'payments' => $payments,
+        ];
+    }
+
+    private function syncItemsAndPayments(Invoice $invoice, array $items, array $payments, int $userId): void
+    {
+        foreach ($items as $item) {
+            $invoice->items()->create($item);
+        }
+        foreach ($payments as $pay) {
+            $invoice->payments()->create([
+                'company_id' => $invoice->company_id,
+                'branch_id' => $invoice->branch_id,
+                'customer_id' => $invoice->customer_id,
+                'payment_mode' => $pay['payment_mode'],
+                'amount' => $pay['amount'],
+                'reference_no' => $pay['reference_no'],
+                'is_advance' => 0,
+                'status' => 'completed',
+                'paid_at' => now(),
+                'received_by' => $userId,
+            ]);
+        }
     }
 }
