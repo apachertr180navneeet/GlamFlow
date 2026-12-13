@@ -20,7 +20,7 @@ class RoleController extends Controller
 
     public function index()
     {
-        $roles = Role::with('permissions')->latest()->paginate(10);
+        $roles = Role::withCount('permissions')->latest()->paginate(10);
         return view('admin.roles.index', compact('roles'));
     }
 
