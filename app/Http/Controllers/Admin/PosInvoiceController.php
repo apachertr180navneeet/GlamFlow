@@ -26,7 +26,12 @@ class PosInvoiceController extends Controller
         private readonly DayClosingService $dayClosingService,
         private readonly CompanyScopeService $companyScopeService,
         private readonly BranchAccessService $branchAccessService
-    ) {}
+    ) {
+        $this->middleware('permission:view pos')->only(['index', 'webIndex', 'show', 'pdf']);
+        $this->middleware('permission:create pos')->only(['create', 'store', 'webStore', 'dayClosing']);
+        $this->middleware('permission:edit pos')->only(['edit', 'webUpdate', 'salesReturn']);
+        $this->middleware('permission:delete pos')->only(['destroy']);
+    }
 
     public function index(Request $request)
     {
@@ -143,10 +148,13 @@ class PosInvoiceController extends Controller
 
     public function webIndex(Request $request)
     {
+        $scopedCompanyId = $this->scopedCompanyId();
         $search = trim((string) $request->input('search'));
         $status = $request->input('payment_status');
 
-        $query = Invoice::with(['customer', 'branch'])->latest('id');
+        $query = Invoice::with(['customer', 'branch'])
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId))
+            ->latest('id');
 
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
@@ -160,11 +168,12 @@ class PosInvoiceController extends Controller
 
         $invoices = $query->paginate(20)->withQueryString();
 
+        $statBase = Invoice::query()->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId));
         $stats = [
-            'count' => Invoice::count(),
-            'billed' => (float) Invoice::sum('grand_total'),
-            'paid' => (float) Invoice::sum('paid_amount'),
-            'due' => (float) Invoice::sum('due_amount'),
+            'count' => (clone $statBase)->count(),
+            'billed' => (float) (clone $statBase)->sum('grand_total'),
+            'paid' => (float) (clone $statBase)->sum('paid_amount'),
+            'due' => (float) (clone $statBase)->sum('due_amount'),
         ];
 
         return view('admin.pos.index', compact('invoices', 'stats', 'search', 'status'));
@@ -230,12 +239,14 @@ class PosInvoiceController extends Controller
 
     public function edit(Invoice $invoice)
     {
+        $this->assertCompanyAccess($invoice->company_id);
         $invoice->load(['items', 'payments']);
         return view('admin.pos.form', $this->formData($invoice));
     }
 
     public function webUpdate(Request $request, Invoice $invoice)
     {
+        $this->assertCompanyAccess($invoice->company_id);
         $validated = $this->validateWebInvoice($request);
 
         DB::transaction(function () use ($invoice, $validated, $request) {
@@ -277,6 +288,7 @@ class PosInvoiceController extends Controller
 
     public function destroy(Invoice $invoice)
     {
+        $this->assertCompanyAccess($invoice->company_id);
         $number = $invoice->invoice_number;
         DB::transaction(function () use ($invoice) {
             DB::table('staff_commissions')->where('invoice_id', $invoice->id)->where('status', '!=', 'settled')->delete();

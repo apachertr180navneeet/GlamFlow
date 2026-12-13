@@ -167,7 +167,12 @@
                 </div>
 
                 <div class="gf-store-card-footer mt-auto">
-                    <small class="text-muted"><i class="bx bx-calendar me-1"></i>{{ optional($company->created_at)->format('M Y') ?: 'Company' }}</small>
+                    @php
+                        $modCount = is_array($company->enabled_modules) ? count($company->enabled_modules) : count($availableModules);
+                    @endphp
+                    <small class="text-muted">
+                        <i class="bx bx-grid-alt me-1 text-primary"></i>{{ $modCount }} / {{ count($availableModules) }} Modules
+                    </small>
                     <div class="d-flex align-items-center gap-2">
                         <button type="button" class="btn btn-sm gf-btn-soft-rose btn-edit-company"
                             data-company='@json($company)'
@@ -360,6 +365,27 @@
                             <textarea name="address" id="c_address" rows="2" class="form-control"></textarea>
                         </div>
                         <div class="col-12">
+                            <div class="border rounded p-3" style="background:#FCFAF9;border-color:rgba(183,110,121,0.22)!important;">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                    <label class="form-label fw-bold mb-0"><i class="bx bx-grid-alt text-primary me-1"></i> Assigned Modules</label>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2" id="btnAllCompanyMods">Select All</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2" id="btnNoneCompanyMods">Clear All</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    @foreach($availableModules as $mKey => $mMeta)
+                                    <div class="col-sm-6 col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input company-mod-cb" type="checkbox" name="enabled_modules[]" value="{{ $mKey }}" id="c_mod_{{ $mKey }}" checked>
+                                            <label class="form-check-label small" for="c_mod_{{ $mKey }}">{{ $mMeta['label'] }}</label>
+                                        </div>
+                                    </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
                             <div class="form-check form-switch">
                                 <input class="form-check-input" type="checkbox" name="is_active" id="c_is_active" value="1" checked>
                                 <label class="form-check-label" for="c_is_active">Active Company</label>
@@ -427,6 +453,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     searchInput.addEventListener('input', applyFilters);
 
+    document.getElementById('btnAllCompanyMods')?.addEventListener('click', () => {
+        document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = true);
+    });
+    document.getElementById('btnNoneCompanyMods')?.addEventListener('click', () => {
+        document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = false);
+    });
+
     function openAddModal() {
         form.action = "{{ route('admin.companies.store') }}";
         methodInput.value = 'POST';
@@ -435,6 +468,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('c_currency').value = 'INR';
         document.getElementById('c_currency_symbol').value = '₹';
         document.getElementById('c_is_active').checked = true;
+        document.querySelectorAll('.company-mod-cb').forEach(cb => cb.checked = true);
         companyModal.show();
     }
 
@@ -463,6 +497,10 @@ document.addEventListener('DOMContentLoaded', function () {
             document.getElementById('c_pincode').value = c.pincode || '';
             document.getElementById('c_address').value = c.address || '';
             document.getElementById('c_is_active').checked = !!c.is_active;
+            const mods = Array.isArray(c.enabled_modules) ? c.enabled_modules : null;
+            document.querySelectorAll('.company-mod-cb').forEach(cb => {
+                cb.checked = mods === null ? true : mods.includes(cb.value);
+            });
             companyModal.show();
         });
     });

@@ -17,9 +17,19 @@ class BranchController extends Controller
 
     public function index()
     {
-        $branches = \App\Models\Branch::with(['store', 'company'])->orderBy('id')->paginate(10);
-        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
-        $stores = \App\Models\Store::where('status', 1)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        $scopedCompanyId = $this->scopedCompanyId();
+        $branches = \App\Models\Branch::with(['store', 'company'])
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId))
+            ->orderBy('id')
+            ->paginate(10);
+        $companies = \App\Models\Company::where('is_active', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId))
+            ->orderBy('name')
+            ->get();
+        $stores = \App\Models\Store::where('status', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId))
+            ->orderBy('store_name')
+            ->get(['id', 'company_id', 'store_name']);
         return view('admin.branches.index', compact('branches', 'companies', 'stores'));
     }
 
@@ -50,6 +60,9 @@ class BranchController extends Controller
             }
 
             $data = $request->all();
+            if ($this->scopedCompanyId() !== null) {
+                $data['company_id'] = $this->scopedCompanyId();
+            }
             $data['status'] = $request->has('status') ? (in_array($request->status, ['active', '1', 1], true) ? 1 : 0) : 1;
             \App\Models\Branch::create($data);
             logActivity('Created', 'Branch', "Created branch {$request->name}");
@@ -69,11 +82,19 @@ class BranchController extends Controller
     public function edit($id)
     {
         $branch = \App\Models\Branch::findOrFail($id);
+        $this->assertCompanyAccess($branch->company_id);
         if (request()->ajax()) {
             return response()->json($branch);
         }
-        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
-        $stores = \App\Models\Store::where('status', 1)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        $scopedCompanyId = $this->scopedCompanyId();
+        $companies = \App\Models\Company::where('is_active', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId))
+            ->orderBy('name')
+            ->get();
+        $stores = \App\Models\Store::where('status', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId))
+            ->orderBy('store_name')
+            ->get(['id', 'company_id', 'store_name']);
         return view('admin.branches.edit', compact('branch', 'companies', 'stores'));
     }
 
@@ -120,6 +141,7 @@ class BranchController extends Controller
     {
         try {
             $branch = \App\Models\Branch::findOrFail($id);
+            $this->assertCompanyAccess($branch->company_id);
             $branch->status = !$branch->status;
             $branch->save();
             logActivity('Updated', 'Branch', "Toggled status of branch {$branch->name}");
@@ -133,6 +155,7 @@ class BranchController extends Controller
     {
         try {
             $branch = \App\Models\Branch::findOrFail($id);
+            $this->assertCompanyAccess($branch->company_id);
             $branch->delete();
             logActivity('Deleted', 'Branch', "Deleted branch {$branch->name}");
             return redirect()->route('admin.branches.index')->with('success', 'Branch deleted successfully');

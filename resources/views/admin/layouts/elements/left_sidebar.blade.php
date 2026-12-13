@@ -10,7 +10,7 @@
 	</div>
 	<div class="menu-inner-shadow"></div>
 	@php
-		$isAdmin = auth()->check() && auth()->user()->role === 'admin';
+		$isAdmin = auth()->check() && auth()->user()->hasRole('Admin');
 	@endphp
 	<ul class="menu-inner py-1">
 		<!-- 1. CORE & BILLING -->
@@ -42,7 +42,7 @@
 		</li>
 		@endif
 
-		@if($isAdmin)
+		@if($isAdmin || auth()->user()->can('view pos'))
 		<li class="menu-item {{ request()->routeIs('admin.erp.pos.*') ? 'active' : '' }}">
 			<a href="{{ route('admin.erp.pos.index') }}" class="menu-link">
 				<i class="menu-icon tf-icons bx bx-receipt"></i>

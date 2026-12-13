@@ -9,12 +9,23 @@ use Illuminate\Http\Request;
 
 class CompanyController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view companies')->only(['index', 'show']);
+        $this->middleware('permission:create companies')->only(['store']);
+        $this->middleware('permission:edit companies')->only(['update', 'toggleStatus']);
+        $this->middleware('permission:delete companies')->only(['destroy']);
+    }
+
     public function index(Request $request)
     {
         $search = trim((string) $request->query('search', ''));
         $status = $request->query('status', '');
 
+        $scopedCompanyId = $this->scopedCompanyId();
+
         $companies = Company::query()
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId))
             ->when($search !== '', function ($q) use ($search) {
                 $q->where(function ($sub) use ($search) {
                     $sub->where('name', 'like', "%{$search}%")
@@ -29,9 +40,12 @@ class CompanyController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $totalCount = Company::count();
-        $activeCount = Company::where('is_active', true)->count();
-        $inactiveCount = Company::where('is_active', false)->count();
+        $countBase = Company::query()->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId));
+        $totalCount = (clone $countBase)->count();
+        $activeCount = (clone $countBase)->where('is_active', true)->count();
+        $inactiveCount = (clone $countBase)->where('is_active', false)->count();
+
+        $availableModules = Company::availableModules();
 
         return view('admin.companies.index', compact(
             'companies',
@@ -39,7 +53,8 @@ class CompanyController extends Controller
             'status',
             'totalCount',
             'activeCount',
-            'inactiveCount'
+            'inactiveCount',
+            'availableModules'
         ));
     }
 
@@ -62,6 +77,8 @@ class CompanyController extends Controller
             'currency' => 'nullable|string|max:10',
             'currency_symbol' => 'nullable|string|max:8',
             'is_active' => 'nullable|boolean',
+            'enabled_modules' => 'nullable|array',
+            'enabled_modules.*' => 'string',
         ]);
 
         $validated['code'] = strtoupper(trim($validated['code']));
@@ -69,6 +86,8 @@ class CompanyController extends Controller
         $validated['currency_symbol'] = $validated['currency_symbol'] ?? '₹';
         $validated['country'] = $validated['country'] ?? 'India';
         $validated['is_active'] = $request->boolean('is_active', true);
+        $validKeys = array_keys(Company::availableModules());
+        $validated['enabled_modules'] = array_values(array_intersect($request->input('enabled_modules', []), $validKeys));
         $validated['created_by'] = $request->user()?->id;
 
         $company = Company::create($validated);
@@ -110,10 +129,14 @@ class CompanyController extends Controller
             'currency' => 'nullable|string|max:10',
             'currency_symbol' => 'nullable|string|max:8',
             'is_active' => 'nullable|boolean',
+            'enabled_modules' => 'nullable|array',
+            'enabled_modules.*' => 'string',
         ]);
 
         $validated['code'] = strtoupper(trim($validated['code']));
         $validated['is_active'] = $request->boolean('is_active', true);
+        $validKeys = array_keys(Company::availableModules());
+        $validated['enabled_modules'] = array_values(array_intersect($request->input('enabled_modules', []), $validKeys));
         $validated['updated_by'] = $request->user()?->id;
 
         $company->update($validated);

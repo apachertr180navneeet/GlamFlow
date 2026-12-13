@@ -21,12 +21,15 @@ class UserController extends Controller
 
     public function index()
     {
-        $users = User::with(['roles', 'company', 'store', 'branch'])->latest()->paginate(15);
+        $scopedCompanyId = $this->scopedCompanyId();
+        $base = User::query()->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId));
+
+        $users = (clone $base)->with(['roles', 'company', 'store', 'branch'])->latest()->paginate(15);
         $stats = [
-            'total' => User::count(),
-            'active' => User::where('status', 'active')->count(),
-            'admins' => User::role(['Admin', 'Company Admin', 'Branch Manager'])->count(),
-            'portal' => User::role(['Staff', 'Customer'])->count(),
+            'total' => (clone $base)->count(),
+            'active' => (clone $base)->where('status', 'active')->count(),
+            'admins' => (clone $base)->role(['Admin', 'Company Admin', 'Branch Manager'])->count(),
+            'portal' => (clone $base)->role(['Staff', 'Customer'])->count(),
         ];
         return view('admin.users.index', compact('users', 'stats'));
     }
@@ -113,7 +116,8 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         try {
-            $user = User::findOrFail($id);
+            $user = User::with(['roles', 'permissions'])->findOrFail($id);
+            $this->assertCompanyAccess($user->company_id);
             $roleName = strtolower(trim((string) $request->role));
             $isAdminRole = $roleName === 'admin';
             $isCompanyAdmin = $roleName === 'company admin';
@@ -171,7 +175,8 @@ class UserController extends Controller
     public function destroy($id)
     {
         try {
-            $user = User::findOrFail($id);
+            $user = User::with(['roles', 'permissions'])->findOrFail($id);
+            $this->assertCompanyAccess($user->company_id);
             $user->delete();
             logActivity('Deleted', 'User', "Deleted user {$user->full_name}");
             return redirect()->route('admin.users.index')->with('success', 'User deleted successfully');

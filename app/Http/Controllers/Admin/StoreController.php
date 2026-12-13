@@ -19,8 +19,15 @@ class StoreController extends Controller
 
     public function index()
     {
-        $stores = Store::with('company')->orderBy('id')->paginate(10);
-        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        $scopedCompanyId = $this->scopedCompanyId();
+        $stores = Store::with('company')
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('company_id', $scopedCompanyId))
+            ->orderBy('id')
+            ->paginate(10);
+        $companies = \App\Models\Company::where('is_active', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId))
+            ->orderBy('name')
+            ->get();
         return view('admin.stores.index', compact('stores', 'companies'));
     }
 
@@ -49,6 +56,9 @@ class StoreController extends Controller
             }
 
             $data = $request->all();
+            if ($this->scopedCompanyId() !== null) {
+                $data['company_id'] = $this->scopedCompanyId();
+            }
             $data['status'] = in_array($request->status, ['active', '1', 1], true) ? 1 : (empty($request->status) ? 1 : 0);
             Store::create($data);
             logActivity('Created', 'Store', "Created store {$request->store_name}");
@@ -67,10 +77,15 @@ class StoreController extends Controller
     public function edit($id)
     {
         $store = Store::findOrFail($id);
+        $this->assertCompanyAccess($store->company_id);
         if (request()->ajax()) {
             return response()->json($store);
         }
-        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        $scopedCompanyId = $this->scopedCompanyId();
+        $companies = \App\Models\Company::where('is_active', 1)
+            ->when($scopedCompanyId !== null, fn ($q) => $q->where('id', $scopedCompanyId))
+            ->orderBy('name')
+            ->get();
         return view('admin.stores.edit', compact('store', 'companies'));
     }
 
@@ -115,6 +130,7 @@ class StoreController extends Controller
     {
         try {
             $store = Store::findOrFail($id);
+            $this->assertCompanyAccess($store->company_id);
             $store->status = !$store->status;
             $store->save();
             logActivity('Updated', 'Store', "Toggled status of store {$store->store_name}");
@@ -128,6 +144,7 @@ class StoreController extends Controller
     {
         try {
             $store = Store::findOrFail($id);
+            $this->assertCompanyAccess($store->company_id);
             $store->delete();
             logActivity('Deleted', 'Store', "Deleted store {$store->store_name}");
             return redirect()->route('admin.stores.index')->with('success', 'Store deleted successfully');

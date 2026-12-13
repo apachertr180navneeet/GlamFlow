@@ -28,6 +28,26 @@ use Illuminate\Http\Request;
 
 class ErpModuleController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('permission:view companies')->only(['companies']);
+        $this->middleware('permission:view pos')->only(['posInvoices']);
+        $this->middleware('permission:view inventory')->only(['inventory']);
+        $this->middleware('permission:view purchase')->only(['purchase']);
+        $this->middleware('permission:view commissions')->only(['commissions']);
+        $this->middleware('permission:view memberships')->only(['memberships']);
+        $this->middleware('permission:view coupons')->only(['coupons']);
+        $this->middleware('permission:view loyalty wallet')->only(['loyaltyWallet']);
+        $this->middleware('permission:view gift cards')->only(['giftCards']);
+        $this->middleware('permission:view accounts')->only(['accounts']);
+        $this->middleware('permission:view gst')->only(['gst']);
+        $this->middleware('permission:view marketing')->only(['marketing']);
+        $this->middleware('permission:view online bookings')->only(['onlineBookings']);
+        $this->middleware('permission:view spa')->only(['spa']);
+        $this->middleware('permission:view equipments')->only(['equipments']);
+        $this->middleware('permission:view complaints')->only(['complaints']);
+    }
+
     public function companies()
     {
         $rows = Company::latest('id')->paginate(20);

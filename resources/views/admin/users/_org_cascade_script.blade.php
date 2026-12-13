@@ -120,56 +120,5 @@ $(document).ready(function() {
     }
     filterStores($('#company_id').val(), INITIAL_STORE);
     filterBranches($('#company_id').val(), INITIAL_STORE, INITIAL_BRANCH);
-
-    // Custom Module Permissions Controls
-    var ROLE_PERMS_MAP = @json($rolePermissionsMap ?? []);
-
-    function syncModuleMasterCheckboxes() {
-        $('.module-master-cb').each(function() {
-            var mod = $(this).data('module');
-            var $items = $('.perm-mod-' + mod);
-            var checked = $items.filter(':checked').length;
-            $(this).prop('checked', $items.length > 0 && checked === $items.length);
-            $(this).prop('indeterminate', checked > 0 && checked < $items.length);
-        });
-    }
-
-    function applyRoleDefaultCheckboxesIfEmpty() {
-        if ($('.perm-cb:checked').length > 0) return;
-        var roleName = $('#role').val();
-        var perms = ROLE_PERMS_MAP[roleName] || [];
-        $('.perm-cb').each(function() {
-            $(this).prop('checked', perms.includes($(this).val()));
-        });
-        syncModuleMasterCheckboxes();
-    }
-
-    $('#customize_permissions').on('change', function() {
-        var on = $(this).is(':checked');
-        $('#customPermsPanel').toggleClass('d-none', !on);
-        $('#defaultRolePermsHint').toggleClass('d-none', on);
-        if (on) {
-            applyRoleDefaultCheckboxesIfEmpty();
-        }
-    });
-
-    $(document).on('change', '.module-master-cb', function() {
-        var mod = $(this).data('module');
-        $('.perm-mod-' + mod).prop('checked', $(this).is(':checked'));
-    });
-
-    $(document).on('change', '.perm-cb', syncModuleMasterCheckboxes);
-
-    $('#btnSelectAllPerms').on('click', function() {
-        $('.perm-cb').prop('checked', true);
-        syncModuleMasterCheckboxes();
-    });
-
-    $('#btnClearAllPerms').on('click', function() {
-        $('.perm-cb').prop('checked', false);
-        syncModuleMasterCheckboxes();
-    });
-
-    syncModuleMasterCheckboxes();
 });
 </script>
