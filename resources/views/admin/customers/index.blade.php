@@ -38,7 +38,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($customers as $index => $customer)
+                            @foreach($customers as $index => $customer)
                             <tr>
                                 <td>{{ $customers->firstItem() + $index }}</td>
                                 <td>{{ $customer->name }}</td>
@@ -78,11 +78,7 @@
                                 </td>
                                 @endif
                             </tr>
-                            @empty
-                            <tr>
-                                <td colspan="{{ (auth()->user()->can('view customers') || auth()->user()->can('edit customers') || auth()->user()->can('delete customers')) ? 6 : 5 }}" class="text-center text-muted py-4">No customers found.</td>
-                            </tr>
-                            @endforelse
+                            @endforeach
                         </tbody>
                     </table>
                 </div>
@@ -102,7 +98,10 @@ $(document).ready(function() {
         info: false,
         searching: false,
         lengthChange: false,
-        ordering: false
+        ordering: false,
+        language: {
+            emptyTable: 'No customers found.'
+        }
     });
 
     $(document).on('click', '.delete-customer', function() {
