@@ -539,20 +539,45 @@ $(document).ready(function() {
     var ALL_STORES = @json($stores);
     function filterStoresByCompany(companyId, selectedStoreId) {
         var $store = $('#store_id');
-        $store.empty().append('<option value="">Select Store</option>');
-        ALL_STORES.forEach(function(s) {
-            if (!companyId || String(s.company_id) === String(companyId)) {
-                var opt = $('<option>', { value: s.id, text: s.store_name, 'data-company': s.company_id });
-                $store.append(opt);
-            }
-        });
-        if (selectedStoreId) {
-            $store.val(selectedStoreId);
+        $store.empty();
+
+        if (!companyId) {
+            $store.append('<option value="">Select Company First</option>').prop('disabled', true);
+            $store.trigger('change.select2');
+            return;
         }
-        $store.trigger('change');
+
+        var matching = ALL_STORES.filter(function(s) {
+            return String(s.company_id) === String(companyId);
+        });
+
+        if (matching.length === 0) {
+            $store.append('<option value="">No stores found for this company</option>').prop('disabled', true);
+        } else {
+            $store.prop('disabled', false).append('<option value="">Select Store</option>');
+            matching.forEach(function(s) {
+                $store.append($('<option>', {
+                    value: s.id,
+                    text: s.store_name,
+                    'data-company': s.company_id
+                }));
+            });
+            if (selectedStoreId) {
+                $store.val(String(selectedStoreId));
+            }
+        }
+        $store.trigger('change.select2');
     }
 
-    $('#company_id').on('change', function() {
+    // Initialize in strict Company -> Store order when modal opens for Add
+    $('#branchModal').on('shown.bs.modal', function() {
+        if (!$('#branchId').val()) {
+            filterStoresByCompany($('#company_id').val(), null);
+        }
+    });
+
+    // Listen to both native change and Select2 selection
+    $(document).on('change select2:select select2:clear', '#company_id', function() {
         filterStoresByCompany($(this).val(), null);
     });
 
