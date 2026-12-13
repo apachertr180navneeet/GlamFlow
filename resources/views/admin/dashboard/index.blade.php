@@ -34,9 +34,13 @@
                         </div>
                         <small class="text-muted">
                             @if($dashCompany->subscription_ends_at)
-                                Renew Date: <strong>{{ $dashCompany->subscription_ends_at->format('d M Y') }}</strong>
+                                @php $dTotal = $dashCompany->totalPeriodDays(); @endphp
+                                @if($dashCompany->subscription_starts_at)
+                                    Period: <strong>{{ $dashCompany->subscription_starts_at->format('d M Y') }}</strong> &rarr;
+                                @endif
+                                <strong>{{ $dashCompany->subscription_ends_at->format('d M Y') }}</strong>
                                 @if($dDays !== null)
-                                    &bull; <span class="{{ $dDays <= 5 ? 'text-danger fw-semibold' : 'text-success fw-semibold' }}">{{ $dDays < 0 ? 'Expired' : $dDays . ' day(s) remaining' }}</span>
+                                    &bull; <span class="{{ $dDays <= 5 ? 'text-danger fw-semibold' : 'text-success fw-semibold' }}">{{ $dDays < 0 ? 'Expired' : $dDays . ($dTotal ? ' / ' . $dTotal : '') . ' day(s) left' }}</span>
                                 @endif
                             @else
                                 Contact Admin to activate a renewal schedule.
@@ -45,10 +49,12 @@
                     </div>
                 </div>
                 <div class="text-end">
-                    @if($dashCompany->last_payment_amount !== null)
-                        <div class="small text-muted">Last Recorded: <strong class="text-dark">₹{{ number_format((float)$dashCompany->last_payment_amount, 0) }}</strong></div>
+                    @if($dDays !== null)
+                        <span class="badge px-3 py-2 fs-6 {{ $dDays <= 5 ? 'bg-danger' : 'bg-success' }}">
+                            <i class="bx bx-time-five me-1"></i>{{ $dDays < 0 ? 'Expired' : $dDays . ' ' . \Illuminate\Support\Str::plural('Day', $dDays) . ' Left' }}
+                        </span>
                     @endif
-                    <small class="text-muted"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</small>
+                    <div class="small text-muted mt-1"><i class="bx bx-shield-quarter me-1"></i>Managed by Admin</div>
                 </div>
             </div>
         </div>

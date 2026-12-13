@@ -184,7 +184,25 @@ class Company extends Model
         if (!$this->subscription_ends_at) {
             return null;
         }
-        return (int) now()->startOfDay()->diffInDays($this->subscription_ends_at->startOfDay(), false);
+        $end = $this->subscription_ends_at->copy()->startOfDay();
+        $today = now()->startOfDay();
+
+        // For non-trial plans whose start date is in the future, count start -> end
+        if ($this->subscription_status !== 'trial' && $this->subscription_starts_at) {
+            $start = $this->subscription_starts_at->copy()->startOfDay();
+            $from = $start->greaterThan($today) ? $start : $today;
+            return (int) $from->diffInDays($end, false);
+        }
+
+        return (int) $today->diffInDays($end, false);
+    }
+
+    public function totalPeriodDays(): ?int
+    {
+        if (!$this->subscription_starts_at || !$this->subscription_ends_at) {
+            return null;
+        }
+        return max(0, (int) $this->subscription_starts_at->copy()->startOfDay()->diffInDays($this->subscription_ends_at->copy()->startOfDay(), false));
     }
 
     public function getLoginSlugAttribute(): string

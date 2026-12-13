@@ -93,7 +93,14 @@ class CompanyController extends Controller
         $validated['currency_symbol'] = $validated['currency_symbol'] ?? '₹';
         $validated['country'] = $validated['country'] ?? 'India';
         $validated['is_active'] = $request->boolean('is_active', true);
-        $validated['subscription_status'] = $validated['subscription_status'] ?? 'active';
+        if (empty($validated['subscription_plan_id']) && empty($validated['subscription_ends_at'])) {
+            $validated['subscription_status'] = 'trial';
+            $validated['subscription_payment_status'] = 'trial';
+            $validated['subscription_starts_at'] = $validated['subscription_starts_at'] ?? now()->toDateString();
+            $validated['subscription_ends_at'] = now()->addDays(5)->toDateString();
+        } else {
+            $validated['subscription_status'] = $validated['subscription_status'] ?? 'active';
+        }
         $validKeys = array_keys(Company::availableModules());
         $validated['enabled_modules'] = array_values(array_intersect($request->input('enabled_modules', []), $validKeys));
         $validated['created_by'] = $request->user()?->id;
@@ -174,6 +181,7 @@ class CompanyController extends Controller
     {
         $validated = $request->validate([
             'action_type' => 'required|in:trial,start,renew',
+            'trial_days' => 'nullable|integer|min:1|max:365',
             'subscription_plan_id' => 'required|exists:subscription_plans,id',
             'subscription_starts_at' => 'required|date',
             'subscription_ends_at' => 'required|date|after_or_equal:subscription_starts_at',

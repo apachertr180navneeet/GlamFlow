@@ -152,10 +152,16 @@
                                     <div class="gf-store-detail-value">
                                         {{ $company->subscriptionPlan->name ?? 'No Plan Assigned' }}
                                         @if($company->subscription_ends_at)
-                                            @php $daysLeft = $company->daysRemaining(); @endphp
+                                            @php
+                                                $daysLeft = $company->daysRemaining();
+                                                $totalDays = $company->totalPeriodDays();
+                                            @endphp
                                             <small class="{{ $daysLeft < 0 ? 'text-danger' : ($daysLeft <= 7 ? 'text-warning' : 'text-success') }} ms-1">
-                                                ({{ $daysLeft < 0 ? 'Expired' : $daysLeft . ' days left' }})
+                                                ({{ $daysLeft < 0 ? 'Expired' : $daysLeft . ($totalDays ? ' / ' . $totalDays : '') . ' days left' }})
                                             </small>
+                                            <div class="text-muted fw-normal" style="font-size:0.72rem;">
+                                                {{ $company->subscription_starts_at ? $company->subscription_starts_at->format('d M Y') . ' → ' : '' }}{{ $company->subscription_ends_at->format('d M Y') }}
+                                            </div>
                                         @endif
                                     </div>
                                 </div>
@@ -501,6 +507,10 @@
                                 @endforeach
                             </select>
                         </div>
+                        <div class="col-md-6" id="subTrialDaysWrap" style="display:none;">
+                            <label class="form-label fw-semibold">Trial Days <small class="text-muted fw-normal">(default 5)</small></label>
+                            <input type="number" min="1" max="365" name="trial_days" id="sub_trial_days" class="form-control" value="5">
+                        </div>
                         <div class="col-md-6">
                             <label class="form-label fw-semibold">Start Date *</label>
                             <input type="date" name="subscription_starts_at" id="sub_start" class="form-control" required>
@@ -716,11 +726,15 @@ document.addEventListener('DOMContentLoaded', function () {
         const subEnd = document.getElementById('sub_end');
         const subAmount = document.getElementById('sub_amount');
         const subPayStatus = document.getElementById('sub_pay_status');
+        const subTrialWrap = document.getElementById('subTrialDaysWrap');
+        const subTrialDays = document.getElementById('sub_trial_days');
 
         function recalcSubDates() {
             const opt = subPlan.options[subPlan.selectedIndex];
             const isTrial = subAction.value === 'trial';
-            const days = isTrial ? 7 : parseInt(opt?.dataset.days || '30', 10);
+            subTrialWrap.style.display = isTrial ? '' : 'none';
+            const customTrialDays = Math.max(1, parseInt(subTrialDays.value || '5', 10));
+            const days = isTrial ? customTrialDays : parseInt(opt?.dataset.days || '365', 10);
             if (!subStart.value) subStart.value = new Date().toISOString().slice(0, 10);
             const d = new Date(subStart.value);
             d.setDate(d.getDate() + days);
@@ -732,6 +746,7 @@ document.addEventListener('DOMContentLoaded', function () {
         subPlan.addEventListener('change', recalcSubDates);
         subAction.addEventListener('change', recalcSubDates);
         subStart.addEventListener('change', recalcSubDates);
+        subTrialDays.addEventListener('input', recalcSubDates);
 
         document.querySelectorAll('.btn-manage-sub').forEach(btn => {
             btn.addEventListener('click', function() {
