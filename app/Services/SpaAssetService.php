@@ -68,7 +68,8 @@ class SpaAssetService
     public function calculateStraightLineBookValue(Equipment $equipment, ?Carbon $asOf = null): float
     {
         $asOfDate = $asOf ?? now();
-        $years = max(0, $equipment->purchase_date->diffInDays($asOfDate) / 365.0);
+        $days = (int) floor($equipment->purchase_date->diffInDays($asOfDate));
+        $years = max(0, $days / 365.0);
         $depreciation = (float) $equipment->purchase_cost * ((float) $equipment->depreciation_rate / 100) * $years;
 
         return round(max(0.0, (float) $equipment->purchase_cost - $depreciation), 2);
