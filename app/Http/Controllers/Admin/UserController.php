@@ -43,13 +43,16 @@ class UserController extends Controller
     public function store(Request $request)
     {
         try {
-            $isAdminRole = strtolower(trim((string) $request->role)) === 'admin';
-            $orgRule = $isAdminRole ? 'nullable' : 'required';
+            $roleName = strtolower(trim((string) $request->role));
+            $isAdminRole = $roleName === 'admin';
+            $isCompanyAdmin = $roleName === 'company admin';
+            $companyRule = $isAdminRole ? 'nullable' : 'required';
+            $storeBranchRule = ($isAdminRole || $isCompanyAdmin) ? 'nullable' : 'required';
 
             $validator = Validator::make($request->all(), [
-                'company_id' => $orgRule . '|exists:companies,id',
-                'store_id' => $orgRule . '|exists:stores,id',
-                'branch_id' => $orgRule . '|exists:branches,id',
+                'company_id' => $companyRule . '|exists:companies,id',
+                'store_id' => $storeBranchRule . '|exists:stores,id',
+                'branch_id' => $storeBranchRule . '|exists:branches,id',
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'email' => 'required|email|unique:users,email',
@@ -102,13 +105,16 @@ class UserController extends Controller
     {
         try {
             $user = User::findOrFail($id);
-            $isAdminRole = strtolower(trim((string) $request->role)) === 'admin';
-            $orgRule = $isAdminRole ? 'nullable' : 'required';
+            $roleName = strtolower(trim((string) $request->role));
+            $isAdminRole = $roleName === 'admin';
+            $isCompanyAdmin = $roleName === 'company admin';
+            $companyRule = $isAdminRole ? 'nullable' : 'required';
+            $storeBranchRule = ($isAdminRole || $isCompanyAdmin) ? 'nullable' : 'required';
 
             $validator = Validator::make($request->all(), [
-                'company_id' => $orgRule . '|exists:companies,id',
-                'store_id' => $orgRule . '|exists:stores,id',
-                'branch_id' => $orgRule . '|exists:branches,id',
+                'company_id' => $companyRule . '|exists:companies,id',
+                'store_id' => $storeBranchRule . '|exists:stores,id',
+                'branch_id' => $storeBranchRule . '|exists:branches,id',
                 'first_name' => 'required',
                 'last_name' => 'required',
                 'email' => 'required|email|unique:users,email,' . $id,

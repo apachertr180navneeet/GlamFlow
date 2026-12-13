@@ -6,24 +6,40 @@ $(document).ready(function() {
     var INITIAL_STORE = @json(old('store_id', isset($user) ? $user->store_id : ''));
     var INITIAL_BRANCH = @json(old('branch_id', isset($user) ? $user->branch_id : ''));
 
+    function getRoleName() {
+        return String($('#role').val() || '').trim().toLowerCase();
+    }
+
     function isAdminRole() {
-        return String($('#role').val() || '').trim().toLowerCase() === 'admin';
+        return getRoleName() === 'admin';
+    }
+
+    function isStoreBranchOptional() {
+        var r = getRoleName();
+        return r === 'admin' || r === 'company admin';
     }
 
     function applyRoleRequirements() {
         var admin = isAdminRole();
-        $('.org-req-star').toggleClass('d-none', admin);
-        $('.org-opt-note').toggleClass('d-none', !admin);
-        $('#company_id, #store_id, #branch_id').prop('required', !admin);
+        var sbOpt = isStoreBranchOptional();
+
+        $('.company-req-star').toggleClass('d-none', admin);
+        $('.company-opt-note').toggleClass('d-none', !admin);
+        $('#company_id').prop('required', !admin);
+
+        $('.sb-req-star').toggleClass('d-none', sbOpt);
+        $('.sb-opt-note').toggleClass('d-none', !sbOpt);
+        $('#store_id, #branch_id').prop('required', !sbOpt);
     }
 
     function filterStores(companyId, selectedStoreId) {
         var $store = $('#store_id');
+        var sbOpt = isStoreBranchOptional();
         $store.empty();
 
         if (!companyId) {
-            $store.append('<option value="">' + (isAdminRole() ? 'All Stores (Optional)' : 'Select Company First') + '</option>');
-            $store.prop('disabled', !isAdminRole());
+            $store.append('<option value="">' + (sbOpt ? 'All Stores (Optional)' : 'Select Company First') + '</option>');
+            $store.prop('disabled', !sbOpt);
             $store.trigger('change.select2');
             return;
         }
@@ -32,8 +48,8 @@ $(document).ready(function() {
             return String(s.company_id) === String(companyId);
         });
 
-        $store.prop('disabled', matched.length === 0 && !isAdminRole());
-        $store.append('<option value="">' + (matched.length ? 'Select Store' : 'No stores in this company') + '</option>');
+        $store.prop('disabled', matched.length === 0 && !sbOpt);
+        $store.append('<option value="">' + (sbOpt ? 'All Stores (Optional)' : (matched.length ? 'Select Store' : 'No stores in this company')) + '</option>');
         matched.forEach(function(s) {
             $store.append($('<option>', {
                 value: s.id,
@@ -50,11 +66,12 @@ $(document).ready(function() {
 
     function filterBranches(companyId, storeId, selectedBranchId) {
         var $branch = $('#branch_id');
+        var sbOpt = isStoreBranchOptional();
         $branch.empty();
 
         if (!companyId || !storeId) {
-            $branch.append('<option value="">' + (isAdminRole() ? 'All Branches (Optional)' : 'Select Store First') + '</option>');
-            $branch.prop('disabled', !isAdminRole());
+            $branch.append('<option value="">' + (sbOpt ? 'All Branches (Optional)' : 'Select Store First') + '</option>');
+            $branch.prop('disabled', !sbOpt);
             $branch.trigger('change.select2');
             return;
         }
@@ -63,8 +80,8 @@ $(document).ready(function() {
             return String(b.store_id) === String(storeId) && (!b.company_id || String(b.company_id) === String(companyId));
         });
 
-        $branch.prop('disabled', matched.length === 0 && !isAdminRole());
-        $branch.append('<option value="">' + (matched.length ? 'Select Branch' : 'No branches in this store') + '</option>');
+        $branch.prop('disabled', matched.length === 0 && !sbOpt);
+        $branch.append('<option value="">' + (sbOpt ? 'All Branches (Optional)' : (matched.length ? 'Select Branch' : 'No branches in this store')) + '</option>');
         matched.forEach(function(b) {
             $branch.append($('<option>', {
                 value: b.id,

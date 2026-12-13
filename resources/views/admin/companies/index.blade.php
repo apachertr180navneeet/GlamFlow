@@ -145,6 +145,24 @@
                                 <div class="gf-store-detail-value">{{ $company->currency }} ({{ $company->currency_symbol }})</div>
                             </div>
                         </div>
+                        <div class="col-12">
+                            <div class="gf-store-detail-box d-flex align-items-center justify-content-between gap-2">
+                                <div class="text-truncate">
+                                    <span class="gf-store-detail-label"><i class="bx bx-link"></i> Branded Login URL</span>
+                                    <a href="{{ $company->login_url }}" target="_blank" class="gf-store-detail-value text-primary text-decoration-none d-block text-truncate">
+                                        {{ $company->login_url }}
+                                    </a>
+                                </div>
+                                <div class="d-flex gap-1 flex-shrink-0">
+                                    <button type="button" class="btn btn-sm btn-outline-primary py-1 px-2" title="Copy Login URL" onclick="navigator.clipboard.writeText('{{ $company->login_url }}'); this.innerHTML='<i class=\'bx bx-check\'></i>'; setTimeout(() => this.innerHTML='<i class=\'bx bx-copy\'></i>', 1500);">
+                                        <i class="bx bx-copy"></i>
+                                    </button>
+                                    <a href="{{ $company->login_url }}" target="_blank" class="btn btn-sm btn-primary py-1 px-2" title="Open Branded Login">
+                                        <i class="bx bx-link-external"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

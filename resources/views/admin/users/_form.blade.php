@@ -130,7 +130,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="company_id" class="form-label fw-semibold">Company <span class="text-danger org-req-star">*</span> <small class="text-muted fw-normal org-opt-note d-none">(Optional for Admin)</small></label>
+                                <label for="company_id" class="form-label fw-semibold">Company <span class="text-danger company-req-star">*</span> <small class="text-muted fw-normal company-opt-note d-none">(Optional)</small></label>
                                 <select id="company_id" name="company_id" class="form-select @error('company_id') is-invalid @enderror">
                                     <option value="">Select Company</option>
                                     @foreach($companies as $company)
@@ -141,7 +141,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="store_id" class="form-label fw-semibold">Store <span class="text-danger org-req-star">*</span> <small class="text-muted fw-normal org-opt-note d-none">(Optional for Admin)</small></label>
+                                <label for="store_id" class="form-label fw-semibold">Store <span class="text-danger sb-req-star">*</span> <small class="text-muted fw-normal sb-opt-note d-none">(Optional)</small></label>
                                 <select id="store_id" name="store_id" class="form-select @error('store_id') is-invalid @enderror">
                                     <option value="">Select Company First</option>
                                 </select>
@@ -149,7 +149,7 @@
                             </div>
 
                             <div class="col-md-6">
-                                <label for="branch_id" class="form-label fw-semibold">Branch <span class="text-danger org-req-star">*</span> <small class="text-muted fw-normal org-opt-note d-none">(Optional for Admin)</small></label>
+                                <label for="branch_id" class="form-label fw-semibold">Branch <span class="text-danger sb-req-star">*</span> <small class="text-muted fw-normal sb-opt-note d-none">(Optional)</small></label>
                                 <select id="branch_id" name="branch_id" class="form-select @error('branch_id') is-invalid @enderror">
                                     <option value="">Select Store First</option>
                                 </select>

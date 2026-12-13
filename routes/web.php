@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Artisan;
 use App\Http\Controllers\Web\HomeController;
 use App\Http\Controllers\Web\OnlineBookingController;
+use App\Http\Controllers\Web\CompanyAuthController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
@@ -502,4 +503,31 @@ Route::get('/clear-all', function () {
         return response("<pre style='background:#0f172a;color:#f87171;padding:25px;border-radius:10px;font-family:monospace;font-size:15px;'>❌ Error clearing all caches: " . e($e->getMessage()) . "</pre>", 500);
     }
 })->name('clear.all');
+
+/*
+|--------------------------------------------------------------------------
+| Company-Specific Branded Login Portal (Subdomain + Path fallback)
+| Local:      http://{company-slug}.localhost:8000/login
+| Production: https://{company-slug}.{domain}/login
+| Fallback:   http://127.0.0.1:8000/{company-slug}/login
+|--------------------------------------------------------------------------
+*/
+$baseHost = parse_url(config('app.url'), PHP_URL_HOST) ?: 'localhost';
+if ($baseHost === '127.0.0.1') {
+    $baseHost = 'localhost';
+}
+Route::domain('{companySlug}.' . $baseHost)
+    ->where(['companySlug' => '^(?!www$|admin$|staff$|customer$)[a-zA-Z0-9\-_]+$'])
+    ->group(function () {
+        Route::get('/login', [CompanyAuthController::class, 'showLoginForm'])->name('company.subdomain.login');
+        Route::post('/login', [CompanyAuthController::class, 'login'])->name('company.subdomain.login.post');
+    });
+
+Route::get('/{companySlug}/login', [CompanyAuthController::class, 'showLoginForm'])
+    ->where('companySlug', '^(?!admin$|staff$|customer$|book$|home$)[a-zA-Z0-9\-_]+$')
+    ->name('company.login');
+
+Route::post('/{companySlug}/login', [CompanyAuthController::class, 'login'])
+    ->where('companySlug', '^(?!admin$|staff$|customer$|book$|home$)[a-zA-Z0-9\-_]+$')
+    ->name('company.login.post');
 
