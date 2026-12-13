@@ -11,6 +11,7 @@
                 <div class="card-body">
                     <form action="{{ route('admin.customers.store') }}" method="POST">
                         @csrf
+                        @include('admin.customers._org_fields')
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Name <span class="text-danger">*</span></label>

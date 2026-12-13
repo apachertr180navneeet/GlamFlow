@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Customer;
+use App\Models\Company;
+use App\Models\Store;
+use App\Models\Branch;
 use App\Models\User;
 use App\Models\WhatsappLog;
 use App\Models\Appointment;
@@ -26,9 +29,30 @@ class CustomerController extends Controller
         $this->middleware('permission:send birthday whatsapp')->only('storeBirthdayWhatsappLog');
     }
 
+    private function orgDropdownData(): array
+    {
+        $scopedId = $this->scopedCompanyId();
+        $companies = Company::when($scopedId !== null, fn($q) => $q->where('id', $scopedId))
+            ->orderBy('name')
+            ->get(['id', 'name', 'code']);
+        $stores = Store::when($scopedId !== null, fn($q) => $q->where('company_id', $scopedId))
+            ->orderBy('store_name')
+            ->get(['id', 'company_id', 'store_name']);
+        $branches = Branch::when($scopedId !== null, fn($q) => $q->where('company_id', $scopedId))
+            ->orderBy('name')
+            ->get(['id', 'company_id', 'store_id', 'name']);
+
+        return compact('companies', 'stores', 'branches', 'scopedId');
+    }
+
     public function index(Request $request)
     {
-        $query = Customer::query();
+        $scopedId = $this->scopedCompanyId();
+        $query = Customer::with(['company:id,name', 'store:id,store_name', 'branch:id,name']);
+
+        if ($scopedId !== null) {
+            $query->where('company_id', $scopedId);
+        }
 
         if ($request->filled('search')) {
             $search = trim($request->get('search'));
@@ -46,14 +70,22 @@ class CustomerController extends Controller
 
     public function create()
     {
-        return view('admin.customers.create');
+        return view('admin.customers.create', $this->orgDropdownData());
     }
 
     public function store(Request $request)
     {
         try {
+            $scopedId = $this->scopedCompanyId();
+            if ($scopedId !== null) {
+                $request->merge(['company_id' => $scopedId]);
+            }
+
             $enableLogin = $request->boolean('enable_login');
             $rules = [
+                'company_id' => 'required|exists:companies,id',
+                'store_id' => 'nullable|exists:stores,id',
+                'branch_id' => 'nullable|exists:branches,id',
                 'name' => 'required',
                 'mobile' => 'required|unique:customers,mobile',
                 'email' => 'nullable|email|unique:customers,email',
@@ -64,8 +96,26 @@ class CustomerController extends Controller
             }
 
             $validator = Validator::make($request->all(), $rules, [
+                'company_id.required' => 'Please select a company.',
                 'login_password.required' => 'Please set a password to enable Customer Portal login.',
             ]);
+
+            $validator->after(function ($v) use ($request) {
+                if ($request->filled('store_id') && $request->filled('company_id')) {
+                    $validStore = Store::where('id', $request->store_id)->where('company_id', $request->company_id)->exists();
+                    if (!$validStore) {
+                        $v->errors()->add('store_id', 'Selected store does not belong to the selected company.');
+                    }
+                }
+                if ($request->filled('branch_id')) {
+                    $bQuery = Branch::where('id', $request->branch_id);
+                    if ($request->filled('company_id')) $bQuery->where('company_id', $request->company_id);
+                    if ($request->filled('store_id')) $bQuery->where('store_id', $request->store_id);
+                    if (!$bQuery->exists()) {
+                        $v->errors()->add('branch_id', 'Selected branch does not belong to the selected store/company.');
+                    }
+                }
+            });
 
             if ($validator->fails()) {
                 return redirect()->back()->withInput()->withErrors($validator->errors());
@@ -88,9 +138,10 @@ class CustomerController extends Controller
 
     public function show($id)
     {
-        $customer = Customer::with(['appointments' => function ($q) {
+        $customer = Customer::with(['company', 'store', 'branch', 'appointments' => function ($q) {
             $q->with(['service', 'staff', 'feedback'])->latest();
         }])->findOrFail($id);
+        $this->assertCompanyAccess($customer->company_id);
 
         $adjustedBalances = Appointment::calculateAdjustedBalancesForAppointments($customer->appointments);
 
@@ -100,25 +151,54 @@ class CustomerController extends Controller
     public function edit($id)
     {
         $customer = Customer::with('user')->findOrFail($id);
-        return view('admin.customers.edit', compact('customer'));
+        $this->assertCompanyAccess($customer->company_id);
+        return view('admin.customers.edit', array_merge(['customer' => $customer], $this->orgDropdownData()));
     }
 
     public function update(Request $request, $id)
     {
         try {
             $customer = Customer::with('user')->findOrFail($id);
+            $this->assertCompanyAccess($customer->company_id);
+
+            $scopedId = $this->scopedCompanyId();
+            if ($scopedId !== null) {
+                $request->merge(['company_id' => $scopedId]);
+            }
+
             $enableLogin = $request->boolean('enable_login');
             $needsNewPassword = $enableLogin && !$customer->user_id;
 
             $validator = Validator::make($request->all(), [
+                'company_id' => 'required|exists:companies,id',
+                'store_id' => 'nullable|exists:stores,id',
+                'branch_id' => 'nullable|exists:branches,id',
                 'name' => 'required',
                 'mobile' => 'required|unique:customers,mobile,' . $id,
                 'email' => 'nullable|email|unique:customers,email,' . $id,
                 'dob' => 'nullable|date',
                 'login_password' => ($needsNewPassword ? 'required' : 'nullable') . '|string|min:6',
             ], [
+                'company_id.required' => 'Please select a company.',
                 'login_password.required' => 'Please set a password to create Customer Portal login.',
             ]);
+
+            $validator->after(function ($v) use ($request) {
+                if ($request->filled('store_id') && $request->filled('company_id')) {
+                    $validStore = Store::where('id', $request->store_id)->where('company_id', $request->company_id)->exists();
+                    if (!$validStore) {
+                        $v->errors()->add('store_id', 'Selected store does not belong to the selected company.');
+                    }
+                }
+                if ($request->filled('branch_id')) {
+                    $bQuery = Branch::where('id', $request->branch_id);
+                    if ($request->filled('company_id')) $bQuery->where('company_id', $request->company_id);
+                    if ($request->filled('store_id')) $bQuery->where('store_id', $request->store_id);
+                    if (!$bQuery->exists()) {
+                        $v->errors()->add('branch_id', 'Selected branch does not belong to the selected store/company.');
+                    }
+                }
+            });
 
             if ($validator->fails()) {
                 return redirect()->back()->withInput()->withErrors($validator->errors());
@@ -159,6 +239,7 @@ class CustomerController extends Controller
         }
 
         $user->company_id = $customer->company_id ?? auth()->user()->company_id;
+        $user->store_id = $customer->store_id;
         $user->branch_id = $customer->branch_id;
         $user->first_name = $firstName;
         $user->last_name = $lastName;
@@ -184,6 +265,7 @@ class CustomerController extends Controller
     {
         try {
             $customer = Customer::findOrFail($id);
+            $this->assertCompanyAccess($customer->company_id);
             $customer->delete();
             logActivity('Deleted', 'Customer', "Deleted customer {$customer->name}");
             return redirect()->route('admin.customers.index')->with('success', 'Customer deleted successfully');
@@ -194,9 +276,11 @@ class CustomerController extends Controller
 
     public function getBirthdayCustomers()
     {
+        $scopedId = $this->scopedCompanyId();
         $currentMonth = now()->month;
         $today = now()->format('m-d');
-        $birthdays = Customer::whereMonth('dob', $currentMonth)
+        $birthdays = Customer::when($scopedId !== null, fn($q) => $q->where('company_id', $scopedId))
+            ->whereMonth('dob', $currentMonth)
             ->orderByRaw("DAY(dob) ASC")
             ->get();
         return view('admin.customers.birthdays', compact('birthdays', 'today'));

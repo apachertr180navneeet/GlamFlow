@@ -31,6 +31,7 @@
                                 <th>Name</th>
                                 <th>Mobile</th>
                                 <th>Email</th>
+                                <th>Company / Store / Branch</th>
                                 <th>Gender</th>
                                 @if(auth()->user()->can('view customers') || auth()->user()->can('edit customers') || auth()->user()->can('delete customers'))
                                 <th>Actions</th>
@@ -44,6 +45,14 @@
                                 <td>{{ $customer->name }}</td>
                                 <td>{{ $customer->mobile }}</td>
                                 <td>{{ $customer->email }}</td>
+                                <td>
+                                    <div class="fw-semibold small">{{ $customer->company?->name ?? '-' }}</div>
+                                    @if($customer->store || $customer->branch)
+                                        <small class="text-muted">
+                                            {{ $customer->store?->store_name ?? '-' }}@if($customer->branch) &rarr; {{ $customer->branch->name }}@endif
+                                        </small>
+                                    @endif
+                                </td>
                                 <td>{{ ucfirst($customer->gender ?? 'N/A') }}</td>
                                 @if(auth()->user()->can('view customers') || auth()->user()->can('edit customers') || auth()->user()->can('delete customers'))
                                 <td>
