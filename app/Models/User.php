@@ -11,7 +11,39 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, SoftDeletes, HasRoles;
+    use HasFactory, Notifiable, SoftDeletes, HasRoles {
+        hasPermissionTo as protected spatieHasPermissionTo;
+    }
+
+    /**
+     * Enforce Company-Level Module Assignment & optional User-Level Custom Modules
+     * before falling back to Spatie role permissions.
+     */
+    public function hasPermissionTo($permission, ?string $guardName = null): bool
+    {
+        if ($this->hasRole('Admin')) {
+            return true;
+        }
+
+        $permName = is_string($permission)
+            ? $permission
+            : (is_object($permission) && isset($permission->name) ? $permission->name : (string) $permission);
+
+        // 1. Strict Company Module License check
+        if ($this->company_id) {
+            $company = $this->relationLoaded('company') ? $this->company : $this->company()->first();
+            if ($company && !$company->allowsPermission($permName)) {
+                return false;
+            }
+        }
+
+        // 2. Strict User-Level Custom Modules override (if any direct permissions exist)
+        if ($this->permissions()->exists()) {
+            return $this->permissions->contains('name', $permName);
+        }
+
+        return $this->spatieHasPermissionTo($permission, $guardName);
+    }
 
     protected $appends = ['avatar_full_path'];
 
