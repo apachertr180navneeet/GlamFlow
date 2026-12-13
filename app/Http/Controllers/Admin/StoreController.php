@@ -19,19 +19,22 @@ class StoreController extends Controller
 
     public function index()
     {
-        $stores = Store::orderBy('id')->paginate(10);
-        return view('admin.stores.index', compact('stores'));
+        $stores = Store::with('company')->orderBy('id')->paginate(10);
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        return view('admin.stores.index', compact('stores', 'companies'));
     }
 
     public function create()
     {
-        return view('admin.stores.create');
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        return view('admin.stores.create', compact('companies'));
     }
 
     public function store(Request $request)
     {
         try {
             $validator = Validator::make($request->all(), [
+                'company_id' => 'required|exists:companies,id',
                 'store_name' => 'required',
                 'phone' => 'nullable',
                 'email' => 'nullable|email',
@@ -67,7 +70,8 @@ class StoreController extends Controller
         if (request()->ajax()) {
             return response()->json($store);
         }
-        return view('admin.stores.edit', compact('store'));
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        return view('admin.stores.edit', compact('store', 'companies'));
     }
 
     public function update(Request $request, $id)
@@ -75,6 +79,7 @@ class StoreController extends Controller
         try {
             $store = Store::findOrFail($id);
             $validator = Validator::make($request->all(), [
+                'company_id' => 'required|exists:companies,id',
                 'store_name' => 'required',
                 'phone' => 'nullable',
                 'email' => 'nullable|email',

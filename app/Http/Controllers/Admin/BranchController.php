@@ -17,20 +17,24 @@ class BranchController extends Controller
 
     public function index()
     {
-        $branches = \App\Models\Branch::with('store')->orderBy('id')->paginate(10);
-        $stores = \App\Models\Store::where('status', 1)->get();
-        return view('admin.branches.index', compact('branches', 'stores'));
+        $branches = \App\Models\Branch::with(['store', 'company'])->orderBy('id')->paginate(10);
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        $stores = \App\Models\Store::where('status', 1)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        return view('admin.branches.index', compact('branches', 'companies', 'stores'));
     }
 
     public function create()
     {
-        return view('admin.branches.create');
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        $stores = \App\Models\Store::where('status', 1)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        return view('admin.branches.create', compact('companies', 'stores'));
     }
 
     public function store(Request $request)
     {
         try {
             $validator = \Validator::make($request->all(), [
+                'company_id' => 'required|exists:companies,id',
                 'store_id' => 'required|exists:stores,id',
                 'name' => 'required|string|max:255',
                 'phone' => 'nullable|string|max:20',
@@ -68,8 +72,9 @@ class BranchController extends Controller
         if (request()->ajax()) {
             return response()->json($branch);
         }
-        $stores = \App\Models\Store::where('status', 1)->get();
-        return view('admin.branches.edit', compact('branch', 'stores'));
+        $companies = \App\Models\Company::where('is_active', 1)->orderBy('name')->get();
+        $stores = \App\Models\Store::where('status', 1)->orderBy('store_name')->get(['id', 'company_id', 'store_name']);
+        return view('admin.branches.edit', compact('branch', 'companies', 'stores'));
     }
 
     public function update(Request $request, $id)
@@ -77,6 +82,7 @@ class BranchController extends Controller
         try {
             $branch = \App\Models\Branch::findOrFail($id);
             $validator = \Validator::make($request->all(), [
+                'company_id' => 'required|exists:companies,id',
                 'store_id' => 'required|exists:stores,id',
                 'name' => 'required|string|max:255',
                 'phone' => 'nullable|string|max:20',

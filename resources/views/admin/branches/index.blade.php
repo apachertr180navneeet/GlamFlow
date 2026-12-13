@@ -329,11 +329,21 @@
                 </div>
                 <div class="modal-body p-4">
                     <div class="mb-3">
+                        <label class="form-label fw-semibold" for="company_id">Company <span class="text-danger">*</span></label>
+                        <select name="company_id" id="company_id" class="form-select" required>
+                            <option value="">Select Company</option>
+                            @foreach($companies as $company)
+                                <option value="{{ $company->id }}">{{ $company->name }}</option>
+                            @endforeach
+                        </select>
+                        <span class="text-danger small error-company_id"></span>
+                    </div>
+                    <div class="mb-3">
                         <label class="form-label fw-semibold" for="store_id">Store <span class="text-danger">*</span></label>
                         <select name="store_id" id="store_id" class="form-select" required>
                             <option value="">Select Store</option>
                             @foreach($stores as $store)
-                                <option value="{{ $store->id }}">{{ $store->store_name }}</option>
+                                <option value="{{ $store->id }}" data-company="{{ $store->company_id }}">{{ $store->store_name }}</option>
                             @endforeach
                         </select>
                         <span class="text-danger small error-store_id"></span>
@@ -526,6 +536,26 @@ $(document).ready(function() {
         }
     });
 
+    var ALL_STORES = @json($stores);
+    function filterStoresByCompany(companyId, selectedStoreId) {
+        var $store = $('#store_id');
+        $store.empty().append('<option value="">Select Store</option>');
+        ALL_STORES.forEach(function(s) {
+            if (!companyId || String(s.company_id) === String(companyId)) {
+                var opt = $('<option>', { value: s.id, text: s.store_name, 'data-company': s.company_id });
+                $store.append(opt);
+            }
+        });
+        if (selectedStoreId) {
+            $store.val(selectedStoreId);
+        }
+        $store.trigger('change');
+    }
+
+    $('#company_id').on('change', function() {
+        filterStoresByCompany($(this).val(), null);
+    });
+
     $(document).on('click', '.edit-branch', function() {
         var id = $(this).closest('[data-id]').attr('data-id');
         var url = '{{ route('admin.branches.edit', ':id') }}'.replace(':id', id);
@@ -535,7 +565,8 @@ $(document).ready(function() {
             success: function(data) {
                 $('#modalTitle').text('Edit Branch');
                 $('#branchId').val(data.id);
-                $('#store_id').val(data.store_id).trigger('change');
+                $('#company_id').val(data.company_id);
+                filterStoresByCompany(data.company_id, data.store_id);
                 $('#name').val(data.name);
                 $('#phone').val(data.phone);
                 $('#email').val(data.email);

@@ -322,6 +322,16 @@
                 </div>
                 <div class="modal-body p-4">
                     <div class="mb-3">
+                        <label class="form-label fw-semibold" for="company_id">Company <span class="text-danger">*</span></label>
+                        <select name="company_id" id="company_id" class="form-select" required>
+                            <option value="">Select Company</option>
+                            @foreach($companies as $company)
+                                <option value="{{ $company->id }}">{{ $company->name }}</option>
+                            @endforeach
+                        </select>
+                        <span class="text-danger small error-company_id"></span>
+                    </div>
+                    <div class="mb-3">
                         <label class="form-label fw-semibold" for="store_name">Store Name <span class="text-danger">*</span></label>
                         <div class="input-group gf-luxury-input-group">
                             <span class="input-group-text"><i class="bx bx-store"></i></span>
@@ -518,6 +528,7 @@ $(document).ready(function() {
             success: function(data) {
                 $('#modalTitle').text('Edit Store');
                 $('#storeId').val(data.id);
+                $('#company_id').val(data.company_id).trigger('change');
                 $('#store_name').val(data.store_name);
                 $('#phone').val(data.phone);
                 $('#email').val(data.email);
