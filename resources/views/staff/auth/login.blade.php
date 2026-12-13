@@ -71,7 +71,7 @@
                 <div class="glam-form-header">
                     <span class="eyebrow"><span class="eyebrow-dot"></span> Staff Portal</span>
                     <h2>Staff Sign In<span class="glam-dot-accent">.</span></h2>
-                    <p>Sign in with your staff email and password to open your dashboard.</p>
+                    <p>Sign in with your registered mobile number and password to open your dashboard.</p>
                 </div>
 
                 @if(session('error'))
@@ -85,21 +85,23 @@
                     @csrf
 
                     <div class="mb-3">
-                        <label for="email" class="form-label glam-field-label">Staff Email Address</label>
+                        <label for="phone" class="form-label glam-field-label">Mobile Number</label>
                         <div class="input-group glam-input-group">
-                            <span class="input-group-text"><i class="bx bx-envelope"></i></span>
+                            <span class="input-group-text"><i class="bx bx-phone"></i></span>
                             <input
-                                type="email"
+                                type="tel"
                                 class="form-control"
-                                id="email"
-                                name="email"
-                                value="{{ old('email') }}"
-                                placeholder="name@glamorasalon.in"
+                                id="phone"
+                                name="phone"
+                                value="{{ old('phone') }}"
+                                placeholder="Enter 10-digit mobile number"
+                                inputmode="numeric"
+                                autocomplete="tel"
                                 required
                                 autofocus
                             />
                         </div>
-                        @error('email')
+                        @error('phone')
                             <div class="text-danger mt-1 auth-error-text">{{ $message }}</div>
                         @enderror
                     </div>
