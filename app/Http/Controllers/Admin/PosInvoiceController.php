@@ -7,6 +7,7 @@ use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Customer;
 use App\Models\Invoice;
+use App\Models\Item;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\Staff;
@@ -295,6 +296,7 @@ class PosInvoiceController extends Controller
             'customers' => Customer::orderBy('name')->get(['id', 'name', 'mobile']),
             'services' => Service::where('status', 1)->orderBy('service_name')->get(['id', 'service_name', 'price', 'tax_rate']),
             'products' => Product::where('is_active', 1)->orderBy('name')->get(['id', 'name', 'selling_price', 'tax_rate', 'hsn_code']),
+            'masterItems' => Item::where('status', 1)->orderBy('name')->get(['id', 'name']),
             'staffs' => Staff::where('status', 1)->orderBy('first_name')->get(['id', 'first_name', 'last_name']),
         ];
     }
@@ -310,7 +312,7 @@ class PosInvoiceController extends Controller
             'tax_inclusive' => 'nullable|boolean',
             'notes' => 'nullable|string|max:1000',
             'items' => 'required|array|min:1',
-            'items.*.item_type' => 'required|in:service,product,package,gift_card',
+            'items.*.item_type' => 'required|in:service,product,item,package,gift_card',
             'items.*.item_id' => 'nullable|integer',
             'items.*.item_name' => 'required|string|max:255',
             'items.*.hsn_sac_code' => 'nullable|string|max:20',
