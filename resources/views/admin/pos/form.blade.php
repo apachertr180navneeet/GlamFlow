@@ -167,7 +167,7 @@
             'discount_amount' => (float) $it->discount_amount,
             'tax_rate' => (float) $it->tax_rate,
         ])->values()->toArray()
-        : [['item_type' => 'service', 'item_id' => '', 'item_name' => '', 'hsn_sac_code' => '999721', 'staff_id' => '', 'quantity' => 1, 'unit_price' => 0, 'discount_amount' => 0, 'tax_rate' => 18]];
+        : [['item_type' => 'product', 'item_id' => '', 'item_name' => '', 'hsn_sac_code' => '3305', 'staff_id' => '', 'quantity' => 1, 'unit_price' => 0, 'discount_amount' => 0, 'tax_rate' => 18]];
 
     $existingPayments = $isEdit && $invoice->payments->isNotEmpty()
         ? $invoice->payments->map(fn ($p) => [
@@ -189,7 +189,7 @@
                 <h3 class="gf-dash-hero-title mb-1">
                     {{ $isEdit ? 'Edit POS Bill — ' . $invoice->invoice_number : 'Create New POS Bill' }}
                 </h3>
-                <p class="gf-dash-hero-sub mb-0">Add services or products, assign stylists, apply GST &amp; record split payments.</p>
+                <p class="gf-dash-hero-sub mb-0">Add products, assign staff, apply GST &amp; record split payments.</p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
                 @if($isEdit)
@@ -265,8 +265,8 @@
                             <div class="col-md-2">
                                 <label class="form-label-sm">Bill Type</label>
                                 <select name="billing_type" class="form-select">
-                                    @foreach(['service' => 'Service', 'product' => 'Product', 'mixed' => 'Mixed'] as $bt => $label)
-                                        <option value="{{ $bt }}" {{ old('billing_type', $invoice->billing_type ?? 'service') === $bt ? 'selected' : '' }}>{{ $label }}</option>
+                                    @foreach(['product' => 'Product', 'service' => 'Service', 'mixed' => 'Mixed'] as $bt => $label)
+                                        <option value="{{ $bt }}" {{ old('billing_type', $invoice->billing_type ?? 'product') === $bt ? 'selected' : '' }}>{{ $label }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -282,14 +282,8 @@
                             <span class="badge bg-label-primary rounded-pill ms-1" id="itemCountBadge">0</span>
                         </h6>
                         <div class="d-flex flex-wrap gap-2">
-                            <button type="button" class="btn btn-sm btn-primary" onclick="addItemRow('service')">
-                                <i class="bx bx-plus me-1"></i> Add Service
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addItemRow('product')">
+                            <button type="button" class="btn btn-sm btn-primary" onclick="addItemRow('product')">
                                 <i class="bx bx-plus me-1"></i> Add Product
-                            </button>
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addItemRow('item')">
-                                <i class="bx bx-plus me-1"></i> Add Item
                             </button>
                         </div>
                     </div>
@@ -297,7 +291,7 @@
                         <div id="itemsBody"></div>
                         <div id="itemsEmpty" class="text-center py-4 text-muted d-none">
                             <i class="bx bx-receipt fs-1 opacity-50 d-block mb-2"></i>
-                            <div class="small">No items added yet. Click <strong>Add Service</strong> or <strong>Add Product</strong> above.</div>
+                            <div class="small">No products added yet. Click <strong>Add Product</strong> above.</div>
                         </div>
                     </div>
                 </div>
