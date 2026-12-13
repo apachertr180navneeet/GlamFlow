@@ -723,6 +723,7 @@ main {
     letter-spacing: -0.6px;
     line-height: 1.2;
     margin-bottom: 0.7rem;
+    text-wrap: balance;
 }
 
 .section-desc {

@@ -298,7 +298,19 @@
                         <p class="feature-text">Track salon laundry orders, vendor processing, receive statuses, and stock movements with full accountability.</p>
                     </article>
 
-                    <!-- Feature 6 (Wide) -->
+                    <!-- Feature 6 -->
+                    <article class="feature-card">
+                        <div class="feature-card-top">
+                            <div class="feature-icon-wrapper icon-gold">
+                                <i class="bx bx-bar-chart-alt-2"></i>
+                            </div>
+                            <span class="feature-tag">Analytics</span>
+                        </div>
+                        <h3 class="feature-title">GST &amp; Financial Reports</h3>
+                        <p class="feature-text">Monitor daily sales summaries, GSTR-3B tax reports, FIFO stock valuation, and client lifetime value in real time.</p>
+                    </article>
+
+                    <!-- Feature 7 (Wide) -->
                     <article class="feature-card feature-wide">
                         <div class="feature-card-top">
                             <div class="feature-icon-wrapper icon-plum">
@@ -307,7 +319,7 @@
                             <span class="feature-tag">Enterprise</span>
                         </div>
                         <h3 class="feature-title">Multi-Branch Architecture</h3>
-                        <p class="feature-text">Oversee multiple stores and branches with granular Spatie role permissions, central expense ledgers, GSTR-3B summaries, and exportable Excel &amp; PDF reports.</p>
+                        <p class="feature-text">Oversee multiple stores and branches with granular Spatie role permissions, central expense ledgers, isolated company data, and exportable Excel &amp; PDF reports.</p>
                         <div class="mini-chips">
                             <span><i class="bx bx-shield-quarter"></i> RBAC Permissions</span>
                             <span><i class="bx bx-file"></i> PDF &amp; Excel Exports</span>
