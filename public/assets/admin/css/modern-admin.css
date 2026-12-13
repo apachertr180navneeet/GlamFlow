@@ -1654,6 +1654,13 @@ a:hover {
   color: #9F5964 !important;
 }
 
+/* Keep badges readable inside dark hero banners */
+.gf-dash-hero .badge.bg-label-primary {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(232, 199, 184, 0.4) !important;
+}
+
 .border-primary {
   border-color: #B76E79 !important;
 }

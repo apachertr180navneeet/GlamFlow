@@ -13,7 +13,7 @@
                 <p class="gf-dash-hero-sub">{{ $subtitle }}</p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
-                <span class="badge bg-label-primary px-3 py-2">
+                <span class="badge px-3 py-2 text-white" style="background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(232, 199, 184, 0.4); font-size: 0.82rem; font-weight: 600;">
                     <i class="bx bx-list-ul me-1"></i> {{ $paginator->total() }} Records
                 </span>
             </div>

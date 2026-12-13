@@ -220,6 +220,15 @@ class StaffController extends Controller
         }
 
         $user->save();
+
+        if ($user->roles()->count() === 0 && class_exists(\Spatie\Permission\Models\Role::class)) {
+            $staffRole = \Spatie\Permission\Models\Role::firstOrCreate([
+                'name' => 'Staff',
+                'guard_name' => 'web',
+            ]);
+            $user->assignRole($staffRole);
+        }
+
         return $user;
     }
 

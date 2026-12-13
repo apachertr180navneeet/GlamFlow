@@ -339,6 +339,15 @@ class DummyDataSeeder extends Seeder
         $staffIds = [];
         $staffBranchMap = [];
         $managerRole = DB::table('roles')->where('name', 'Manager')->value('id');
+        $staffRole = DB::table('roles')->where('name', 'Staff')->value('id');
+        if (!$staffRole) {
+            $staffRole = DB::table('roles')->insertGetId([
+                'name' => 'Staff',
+                'guard_name' => 'web',
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+        }
 
         foreach ($branchIds as $bid) {
             DB::table('user_branches')->insert([
@@ -383,6 +392,12 @@ class DummyDataSeeder extends Seeder
             if ($desig === 'Branch Manager' && $managerRole) {
                 DB::table('model_has_roles')->insertOrIgnore([
                     'role_id' => $managerRole,
+                    'model_type' => 'App\\Models\\User',
+                    'model_id' => $uid,
+                ]);
+            } elseif ($staffRole) {
+                DB::table('model_has_roles')->insertOrIgnore([
+                    'role_id' => $staffRole,
                     'model_type' => 'App\\Models\\User',
                     'model_id' => $uid,
                 ]);

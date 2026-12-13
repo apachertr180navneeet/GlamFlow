@@ -47,9 +47,20 @@
                                 <td>{{ $user->email }}</td>
                                 <td>{{ $user->phone ?? '—' }}</td>
                                 <td>
-                                    @foreach($user->roles as $role)
-                                        <span class="badge bg-label-info me-1">{{ $role->name }}</span>
-                                    @endforeach
+                                    @forelse($user->roles as $role)
+                                        @php
+                                            $roleBadge = match(strtolower($role->name)) {
+                                                'super admin' => 'bg-label-danger',
+                                                'admin' => 'bg-label-primary',
+                                                'manager', 'store manager' => 'bg-label-warning',
+                                                'staff' => 'bg-label-info',
+                                                default => 'bg-label-secondary',
+                                            };
+                                        @endphp
+                                        <span class="badge {{ $roleBadge }} me-1">{{ $role->name }}</span>
+                                    @empty
+                                        <span class="badge bg-label-secondary">No Role</span>
+                                    @endforelse
                                 </td>
                                 <td>
                                     <span>{{ $user->store->store_name ?? $user->store->name ?? 'All Stores' }}</span>
